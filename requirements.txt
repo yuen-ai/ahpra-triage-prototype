@@ -1,0 +1,5 @@
+anthropic
+pydantic
+pandas
+rapidfuzz
+python-dotenv
