@@ -34,3 +34,6 @@ htmlcov/
 .vscode/
 .idea/
 .DS_Store
+
+# Reference papers (copyrighted, kept local only)
+docs/references/*.pdf
