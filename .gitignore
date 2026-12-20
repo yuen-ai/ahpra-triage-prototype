@@ -37,3 +37,6 @@ htmlcov/
 
 # Reference papers (copyrighted, kept local only)
 docs/references/*.pdf
+
+# API response cache for the data generator
+data/synthetic/.cache/

@@ -1,0 +1,67 @@
+{
+  "seed": 20251231,
+  "model": "claude-opus-5-5",
+  "text_prompt": "text-v1",
+  "check_prompt": "check-v2",
+  "sets": {
+    "representative": {
+      "records": 100,
+      "checked": 0,
+      "regenerated": 30,
+      "failed": [],
+      "no_text": 0
+    },
+    "hard_cases": {
+      "records": 15,
+      "checked": 0,
+      "regenerated": 7,
+      "failed": [],
+      "no_text": 0
+    },
+    "stress_test": {
+      "records": 30,
+      "checked": 0,
+      "regenerated": 10,
+      "failed": [],
+      "no_text": 0
+    }
+  },
+  "runs": [
+    {
+      "date": "2026-12-20",
+      "step": "smoke test (3 records)",
+      "api_calls": 7,
+      "cache_hits": 0,
+      "input_tokens": 6176,
+      "output_tokens": 1760,
+      "refusals": 0
+    },
+    {
+      "date": "2026-12-20",
+      "step": "make_data",
+      "api_calls": 388,
+      "cache_hits": 10,
+      "input_tokens": 373352,
+      "output_tokens": 165504,
+      "refusals": 0
+    },
+    {
+      "date": "2026-12-20",
+      "step": "check (check-v2 on 5 failing records)",
+      "api_calls": 13,
+      "cache_hits": 0,
+      "input_tokens": 17332,
+      "output_tokens": 5195,
+      "refusals": 0
+    },
+    {
+      "date": "2026-12-20",
+      "step": "make_data",
+      "api_calls": 0,
+      "cache_hits": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "refusals": 0
+    }
+  ]
+}

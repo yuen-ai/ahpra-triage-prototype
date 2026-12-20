@@ -11,6 +11,18 @@ This project is a prototype pipeline for triaging synthetic notifications about 
 - **Phase 1: Eval suite and extraction.** Build the synthetic dataset, labelled evaluation sets, and the extraction, matching and scoring steps, with results recorded in `evals/results/`.
 - **Phase 2: Agent for ambiguous notifications.** Add an agent that handles notifications the Phase 1 pipeline cannot resolve with confidence, such as unclear practitioner identity or missing details.
 
+## Synthetic data
+
+All data in this repo is synthetic: no real people, real registration numbers or real notifications appear anywhere. Registration numbers follow Ahpra's format (a three-letter profession prefix and 10 digits), but every number starts with `99` after the prefix (for example `MED9962372542`), so none can match a real registration.
+
+Each notification's ground truth is generated first, as structured data, by seeded Python code. Claude is used only to write the free text from that truth record, so the labels are correct by construction. The data dictionary, sources and assumptions are in [data/synthetic/README.md](data/synthetic/README.md).
+
+```bash
+python -m src.generate.make_data           # rebuild everything (API calls are cached)
+python -m src.generate.make_data --no-api  # structured data only
+pytest -q                                  # validate the data
+```
+
 ## Layout
 
 ```
@@ -23,6 +35,7 @@ src/score/         PRONE-HP risk score
 evals/labels/      hand-labelled evaluation examples
 evals/results/     evaluation run outputs
 agent/             Phase 2 agent
+tests/             data validation tests
 ```
 
 ## Setup

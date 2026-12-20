@@ -3,3 +3,5 @@ pydantic
 pandas
 rapidfuzz
 python-dotenv
+faker
+pytest

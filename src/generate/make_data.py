@@ -1,0 +1,42 @@
+"""Build all synthetic data in order with the fixed seed (config.SEED).
+
+  1. practitioners   -> data/synthetic/practitioners.csv
+  2. history         -> data/synthetic/complaint_history.csv (+ registration_status)
+  3. notifications   -> data/synthetic/notifications/*.jsonl (truth records)
+  4. text            -> adds `text` + `generation` via the Claude API (cached)
+  5. check           -> adds `fact_check`; regenerates failures
+
+Run: python -m src.generate.make_data            (all steps)
+     python -m src.generate.make_data --no-api   (steps 1-3 only; no API calls)
+"""
+import argparse
+import json
+from datetime import date
+
+from . import check, history, llm, notifications, practitioners, text
+from . import config as C
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--no-api", action="store_true", help="build structured data only")
+    a = ap.parse_args()
+    print(f"seed {C.SEED}")
+    practitioners.main()
+    history.main()
+    notifications.main()
+    if a.no_api:
+        return
+    text.run()
+    summary = check.run()
+    path = C.DATA_DIR / "generation_log.json"
+    log = json.loads(path.read_text()) if path.exists() else {"runs": []}
+    log.update(seed=C.SEED, model=C.MODEL, text_prompt=C.TEXT_PROMPT_VERSION,
+               check_prompt=C.CHECK_PROMPT_VERSION, sets=summary)
+    log["runs"].append({"date": date.today().isoformat(), "step": "make_data", **llm.STATS})
+    path.write_text(json.dumps(log, indent=2) + "\n")
+    print(json.dumps(log, indent=2))
+
+
+if __name__ == "__main__":
+    main()

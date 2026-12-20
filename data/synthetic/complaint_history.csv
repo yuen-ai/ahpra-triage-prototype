@@ -1,0 +1,97 @@
+complaint_id,practitioner_id,date_received,notifier_type,issue_category,outcome
+C00001,P01793,2020-07-02,voluntary,"Treatment, communication and other clinical issues",No further action
+C00002,P00074,2020-07-16,voluntary,"Treatment, communication and other clinical issues",Referred to another body
+C00003,P01976,2020-09-28,voluntary,"Treatment, communication and other clinical issues",Referred to another body
+C00007,P00391,2020-11-21,voluntary,Records and reports,No further action
+C00008,P01355,2020-12-02,voluntary,"Treatment, communication and other clinical issues",Referred to another body
+C00009,P00196,2020-12-24,voluntary,Interpersonal behaviour,"Caution, reprimand or fine"
+C00010,P01553,2020-12-24,voluntary,"Treatment, communication and other clinical issues",No further action
+C00014,P00175,2021-03-04,mandatory,Interpersonal behaviour,No further action
+C00015,P01028,2021-03-08,voluntary,Substance use,No further action
+C00016,P00031,2021-04-29,mandatory,Honesty,No further action
+C00017,P01637,2021-04-30,voluntary,Interpersonal behaviour,No further action
+C00018,P01958,2021-05-09,mandatory,"Treatment, communication and other clinical issues","Caution, reprimand or fine"
+C00020,P00540,2021-06-13,voluntary,Mental health,No further action
+C00023,P00559,2021-07-09,voluntary,Mental health,No further action
+C00028,P01352,2021-08-14,voluntary,Procedures,Restrictive action
+C00029,P00993,2021-09-03,voluntary,Other conduct issues,"Caution, reprimand or fine"
+C00030,P00196,2021-09-09,voluntary,Prescribing or dispensing,No further action
+C00032,P01413,2021-09-24,voluntary,"Treatment, communication and other clinical issues",No further action
+C00035,P00182,2021-10-05,mandatory,Use or supply of medications,No further action
+C00036,P01374,2021-10-10,voluntary,"Treatment, communication and other clinical issues",No further action
+C00038,P00826,2021-11-02,mandatory,Substance use,No further action
+C00040,P01355,2021-11-26,voluntary,Prescribing or dispensing,No further action
+C00041,P01945,2021-12-04,voluntary,Substance use,No further action
+C00042,P00275,2022-01-13,voluntary,Substance use,No further action
+C00043,P01676,2022-01-19,mandatory,Other conduct issues,"Caution, reprimand or fine"
+C00047,P00217,2022-01-31,voluntary,"Treatment, communication and other clinical issues",No further action
+C00048,P01637,2022-02-25,voluntary,Prescribing or dispensing,No further action
+C00051,P00093,2022-04-13,voluntary,"Treatment, communication and other clinical issues",No further action
+C00054,P01665,2022-05-06,voluntary,"Treatment, communication and other clinical issues",No further action
+C00055,P00172,2022-05-24,voluntary,Procedures,No further action
+C00059,P01028,2022-07-23,voluntary,"Treatment, communication and other clinical issues",No further action
+C00060,P00826,2022-07-29,voluntary,Mental health,No further action
+C00061,P01522,2022-07-31,voluntary,Interpersonal behaviour,"Caution, reprimand or fine"
+C00062,P01948,2022-08-01,voluntary,Use or supply of medications,Referred to another body
+C00065,P01148,2022-09-02,voluntary,"Treatment, communication and other clinical issues",No further action
+C00068,P00920,2022-10-24,voluntary,Other conduct issues,No further action
+C00069,P01754,2022-10-28,voluntary,Procedures,No further action
+C00070,P00182,2022-11-04,voluntary,Prescribing or dispensing,Restrictive action
+C00071,P01714,2022-11-04,voluntary,Other conduct issues,"Caution, reprimand or fine"
+C00073,P00591,2022-11-22,voluntary,"Treatment, communication and other clinical issues",No further action
+C00074,P00806,2022-12-19,voluntary,Substance use,No further action
+C00075,P01918,2022-12-19,voluntary,"Treatment, communication and other clinical issues",No further action
+C00077,P00819,2023-01-18,voluntary,Use or supply of medications,No further action
+C00080,P00182,2023-02-27,voluntary,Other conduct issues,No further action
+C00081,P00217,2023-03-10,mandatory,Interpersonal behaviour,No further action
+C00083,P00612,2023-03-26,mandatory,"Treatment, communication and other clinical issues",Referred to another body
+C00084,P00984,2023-05-04,voluntary,"Treatment, communication and other clinical issues","Caution, reprimand or fine"
+C00085,P00406,2023-05-06,voluntary,Substance use,Referred to another body
+C00086,P00202,2023-05-10,voluntary,Interpersonal behaviour,No further action
+C00090,P01253,2023-07-04,voluntary,"Treatment, communication and other clinical issues",No further action
+C00091,P01289,2023-07-06,voluntary,"Treatment, communication and other clinical issues",No further action
+C00092,P00194,2023-07-11,voluntary,Procedures,No further action
+C00097,P00982,2023-08-16,voluntary,Fees and servicing,No further action
+C00099,P00064,2023-08-31,voluntary,Mental health,Referred to another body
+C00100,P01114,2023-09-13,voluntary,"Treatment, communication and other clinical issues",Referred to another body
+C00101,P00792,2023-09-25,voluntary,"Treatment, communication and other clinical issues",No further action
+C00102,P01223,2023-11-08,voluntary,Other conduct issues,No further action
+C00103,P00199,2023-12-20,voluntary,"Treatment, communication and other clinical issues",No further action
+C00106,P01634,2024-02-08,voluntary,Other conduct issues,No further action
+C00107,P00290,2024-02-27,voluntary,Mental health,Restrictive action
+C00108,P00351,2024-03-03,voluntary,Records and reports,Restrictive action
+C00110,P00290,2024-03-21,voluntary,Prescribing or dispensing,No further action
+C00111,P00450,2024-03-25,voluntary,Interpersonal behaviour,No further action
+C00119,P01532,2024-07-06,voluntary,Honesty,No further action
+C00120,P01620,2024-07-07,voluntary,Physical health,Restrictive action
+C00122,P00549,2024-07-19,voluntary,Use or supply of medications,No further action
+C00125,P00386,2024-07-29,voluntary,"Treatment, communication and other clinical issues",No further action
+C00128,P01726,2024-08-03,voluntary,Other conduct issues,No further action
+C00129,P00196,2024-08-26,voluntary,Other conduct issues,Referred to another body
+C00131,P00196,2024-09-05,voluntary,Use or supply of medications,Restrictive action
+C00133,P01790,2024-10-17,voluntary,Other conduct issues,No further action
+C00135,P00920,2024-11-04,voluntary,Substance use,Referred to another body
+C00136,P00450,2024-11-08,voluntary,"Treatment, communication and other clinical issues",No further action
+C00138,P00994,2024-11-14,voluntary,"Treatment, communication and other clinical issues",Restrictive action
+C00139,P00196,2024-11-18,voluntary,Other conduct issues,"Caution, reprimand or fine"
+C00142,P00549,2024-12-23,mandatory,"Treatment, communication and other clinical issues",No further action
+C00144,P00196,2025-01-03,voluntary,Records and reports,No further action
+C00145,P00682,2025-01-24,voluntary,"Treatment, communication and other clinical issues",No further action
+C00148,P00159,2025-01-30,voluntary,Interpersonal behaviour,No further action
+C00149,P01391,2025-01-31,voluntary,Use or supply of medications,No further action
+C00151,P01523,2025-02-13,voluntary,Honesty,Referred to another body
+C00153,P00196,2025-02-26,mandatory,Sexual boundaries,No further action
+C00155,P00292,2025-03-01,voluntary,"Treatment, communication and other clinical issues",No further action
+C00156,P00196,2025-03-05,mandatory,"Treatment, communication and other clinical issues","Caution, reprimand or fine"
+C00157,P01665,2025-03-12,voluntary,Use or supply of medications,No further action
+C00158,P00386,2025-03-20,voluntary,Procedures,No further action
+C00159,P01532,2025-03-26,voluntary,Use or supply of medications,No further action
+C00161,P00196,2025-04-22,voluntary,"Treatment, communication and other clinical issues",No further action
+C00162,P00363,2025-04-22,voluntary,Procedures,No further action
+C00163,P00386,2025-05-08,mandatory,"Treatment, communication and other clinical issues",No further action
+C00164,P01633,2025-05-13,mandatory,"Treatment, communication and other clinical issues",No further action
+C00165,P00196,2025-05-16,voluntary,Interpersonal behaviour,Restrictive action
+C00167,P01158,2025-06-01,voluntary,Mental health,No further action
+C00168,P00196,2025-06-02,voluntary,Sexual boundaries,No further action
+C00169,P00143,2025-06-11,voluntary,"Treatment, communication and other clinical issues",No further action
+C00170,P01355,2025-06-24,voluntary,"Treatment, communication and other clinical issues",No further action
