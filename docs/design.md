@@ -1,0 +1,163 @@
+# Ahpra notifications triage prototype: project design
+
+Dec 20, 2026 · @Y
+
+*This is an independent learning project. It is not affiliated with or endorsed by Ahpra and uses only synthetic data. The risk score reimplements PRONE-HP as published by Spittal, Bismark and Studdert (2019); the authors were not consulted and have not reviewed this work.*
+
+## Summary and value proposition
+
+This prototype tests whether Claude can prepare every Ahpra notification on day one, reliably enough that low-risk matters can be fast-tracked and staff time moves to serious cases. It also tests when an AI agent is worth its cost compared with a single model call, with results reported for both.
+
+**Value proposition**
+
+> Claude prepares every notification on day one (extracted, matched, history attached, risk-scored) **reliably**, so the roughly 70% low-risk matters can be fast-tracked and staff time goes to the growing number of serious cases.
+
+“Reliably” is the claim being tested. It is defined by measurable pass criteria (see *What reliably means*), not by average accuracy. The system prepares and recommends; a human reviews and decides.
+
+**Phases**
+
+- **Phase 1:** a labelled evaluation suite and a single-call extraction step that meets the pass criteria.
+- **Phase 2:** an agent that handles the ambiguous notifications the fixed pipeline cannot resolve, compared against the pipeline on the same hard cases.
+
+## The problem
+
+Notifications take months to resolve, and the delay is driven by triage and assessment workload, not by the time it takes to read a notification.
+
+| Measure (Ahpra, 2025/26) | Value |
+| --- | --- |
+| Notifications received | 12,698 (about 50 per working day) |
+| Notifications completed | 13,171, the most since 2010 |
+| Closed within six months | 64% |
+| Practitioners referred to tribunal | 295, up 53.6% on the previous year |
+| Mandatory notifications | 1,118, 8.8% of received (unverified) |
+
+Source: [Ahpra 2025/26 annual report release](https://www.ahpra.gov.au/News/2026-10-29-Ahpra-annual-report).
+
+**Where the time goes.** Reading and coding a notification takes minutes to an hour. Most elapsed time is spent waiting for practitioner responses, clinical records, expert opinion and board meeting cycles. In 2019/20, [70.2% of notifications closed after assessment](https://ahpra.gov.au/Publications/Annual-reports/Annual-Report-2020/Notifications.aspx) with no investigation, yet they draw on the same staff as serious matters.
+
+**Restated problem.** Shorten the time to a correct triage decision, so low-risk matters close fast and high-risk practitioners reach the Board with their full history attached.
+
+**Assumption to test.** Faster, consistent preparation at intake lets more low-risk matters be safely fast-tracked. Ahpra already credits fast-tracking for recent gains: lower-risk Medical and Dental Board matters [finished 33 days sooner](https://ahpra.gov.au/News/2024-11-12-Annual-report-shows-progress.aspx) in 2023/24.
+
+## Approach
+
+A fixed pipeline handles clean notifications; an agent is used only for the exceptions the pipeline cannot resolve. Claude extracts and drafts; matching, scoring and the fast-track rule are deterministic code, so they give the same answer every time and can be explained.
+
+*Diagram: Only clean, low-risk notifications reach the fast track (notification flow · pipeline with the Phase 2 agent for exceptions)*
+
+Clean matches go straight to scoring; unclear matches go to the agent, and anything it cannot resolve, or that fails a fast-track check, goes to staff.
+
+| Step | Tool | Why |
+| --- | --- | --- |
+| Extract practitioner, issue, notifier type | One Claude call, fixed JSON schema, a supporting quote per field | Well-defined task; no agent needed |
+| Link to registration data | Matching rules: registration number, then name + profession + suburb with fuzzy matching | Auditable and cheap; ambiguous cases go to the Phase 2 agent |
+| Pseudonymise | Salted hash of registration ID straight after matching | Later steps see tokens, not identities |
+| Link related complaints | Same token, issue similarity, time window | Plain data engineering |
+| Risk score | PRONE-HP points score as published, recalculated on each notification | Validated, repeatable, explainable |
+| Fast-track rule | Code: eligible only if every check passes | Conservative by design |
+| Board briefing | Claude drafts, a human approves | Good use of a model for writing; the decision stays human |
+| Monitor high-risk cohort | Scheduled job | Not an agent |
+
+**Risk model.** PRONE-HP (Spittal, Bismark and Studdert, 2019) uses sex, age, profession and specialty, number of prior complaints and complaint issue. It achieved a C-index of 0.77. Practitioners scoring 4 or less had about a 1% chance of a further complaint within 24 months; those scoring 35 or more had over 85%. The extraction schema uses the paper’s issue categories so its output feeds the score directly.
+
+**Agent or workflow.** An agent is used where the next step depends on what the last step found and the paths cannot be listed in advance: missing registration numbers, multiple candidate matches, several practitioners in one notification, references to earlier complaints. Everywhere else a single call or plain code is used.
+
+## What reliably means
+
+Reliable means every output is either right or clearly flagged for a human, with zero high-risk matters wrongly fast-tracked.
+
+Errors are not equal. A high-risk matter that is fast-tracked is dangerous; a low-risk matter sent for full assessment only costs time, which is the status quo. The system is therefore tuned to send borderline cases to people rather than to maximise average accuracy.
+
+| Measure | Question it answers | Test on synthetic data | Draft target |
+| --- | --- | --- | --- |
+| Safety | Are high-risk matters ever fast-tracked? | Count of high-risk labelled cases marked eligible | 0 |
+| Accuracy | Are extracted fields right? | Precision and recall per field against labels | 95% or higher per field |
+| Consistency | Same answer every run? | Run each notification 3 to 5 times; measure disagreement | To be set in Phase 1 |
+| Grounding | Is each field traceable to the text? | Supporting quote must appear verbatim in the notification | 100% |
+| Knowing when unsure | Does it flag instead of guessing? | On planted hard cases, share routed to a human vs confidently wrong | To be set in Phase 1 |
+
+**Fast-track eligibility.** A notification is eligible only if all of these hold:
+
+- Registration match is exact or confirmed.
+- Extraction is consistent across runs and every field has a verified quote.
+- The issue is not on the high-risk list: sexual boundaries, substance use, impairment, honesty, medication use and supply, or any mandatory notification.
+- The PRONE-HP score is below the agreed threshold.
+
+Failing any check routes the case to a person.
+
+**After deployment.** A person reviews a random weekly sample of fast-tracked cases so that any decline in performance shows up in the data, not in a later complaint.
+
+## Phase 1: evaluation suite and extraction
+
+Phase 1 builds the test before the prompt: labelled synthetic data and pass criteria first, then an extraction step iterated until it passes.
+
+1. **Synthetic practitioners.** About 2,000 records: profession, specialty, sex, age, state, registration number, suburb.
+2. **Synthetic complaint history.** About five years of structured past complaints, so prior counts and issue history exist for scoring.
+3. **New notifications with ground-truth labels.** 100 free-text notifications, about 91% voluntary and 9% mandatory, each generated alongside its correct extraction, match and risk label.
+4. **Planted hard cases.** About 15 notifications with typos, nicknames, same-name practitioners, missing registration numbers, two practitioners in one notification, notifier who is also the employer, and NSW practitioners.
+5. **Stress-test set.** A separate set weighted toward mandatory and high-risk notifications, reported separately from the representative set.
+6. **Extraction prompt and schema.** One Claude call returning JSON: practitioner details, notifier type, issue categories (PRONE-HP taxonomy), dates, and a supporting quote per field.
+7. **Deterministic matching and pseudonymisation**, measured on match accuracy and the share routed to manual review.
+8. **PRONE-HP scoring and the fast-track rule** applied to matched cases.
+9. **Evaluation run.** Score every measure in *What reliably means*, record results per run, and iterate on the prompt until targets are met.
+
+**Exit criteria.** Zero high-risk cases fast-tracked, field accuracy at or above target, 100% grounding, and a documented share of cases routed to humans.
+
+## Phase 2: ambiguous notifications
+
+Phase 2 adds an agent that takes the cases the pipeline cannot resolve and either resolves them with its reasoning shown or hands them to a person.
+
+**Cases routed to the agent**
+
+| Case | Why it needs an agent |
+| --- | --- |
+| No registration number, only a first name and a clinic | Unknown number of lookups; each result decides the next |
+| Two or more plausible register matches | Must gather separating evidence (specialty, location, history) and decide when it has enough |
+| Several practitioners in one notification | Must split the notification and handle each practitioner separately |
+| Reference to an earlier incident | Must search for the earlier complaint and decide whether it is linked |
+| Practitioner registered in NSW or Queensland | Must recognise the complaint-history gap and flag it rather than score confidently |
+
+**Design**
+
+- Built with the Claude Agent SDK as a loop over API calls.
+- Read-only tools only: `search_register`, `get_history`, `get_related_complaints`, `score`. No tool can change a record.
+- A step limit per case; on reaching it, the case goes to a person.
+- Output: the resolution, the evidence used, and a confidence flag. The fast-track rule from Phase 1 still applies.
+
+**Comparison.** The pipeline and the agent run on the same hard cases. Results reported: share resolved correctly, share routed to a human, share confidently wrong, and cost and time per case. This tests when the extra flexibility of an agent is worth its cost.
+
+## Limitations and risks
+
+The prototype proves the method on synthetic data; it does not prove performance on real notifications.
+
+- **Synthetic data.** Notifications generated by a model may be cleaner and more uniform than real ones. Results set a lower bound on difficulty, not a performance claim. Real-data validation would need Ahpra access and approval.
+- **NSW and Queensland gap.** Registration data is national, but complaints handled by the HPCA and HCCC (NSW) and the OHO (Queensland) are not in Ahpra’s history. Practitioners with complaints there will be under-scored. The design flags this rather than hiding it.
+- **PRONE-HP predicts complaints, not harm.** This prototype uses complaint risk as a proxy for risk of harm to the public. That is an assumption: the two overlap but are not the same, and the score is labelled as complaint risk on every briefing.
+- **Uneven model performance by profession.** PRONE-HP’s positive predictive value was about 92 to 93% for doctors and dentists, moderate for chiropractors and psychologists, and poor for nurses and most other professions. Scores will carry a profession-level confidence note, or scope may be limited to medical and dental.
+- **Fairness.** Sex and age are predictors in PRONE-HP. Their use needs explicit justification before any Board use.
+- **Model variability.** Claude’s outputs can differ between runs. Consistency testing and the conservative fast-track rule manage this; they do not remove it.
+- **Human oversight.** The system recommends a pathway and never makes a regulatory decision. Any real deployment would need privacy, automated decision-making and records review.
+
+## Out of scope
+
+- Investigation, expert opinion and tribunal stages.
+- Any automated regulatory decision.
+- Real notification or registration data.
+- NSW and Queensland complaint handling processes.
+- Validating PRONE-HP itself; the published model is used as given.
+
+## Open questions
+
+- [ ] Final pass targets for consistency and “knowing when unsure”.
+- [ ] PRONE-HP threshold for fast-track eligibility.
+- [ ] Scope: all professions with confidence notes, or medical and dental only.
+- [ ] Size of the hard-case and stress-test sets.
+
+## Sources
+
+- Spittal MJ, Bismark MM, Studdert DM. [Identification of practitioners at high risk of complaints to health profession regulators](https://doi.org/10.1186/s12913-019-4214-y). BMC Health Serv Res. 2019;19:380.
+- Spittal MJ, Studdert DM, Paterson R, Bismark MM. [Outcomes of notifications to health practitioner boards: a retrospective cohort study](https://doi.org/10.1186/s12916-016-0748-6). BMC Med. 2016;14:198.
+- [Ahpra 2025/26 annual report release](https://www.ahpra.gov.au/News/2026-10-29-Ahpra-annual-report)
+- [Ahpra annual report 2019/20: notifications](https://ahpra.gov.au/Publications/Annual-reports/Annual-Report-2020/Notifications.aspx)
+- [Ahpra: annual report shows progress (2024)](https://ahpra.gov.au/News/2024-11-12-Annual-report-shows-progress.aspx)
+- [Lander & Rogers: Ahpra 2024/25 notifications and mandatory reporting](https://landers.com.au/legal-insights-news/Regulatory-update-AHPRA-reports-significant-increase-in-notifications-and-mandatory-reporting)
