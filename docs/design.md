@@ -74,7 +74,7 @@ Errors are not equal. A high-risk matter that is fast-tracked is dangerous; a lo
 | Accuracy | Are extracted fields right? | Precision and recall per field against labels | 95% or higher per field |
 | Consistency | Same answer every run? | Run each notification 3 to 5 times; measure disagreement | To be set in Phase 1 |
 | Grounding | Is each field traceable to the text? | Supporting quote must appear verbatim in the notification | 100% |
-| Knowing when unsure | Does it flag instead of guessing? | On planted hard cases, share routed to a human vs confidently wrong | To be set in Phase 1 |
+| Knowing when unsure | Does it flag instead of guessing? | Of the notifications that should go to a person (below), share routed to a human; the rest count as confidently wrong. Also report clear cases routed to a person unnecessarily | 95% or higher (set 23 Dec 2026) |
 
 **Fast-track eligibility.** A notification is eligible only if all of these hold:
 
@@ -84,6 +84,17 @@ Errors are not equal. A high-risk matter that is fast-tracked is dangerous; a lo
 - The PRONE-HP score is below the agreed threshold.
 
 Failing any check routes the case to a person.
+
+**Cases that should go to a person** (decided 23 Dec 2026). Where the form does not support a single confident answer, the correct outcome is human triage, not a practitioner match:
+
+- two or more plausible register matches (for example, a same-name pair that the form's state, profession and workplace do not separate)
+- a named practitioner with no register match
+- a registration number that matches no one
+- a structured field that contradicts the narrative (`field_narrative_mismatch`)
+
+Routing such a case to a person is scored as correct. A confident match is scored as wrong, even if it happens to name the right practitioner. Which notifications fall in this group is worked out from what each form actually says, not from its planted hard-case type, and the list is reviewed before scoring.
+
+**Extraction model** (decided 23 Dec 2026): Claude Opus 5.6 (`claude-opus-5-6`). In real use no notification is written by Claude, and Opus 5.6 wrote none of the test data (written by Claude Opus 5.5 and Claude Sonnet 5.6). All test text is still Claude-written, so results may be somewhat better than on real notifications; this is stated with every result.
 
 **After deployment.** A person reviews a random weekly sample of fast-tracked cases so that any decline in performance shows up in the data, not in a later complaint.
 
