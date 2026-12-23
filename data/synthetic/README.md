@@ -25,6 +25,7 @@ Everything in this folder is synthetic. No real person, practitioner, registrati
    - "Ahpra" is spelled correctly
 
    Failures are rewritten with feedback, up to 2 times.
+6. **Online form** (`render_channels.py`). Every record is rendered as a submission to Ahpra's online "Raise a concern" form, which is what the triage step reads. Structured fields are built in code from the truth record with a per-record seed, including deliberate inconsistencies, each logged. Only the "What happened?" box is written by Claude (same writer as the legacy text) and checked by Claude Opus 5.5 against the facts, across fields and narrative. The free text from step 4 is kept as `legacy_text` for comparison. See *Online form* below.
 
 Because the labels exist before the text, they are correct by construction, and the extraction step can be scored against them.
 
@@ -102,9 +103,11 @@ There are three sets with one record per line:
 
 | Field | Meaning |
 | --- | --- |
-| text | The notification text |
-| generation | `model` (the model that answered), `writer_requested` (the writer assigned; differs from `model` only if a refusal fell back to another model), `prompt_version`, `generation_date`, `style`, `target_words`, `attempt` (1 = first draft) |
-| fact_check | `prompt_version`, `text_hash` (of the text checked), `passed`, `problems`, `facts_present` (one per summary fact), `history` (problems at each attempt) |
+| channel | `online_form` for every record |
+| form | The online-form submission: see *Online form* below. **This is the triage input.** |
+| legacy_text | The earlier free-text notification (step 4), kept to compare form and free text on the same complaint |
+| legacy_generation | `model` (the model that answered), `writer_requested` (the writer assigned; differs from `model` only if a refusal fell back to another model), `prompt_version`, `generation_date`, `style`, `target_words`, `attempt` (1 = first draft) |
+| legacy_fact_check | `prompt_version`, `text_hash` (of the text checked), `passed`, `problems`, `facts_present` (one per summary fact), `history` (problems at each attempt) |
 
 **Hard-case types:**
 - `typo_in_name`
@@ -118,6 +121,48 @@ There are three sets with one record per line:
 - `refers_to_earlier_incident`
 - `nsw_or_qld_practitioner`
 - `practitioner_not_registered` (a person claiming to be a psychologist whose name is not on the register)
+
+### Online form
+
+> **Caveat.** The field list is an approximation (`form_model_version: "v0.1-approx"`), built from the steps shown on Ahpra's online form and Ahpra's published list of information a notifier may need to provide. **It has not been checked against the live form.** Nothing in this project opens or submits anything to the Ahpra portal.
+
+`form` holds:
+
+| Key | Meaning |
+| --- | --- |
+| form_model_version | `v0.1-approx` |
+| fields | One key per form step, as the notifier filled it in (below) |
+| planted_errors | Every deliberate inconsistency in `fields`, as `{field, type, typed_value, true_value}` |
+| hard_case_types | Form-level hard cases: `field_narrative_mismatch`, or empty. The record's own `hard_case_types` still apply |
+| generation | As `legacy_generation`, for the "What happened?" text (prompt `form-text-v1`) |
+| fact_check | As `legacy_fact_check`, from the form check (prompt `form-check-v1`): each fact must be stated in the fields or the narrative |
+
+**`fields`**
+
+| Section | Fields |
+| --- | --- |
+| before_you_begin | `incident_state` (ACT, NSW, NT, QLD, SA, TAS, VIC, WA), `consent_to_continue` |
+| privacy | `anonymous`, `may_share_my_identity_with_practitioner` |
+| about_you | `first_name`, `last_name`, `email` (invented, `@example.com`; blank if anonymous), `your_role`, `position` and `organisation` (employers), `are_you_a_registered_health_practitioner`, `is_this_a_mandatory_notification` (colleagues and employers only) |
+| authorised_representative | `making_this_on_behalf_of_someone_else`, `do_you_have_their_consent` |
+| practitioner | A list, one per practitioner: `name`, `profession`, `workplace`, `registration_number`, as typed |
+| incident | `dates` (as typed), `where`, `what_happened` (the notifier's own words), `were_there_witnesses`, `has_this_been_raised_elsewhere` {`raised_already`, `details`} |
+| documents | Attachment file names only (no contents) |
+| review | `submitted_at`, `declaration_accepted` |
+
+**How the fields are made messy** (seeded per record; shares in `config.py`, all assumptions):
+- `dont_know`: "don't know", "not sure", "unknown" or "?" in a registration number or workplace the notifier doesn't know (about 35% / 30% of those)
+- `blank`: a known workplace or the dates left blank
+- `clinic_in_name_field`: the clinic's name typed into the practitioner name field (5%)
+- `wrong_profession`: a plausible wrong profession, such as "nurse" for a doctor (6%)
+- `date_range`: a month or range instead of the date (10%)
+- `field_narrative_mismatch` (new hard-case type, 8 records: 4 representative, 4 hard cases): the name field has a different spelling, or the dates field a different date, from the narrative. The narrative is always the correct side
+
+Planted hard cases are typed into the fields where the notifier would enter them: the misspelt name or nickname in the name field, the wrong registration number in the number field, and so on. The messy-field perturbations are not applied to a practitioner's fields where they would undo a planted hard case.
+
+**Error log format.** Each `planted_errors` item is `{"field": "practitioner[0].name", "type": "clinic_in_name_field", "typed_value": "Berryberg Medical Centre", "true_value": "Sue Lynch"}`. `field` is a path into `fields`; `typed_value` is what the form holds; `true_value` is what a correct reading should find (null when the truth is "not given").
+
+**Known effect of the form:** step 1 asks for the state where the incident happened, so every form gives the practitioner's state. This narrows some hard cases: for example, a same-name pair in different states can now be told apart by state. This is realistic, because the live form asks for it.
 
 ### generation_log.json
 

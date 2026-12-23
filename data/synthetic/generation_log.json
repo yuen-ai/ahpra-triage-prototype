@@ -95,11 +95,48 @@
       "api_calls": 4,
       "cache_hits": 2,
       "estimated_cost_usd": 0.06
+    },
+    {
+      "date": "2026-12-23",
+      "step": "render_channels smoke test (N-R040, N-R050), entered by hand",
+      "api_calls": 4,
+      "estimated_cost_usd": 0.04
+    },
+    {
+      "date": "2026-12-23",
+      "step": "render_channels (online form, all 300), entered by hand",
+      "api_calls": 644,
+      "cache_hits": 0,
+      "input_tokens": 775209,
+      "output_tokens": 199500,
+      "refusals": 0,
+      "by_model": {
+        "claude-sonnet-5-6": {
+          "calls": 153,
+          "input_tokens": 114157,
+          "output_tokens": 63785
+        },
+        "claude-opus-5-5": {
+          "calls": 491,
+          "input_tokens": 661052,
+          "output_tokens": 135715
+        }
+      },
+      "regenerated": {
+        "representative": 13,
+        "hard_cases": 1,
+        "stress_test": 8
+      },
+      "failed": [],
+      "estimated_cost_usd": 6.22
     }
   ],
   "writer_models": [
     "claude-opus-5-5",
     "claude-sonnet-5-6"
   ],
-  "check_model": "claude-opus-5-5"
+  "check_model": "claude-opus-5-5",
+  "form_model": "v0.1-approx",
+  "form_text_prompt": "form-text-v1",
+  "form_check_prompt": "form-check-v1"
 }

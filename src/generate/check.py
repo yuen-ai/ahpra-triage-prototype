@@ -52,7 +52,7 @@ def text_hash(text: str) -> str:
 
 
 def code_checks(rec: dict) -> list[str]:
-    t = rec.get("text") or ""
+    t = rec.get("legacy_text") or ""
     problems = []
     for p in rec["practitioners"]:
         if p["name_as_written"] not in t:
@@ -85,10 +85,10 @@ def claude_check(rec: dict) -> dict:
 
 
 def check_one(rec: dict, pronouns: dict) -> dict:
-    history = list(rec.get("fact_check", {}).get("history", []))
-    first = rec["generation"]["attempt"] - 1
+    history = list(rec.get("legacy_fact_check", {}).get("history", []))
+    first = rec["legacy_generation"]["attempt"] - 1
     # A record last checked with an older check prompt gets a fresh set of retries
-    last = first + C.MAX_REGENERATIONS if rec.get("fact_check", {}).get("prompt_version") not in (None, C.CHECK_PROMPT_VERSION) else C.MAX_REGENERATIONS
+    last = first + C.MAX_REGENERATIONS if rec.get("legacy_fact_check", {}).get("prompt_version") not in (None, C.CHECK_PROMPT_VERSION) else C.MAX_REGENERATIONS
     for attempt in range(first, last + 1):
         problems = code_checks(rec)
         result = claude_check(rec)
@@ -99,11 +99,11 @@ def check_one(rec: dict, pronouns: dict) -> dict:
             problems.append("facts not clearly stated: " + "; ".join(rec["summary_facts"][i - 1] for i in sorted(set(missing))))
         if result["added_practitioner_facts"]:
             problems.append("added facts not in the list: " + "; ".join(result["added_practitioner_facts"]))
-        rec["fact_check"] = {"prompt_version": C.CHECK_PROMPT_VERSION, "text_hash": text_hash(rec["text"]),
+        rec["legacy_fact_check"] = {"prompt_version": C.CHECK_PROMPT_VERSION, "text_hash": text_hash(rec["legacy_text"]),
                              "passed": not problems, "problems": problems,
                              "facts_present": [f["present"] for f in sorted(result["facts"], key=lambda f: f["number"])],
-                             "history": history + [{"attempt": rec["generation"]["attempt"], "problems": problems}]}
-        history = rec["fact_check"]["history"]
+                             "history": history + [{"attempt": rec["legacy_generation"]["attempt"], "problems": problems}]}
+        history = rec["legacy_fact_check"]["history"]
         if not problems or attempt >= last:
             return rec
         feedback = " ".join(problems)
@@ -119,14 +119,14 @@ def run(workers=8):
     for name in T.SETS:
         path = C.NOTIFICATIONS_DIR / f"{name}.jsonl"
         recs = read_jsonl(path)
-        todo = [r for r in recs if "text" in r and not (
-            r.get("fact_check", {}).get("passed") and r["fact_check"]["text_hash"] == text_hash(r["text"]))]
+        todo = [r for r in recs if "legacy_text" in r and not (
+            r.get("legacy_fact_check", {}).get("passed") and r["legacy_fact_check"]["text_hash"] == text_hash(r["legacy_text"]))]
         with ThreadPoolExecutor(workers) as ex:
             list(ex.map(lambda r: check_one(r, pronouns), todo))
         write_jsonl(path, recs)
-        failed = [r["notification_id"] for r in recs if "text" in r and not r.get("fact_check", {}).get("passed")]
-        regen = sum(r.get("generation", {}).get("attempt", 1) > 1 for r in recs)
-        no_text = sum("text" not in r for r in recs)
+        failed = [r["notification_id"] for r in recs if "legacy_text" in r and not r.get("legacy_fact_check", {}).get("passed")]
+        regen = sum(r.get("legacy_generation", {}).get("attempt", 1) > 1 for r in recs)
+        no_text = sum("legacy_text" not in r for r in recs)
         summary[name] = {"records": len(recs), "checked": len(todo), "regenerated": regen, "failed": failed, "no_text": no_text}
         print(f"check: {name}: checked {len(todo)}, regenerated {regen}, still failing {len(failed)} {failed or ''}"
               + (f", {no_text} without text" if no_text else ""))

@@ -184,3 +184,21 @@ SET_SIZES = {"representative": 200, "hard_cases": 50, "stress_test": 50}
 # each of these bands of approximate PRONE-HP points (history.approx_points), so the fast track
 # and escalation both get enough cases. Upper bounds; the last band is open.
 SAMPLING_BANDS = [("<=4", 4), ("5-14", 14), ("15-24", 24), ("25-34", 34), ("35+", None)]
+
+# ---------------------------------------------------------------------------
+# Online form rendering (render_channels.py) [TESTING, agreed 23 Dec 2026]
+# The field list approximates Ahpra's published "Raise a concern" steps and information
+# requirements; it has not been checked against the live form.
+# ---------------------------------------------------------------------------
+FORM_MODEL_VERSION = "v0.1-approx"
+FORM_TEXT_PROMPT_VERSION = "form-text-v1"
+FORM_CHECK_PROMPT_VERSION = "form-check-v1"
+FORM_MIN_WORDS, FORM_MAX_WORDS = 40, 400
+FORM_RETRY_WORD_CAP = 280
+# [ASSUMPTION] how often notifiers fill fields inconsistently (per record, seeded)
+FORM_ANONYMOUS_SHARE = 0.08          # patients, family and others who choose to stay anonymous
+FORM_CLINIC_IN_NAME_SHARE = 0.05     # the clinic name typed into the practitioner name field
+FORM_WRONG_PROFESSION_SHARE = 0.06   # a wrong profession (e.g. "nurse" for a doctor)
+FORM_DATE_RANGE_SHARE = 0.10         # a month or range typed instead of the date
+# Planted field/narrative disagreements (new hard-case type field_narrative_mismatch), per set
+FORM_MISMATCHES = {"representative": 4, "hard_cases": 4}

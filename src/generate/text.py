@@ -99,16 +99,16 @@ def generate(rec: dict, pronouns: dict, attempt: int = 0, feedback: str | None =
              writer: str | None = None) -> dict:
     """Write (or rewrite) one record's text. A rewrite keeps the writer of the first draft."""
     style, words = style_for(rec)
-    writer = writer or rec["generation"]["writer_requested"]
+    writer = writer or rec["legacy_generation"]["writer_requested"]
     out = llm.call(SYSTEM, user_prompt(rec, pronouns, feedback) + ("" if attempt == 0 else f"\n(attempt {attempt + 1})"),
                    model=writer)
     if out["stop_reason"] != "end_turn":
         raise RuntimeError(f"{rec['notification_id']}: stop_reason {out['stop_reason']}")
-    rec["text"] = out["text"]
-    rec["generation"] = {"model": out["model"], "writer_requested": writer, "prompt_version": C.TEXT_PROMPT_VERSION,
+    rec["legacy_text"] = out["text"]
+    rec["legacy_generation"] = {"model": out["model"], "writer_requested": writer, "prompt_version": C.TEXT_PROMPT_VERSION,
                          "generation_date": out["date"], "style": style, "target_words": words,
                          "attempt": attempt + 1}
-    rec.pop("fact_check", None)
+    rec.pop("legacy_fact_check", None)
     return rec
 
 
@@ -118,7 +118,7 @@ def run(only=None, limit=None, workers=8):
         path = C.NOTIFICATIONS_DIR / f"{name}.jsonl"
         recs = read_jsonl(path)
         writers = assign_writers(recs)
-        todo = [r for r in recs if "text" not in r and (not only or r["notification_id"] in only)]
+        todo = [r for r in recs if "legacy_text" not in r and (not only or r["notification_id"] in only)]
         if limit is not None:
             todo = todo[:limit]
         with ThreadPoolExecutor(workers) as ex:

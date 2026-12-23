@@ -26,6 +26,8 @@ MANDATORY_ISSUES = {"Substance use", "Mental health", "Physical health", "Sexual
                     "Prescribing or dispensing"}  # grounds for mandatory notification under the National Law
 ISSUE_W = {i[1]: i[2] for i in C.ISSUES}
 ALL_NICKS = {n for v in NICKNAMES.values() for n in v}
+# Generated fields kept when a truth record is rebuilt unchanged (text.py, check.py, render_channels.py)
+KEPT_ON_REBUILD = ("legacy_text", "legacy_generation", "legacy_fact_check", "channel", "form")
 
 # Hard-case recipes: each list is one notification; every type appears at least once.
 # The list is repeated in order until the hard-case set reaches SET_SIZES["hard_cases"].
@@ -378,7 +380,7 @@ def main():
         for r in recs:  # keep text already generated for an unchanged truth record
             prev = old.get(r["notification_id"])
             if prev and {k: prev.get(k) for k in r} == r:
-                r.update({k: prev[k] for k in ("text", "generation", "fact_check") if k in prev})
+                r.update({k: prev[k] for k in KEPT_ON_REBUILD if k in prev})
         write_jsonl(path, recs)
         mand = sum(r["notifier_type"] == "mandatory" for r in recs)
         print(f"{name}: {len(recs)} records ({mand} mandatory) -> {path.relative_to(C.ROOT)}")

@@ -93,13 +93,13 @@ Phase 1 builds the test before the prompt: labelled synthetic data and pass crit
 
 1. **Synthetic practitioners.** About 2,000 records: profession, specialty, sex, age, state, registration number, suburb.
 2. **Synthetic complaint history.** About five years of structured past complaints, so prior counts and issue history exist for scoring.
-3. **New notifications with ground-truth labels.** 100 free-text notifications, about 91% voluntary and 9% mandatory, each generated alongside its correct extraction, match and risk label.
-4. **Planted hard cases.** About 15 notifications with typos, nicknames, same-name practitioners, missing registration numbers, two practitioners in one notification, notifier who is also the employer, and NSW practitioners.
-5. **Stress-test set.** A separate set weighted toward mandatory and high-risk notifications, reported separately from the representative set.
+3. **New notifications with ground-truth labels.** 200 notifications, about 91% voluntary and 9% mandatory, balanced across PRONE-HP risk bands, each generated alongside its correct extraction, match and risk label. Each is rendered as a submission to Ahpra's online "Raise a concern" form (structured fields plus a "What happened?" narrative), which is the input the extraction step reads. The earlier free-text version is kept for comparison.
+4. **Planted hard cases.** 50 notifications with typos, nicknames, same-name practitioners, missing registration numbers, two practitioners in one notification, notifier who is also the employer, and NSW practitioners. The form adds one more: the structured field and the narrative disagree (`field_narrative_mismatch`).
+5. **Stress-test set.** A separate set of 50 weighted toward mandatory and high-risk notifications, reported separately from the representative set.
 6. **Extraction prompt and schema.** One Claude call returning JSON: practitioner details, notifier type, issue categories (PRONE-HP taxonomy), dates, and a supporting quote per field.
 7. **Deterministic matching and pseudonymisation**, measured on match accuracy and the share routed to manual review.
 8. **PRONE-HP scoring and the fast-track rule** applied to matched cases.
-9. **Evaluation run.** Score every measure in *What reliably means*, record results per run, and iterate on the prompt until targets are met.
+9. **Evaluation run.** Score every measure in *What reliably means*, record results per run, and iterate on the prompt until targets are met. Report extraction accuracy **per input format**: the online form (the main result) and the legacy free text, on the same notifications, so the effect of the form's structure and messy fields is measured. Report the representative set per risk band, and the form's planted field errors (for example, a clinic name in the practitioner field) as their own row. A phone channel may be added later and reported separately.
 
 **Exit criteria.** Zero high-risk cases fast-tracked, field accuracy at or above target, 100% grounding, and a documented share of cases routed to humans.
 

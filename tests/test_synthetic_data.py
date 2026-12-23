@@ -128,7 +128,7 @@ def test_text_does_not_undo_planted_names(pracs, notes):
     """The writer must not 'fix' a typo, expand a nickname, or add the missing surname."""
     p = pracs.set_index("practitioner_id")
     for r in notes["hard_cases"]:
-        m, kinds, t = r["practitioners"][0], set(r["hard_case_types"]), r["text"]
+        m, kinds, t = r["practitioners"][0], set(r["hard_case_types"]), r["legacy_text"]
         if not m["practitioner_id"]:
             continue
         pr = p.loc[m["practitioner_id"]]
@@ -155,7 +155,7 @@ def test_registration_numbers_start_99(pracs, notes):
             for p in r["practitioners"]:
                 if p["registration_number"]:
                     assert re.fullmatch(r"[A-Z]{3}99\d{8}", p["registration_number"])
-            for _, digits in REG.findall(r["text"]):
+            for _, digits in REG.findall(r["legacy_text"]):
                 assert digits.startswith("99"), r["notification_id"]
 
 
@@ -164,8 +164,8 @@ def test_summary_facts_reflected(notes):
     failures = []
     for s in SETS:
         for r in notes[s]:
-            fc = r.get("fact_check")
-            ok = (fc and fc["passed"] and fc["text_hash"] == check.text_hash(r["text"])
+            fc = r.get("legacy_fact_check")
+            ok = (fc and fc["passed"] and fc["text_hash"] == check.text_hash(r["legacy_text"])
                   and len(fc["facts_present"]) == len(r["summary_facts"]) and all(fc["facts_present"]))
             problems = check.code_checks(r)
             if not ok or problems:
@@ -176,7 +176,7 @@ def test_summary_facts_reflected(notes):
 def test_generation_metadata(notes):
     for s in SETS:
         for r in notes[s]:
-            g = r["generation"]
+            g = r["legacy_generation"]
             assert g["model"] and g["prompt_version"] == C.TEXT_PROMPT_VERSION and g["generation_date"]
             assert 3 <= len(r["summary_facts"]) <= 6
 
@@ -186,10 +186,10 @@ def test_writers_split_evenly(notes):
         recs = notes[s]
         want = text.assign_writers(recs)
         for r in recs:
-            assert r["generation"]["writer_requested"] == want[r["notification_id"]], r["notification_id"]
-        counts = pd.Series([r["generation"]["writer_requested"] for r in recs]).value_counts()
+            assert r["legacy_generation"]["writer_requested"] == want[r["notification_id"]], r["notification_id"]
+        counts = pd.Series([r["legacy_generation"]["writer_requested"] for r in recs]).value_counts()
         assert set(counts.index) == set(C.WRITER_MODELS) and counts.max() - counts.min() <= 1, (s, counts.to_dict())
-        for band, grp in pd.DataFrame([{"band": str(r["sampling_band"]), "w": r["generation"]["writer_requested"]}
+        for band, grp in pd.DataFrame([{"band": str(r["sampling_band"]), "w": r["legacy_generation"]["writer_requested"]}
                                        for r in recs]).groupby("band"):
             c = grp.w.value_counts().reindex(list(C.WRITER_MODELS), fill_value=0)
             assert c.max() - c.min() <= 1, (s, band, c.to_dict())
@@ -197,15 +197,15 @@ def test_writers_split_evenly(notes):
 
 def test_writer_that_answered(notes):
     """Lists any text written by a fallback model instead of the writer asked for."""
-    swapped = [(r["notification_id"], r["generation"]["writer_requested"], r["generation"]["model"])
-               for s in SETS for r in notes[s] if not r["generation"]["model"].startswith(r["generation"]["writer_requested"])]
+    swapped = [(r["notification_id"], r["legacy_generation"]["writer_requested"], r["legacy_generation"]["model"])
+               for s in SETS for r in notes[s] if not r["legacy_generation"]["model"].startswith(r["legacy_generation"]["writer_requested"])]
     assert len(swapped) <= 3, swapped
 
 
 def test_spelling_ahpra(notes):
     for s in SETS:
         for r in notes[s]:
-            assert "AHPRA" not in r["text"]
+            assert "AHPRA" not in r["legacy_text"]
 
 
 # 6. The same seed produces identical structured data
