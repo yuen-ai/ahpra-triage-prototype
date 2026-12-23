@@ -90,6 +90,15 @@ def pick(rng, seq):
     return seq[int(rng.integers(len(seq)))]
 
 
+def no_conflict(value: str, replacement: str) -> str:
+    """Fields the narrative writer never sees (witnesses, consent, raised elsewhere) must not
+    assert something the narrative may contradict. v0.1 drew "No" or "not able to consent"
+    at random, which clashed with some narratives (found by the extraction baseline). The
+    same random draw is kept, so every other field stays as it was; only a definite answer
+    the truth record does not support is replaced."""
+    return replacement if value in ("No", "They are not able to consent") else value
+
+
 def fmt_date(d: date, style: int) -> str:
     return [f"{d:%d/%m/%Y}", f"{d.day} {d:%B %Y}", f"{d.day}/{d.month}/{d:%y}", f"{d:%B} {d.day}"][style]
 
@@ -172,7 +181,8 @@ def build_fields(rec: dict, pracs: pd.DataFrame, mismatch: str | None):
     # Step 4: authorised representative
     acting = role in ("family member", "other")
     rep = {"making_this_on_behalf_of_someone_else": "Yes" if acting else "No",
-           "do_you_have_their_consent": pick(rng, ["Yes", "Yes", "No", "They are not able to consent"]) if acting else None}
+           "do_you_have_their_consent": no_conflict(pick(rng, ["Yes", "Yes", "No", "They are not able to consent"]), "Yes")
+           if acting else None}
 
     # Step 5 (practitioner details; part of "about the concern")
     practitioners = []
@@ -226,11 +236,11 @@ def build_fields(rec: dict, pracs: pd.DataFrame, mismatch: str | None):
     if "multiple_practitioners" in kinds:
         witnesses = "Yes"
     else:
-        witnesses = pick(rng, ["No", "No", "Not sure", ""])
+        witnesses = no_conflict(pick(rng, ["No", "No", "Not sure", ""]), "")
     if rec["related_complaint_id"]:
         raised = {"raised_already": "Yes", "details": "I made an earlier complaint to Ahpra"}
     else:
-        raised = {"raised_already": pick(rng, ["No", "No", "No", "Not sure"]), "details": ""}
+        raised = {"raised_already": no_conflict(pick(rng, ["No", "No", "No", "Not sure"]), ""), "details": ""}
     incident = {"dates": typed_dates, "where": main["workplace"] or "", "what_happened": None,
                 "were_there_witnesses": witnesses, "has_this_been_raised_elsewhere": raised}
 
@@ -247,6 +257,24 @@ def build_fields(rec: dict, pracs: pd.DataFrame, mismatch: str | None):
               "documents": docs, "review": {"submitted_at": submitted.isoformat(timespec="minutes"),
                                             "declaration_accepted": "Yes"}}
     return fields, errors, form_kinds
+
+
+# Fields that state no fact from the truth record. A change to them alone keeps the narrative
+# and its fact check (the narrative writer never sees any form field).
+NO_FACT_PATHS = ["incident.what_happened", "incident.were_there_witnesses",
+                 "incident.has_this_been_raised_elsewhere.raised_already",
+                 "authorised_representative.do_you_have_their_consent"]
+
+
+def strip(fields: dict, paths: list[str]) -> dict:
+    f = copy.deepcopy(fields)
+    for p in paths:
+        *head, last = p.split(".")
+        cur = f
+        for h in head:
+            cur = cur[h]
+        cur[last] = None
+    return f
 
 
 def get_path(fields: dict, path: str):
@@ -373,13 +401,15 @@ def build_forms(recs_by_set: dict[str, list[dict]], pracs: pd.DataFrame) -> None
             fields, errors, kinds = build_fields(r, pracs, plan.get(r["notification_id"]))
             old = r.get("form")
             if old:
-                old_fields = copy.deepcopy(old["fields"])
-                kept_text = old_fields["incident"].pop("what_happened")
-                cmp = copy.deepcopy(fields)
-                cmp["incident"].pop("what_happened")
-                if cmp == old_fields and old["planted_errors"] == errors:
+                kept_text = old["fields"]["incident"]["what_happened"]
+                if strip(old["fields"], NO_FACT_PATHS) == strip(fields, NO_FACT_PATHS) and old["planted_errors"] == errors:
                     fields["incident"]["what_happened"] = kept_text
-                    r["channel"], r["form"] = "online_form", {**old, "fields": fields}
+                    form = {**old, "form_model_version": C.FORM_MODEL_VERSION, "fields": fields}
+                    changed = [p for p in NO_FACT_PATHS if get_path(old["fields"], p) != get_path(fields, p)]
+                    if changed and form.get("fact_check"):  # these fields hold no facts, so the check stands
+                        form["fact_check"] = {**form["fact_check"], "fields_changed_after_check":
+                                              sorted(set(form["fact_check"].get("fields_changed_after_check", [])) | set(changed))}
+                    r["channel"], r["form"] = "online_form", form
                     continue
             r["channel"] = "online_form"
             r["form"] = {"form_model_version": C.FORM_MODEL_VERSION, "fields": fields,

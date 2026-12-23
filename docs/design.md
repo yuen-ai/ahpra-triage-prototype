@@ -94,6 +94,8 @@ Failing any check routes the case to a person.
 
 Routing such a case to a person is scored as correct. A confident match is scored as wrong, even if it happens to name the right practitioner. Which notifications fall in this group is worked out from what each form actually says, not from its planted hard-case type, and the list is reviewed before scoring.
 
+**Issue categories** (decided 23 Dec 2026): the extraction may give more than one PRONE-HP category, but must choose one as the primary category, the one that best describes the main concern. Accuracy is scored on the primary category; further categories are recorded and reported (how often a true second category is found, how often extra ones are added) but are not counted as errors. Every category given, primary or not, counts towards the high-risk check, so a high-risk secondary issue still blocks fast-tracking.
+
 **Extraction model** (decided 23 Dec 2026): Claude Opus 5.6 (`claude-opus-5-6`). In real use no notification is written by Claude, and Opus 5.6 wrote none of the test data (written by Claude Opus 5.5 and Claude Sonnet 5.6). All test text is still Claude-written, so results may be somewhat better than on real notifications; this is stated with every result.
 
 **After deployment.** A person reviews a random weekly sample of fast-tracked cases so that any decline in performance shows up in the data, not in a later complaint.

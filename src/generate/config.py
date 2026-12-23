@@ -190,7 +190,7 @@ SAMPLING_BANDS = [("<=4", 4), ("5-14", 14), ("15-24", 24), ("25-34", 34), ("35+"
 # The field list approximates Ahpra's published "Raise a concern" steps and information
 # requirements; it has not been checked against the live form.
 # ---------------------------------------------------------------------------
-FORM_MODEL_VERSION = "v0.1-approx"
+FORM_MODEL_VERSION = "v0.2-approx"  # v0.2: witnesses, consent and raised-elsewhere no longer contradict the narrative
 FORM_TEXT_PROMPT_VERSION = "form-text-v1"
 FORM_CHECK_PROMPT_VERSION = "form-check-v1"
 FORM_MIN_WORDS, FORM_MAX_WORDS = 40, 400
@@ -208,5 +208,5 @@ FORM_MISMATCHES = {"representative": 4, "hard_cases": 4}
 # ---------------------------------------------------------------------------
 EXTRACT_MODEL = "claude-opus-5-6"   # wrote none of the test data
 EXTRACT_EFFORT = "medium"           # the model's default; revisit after the baseline
-EXTRACT_PROMPT_VERSION = "extract-v1"
+EXTRACT_PROMPT_VERSION = "extract-v3"  # v2: one primary issue plus other_issues; v3: coding rules, vague-but-consistent fields are not conflicts
 EVAL_RESULTS_DIR = ROOT / "evals" / "results"

@@ -92,7 +92,7 @@ There are three sets with one record per line:
 | date_received | ISO date, 1 July – 30 November 2025 |
 | incident_dates | ISO dates the incident happened (1 or 2) |
 | practitioners | List. Each item: `practitioner_id` (null if not on the register), and what the notifier knows: `name_as_written` (including planted typos and nicknames), `profession` (in the notifier's words), `workplace`, `registration_number` (null if not given; may be deliberately wrong) |
-| issue_categories | PRONE-HP categories, 1 or 2 |
+| issue_categories | PRONE-HP categories, 1 or 2. **The first is the main (primary) category**, which extraction is scored on; any second is a further category. The template "bruise and numbness after a procedure; did not explain the risks" lists Procedures, then Treatment, communication and other clinical issues (changed 23 Dec 2026; labels only, no text changed) |
 | summary_facts | 3–6 short facts the text must contain |
 | hard_case_types | Planted types (list, may be empty). `nsw_or_qld_practitioner` is also tagged automatically in every set |
 | related_complaint_id | For `refers_to_earlier_incident`: the complaint_history row the notifier refers to; otherwise null |
@@ -124,13 +124,13 @@ There are three sets with one record per line:
 
 ### Online form
 
-> **Caveat.** The field list is an approximation (`form_model_version: "v0.1-approx"`), built from the steps shown on Ahpra's online form and Ahpra's published list of information a notifier may need to provide. **It has not been checked against the live form.** Nothing in this project opens or submits anything to the Ahpra portal.
+> **Caveat.** The field list is an approximation (`form_model_version: "v0.2-approx"`), built from the steps shown on Ahpra's online form and Ahpra's published list of information a notifier may need to provide. **It has not been checked against the live form.** Nothing in this project opens or submits anything to the Ahpra portal.
 
 `form` holds:
 
 | Key | Meaning |
 | --- | --- |
-| form_model_version | `v0.1-approx` |
+| form_model_version | `v0.2-approx`. v0.2 (23 Dec 2026): the witnesses, consent and raised-elsewhere answers no longer give a definite "No" (or "not able to consent") that the narrative could contradict, because the narrative writer never sees them; the extraction baseline found such clashes. The same random draws are kept, so no other field changed; the narratives and their fact checks stand, and `fact_check.fields_changed_after_check` lists the changed fields |
 | fields | One key per form step, as the notifier filled it in (below) |
 | planted_errors | Every deliberate inconsistency in `fields`, as `{field, type, typed_value, true_value}` |
 | hard_case_types | Form-level hard cases: `field_narrative_mismatch`, or empty. The record's own `hard_case_types` still apply |

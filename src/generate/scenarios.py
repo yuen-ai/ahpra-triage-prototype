@@ -11,6 +11,8 @@ category. Placeholders:
   "patient"  - the notifier is the patient, a family member or other contact
   "observer" - the notifier is a colleague or employer
 `fits` limits a scenario to profession groups; None means any profession.
+`also` (optional) lists further categories the facts cover; the record gets them after the
+main category, which stays first (the primary category for scoring).
 """
 
 DOC, NUR, MID, DEN, PSY, PHA = "doctor", "nurse", "midwife", "dental", "psych", "pharm"
@@ -135,7 +137,9 @@ SCENARIOS = {
         dict(who="patient", fits={DEN}, facts=[
             "{P} removed the wrong tooth during {pt}'s {svc}.",
             "{P} did not check the treatment plan first."]),
-        dict(who="patient", fits={DOC, ALLIED, NUR}, facts=[
+        # Procedures is the main category; not explaining the risks is also clinical communication
+        # [agreed 23 Dec 2026], so the record lists both, Procedures first.
+        dict(who="patient", fits={DOC, ALLIED, NUR}, also=["Treatment, communication and other clinical issues"], facts=[
             "{Pt} was left with a large bruise and numbness after a procedure by {P}.",
             "{P} did not explain the risks before starting."]),
         dict(who="observer", fits={DOC, DEN, NUR, MID}, facts=[

@@ -27,21 +27,44 @@ PROFESSIONS = sorted({p[0] for p in C.PROFESSIONS}) + ["Not stated"]
 ROLES = ["patient", "family member", "colleague", "employer", "other"]
 REVIEW_REASONS = ["field_narrative_conflict", "practitioner_unclear", "date_unclear", "issue_unclear", "other"]
 
+# Category guide with coding rules (extract-v3, 23 Dec 2026). The rules are general, written
+# for every category as a coding manual would be, not for particular test notifications.
 ISSUE_GUIDE = {
-    "Physical health": "a physical illness or condition affecting the practitioner's ability to practise safely",
-    "Mental health": "a mental health condition affecting the practitioner's ability to practise safely",
-    "Substance use": "alcohol or drug use by the practitioner",
-    "Records and reports": "clinical notes, reports, certificates or other documents that are false, missing or not provided",
-    "Use or supply of medications": "the practitioner taking, diverting, or improperly giving or supplying medicines (not clinical prescribing decisions)",
-    "Honesty": "dishonesty: false claims about qualifications, fraudulent billing, lying",
-    "Fees and servicing": "charges, billing disputes, or the way a service was provided commercially",
-    "Interpersonal behaviour": "rudeness, aggression, bullying, disrespect or poor conduct towards patients or others",
-    "Sexual boundaries": "sexual or romantic conduct, comments or contact with a patient",
-    "Compliance with conditions": "breaching conditions or undertakings on registration",
-    "Other conduct issues": "other conduct, including practising while not registered or claiming a title they do not hold",
-    "Prescribing or dispensing": "clinical decisions about prescribing or dispensing medicines",
-    "Procedures": "how a procedure or operation was carried out",
-    "Treatment, communication and other clinical issues": "assessment, diagnosis, treatment, follow-up or clinical communication",
+    "Physical health": "a physical illness, injury or condition that may affect the practitioner's ability to practise "
+                       "safely (for example visibly unwell, falls, tremor at work)",
+    "Mental health": "a mental health condition, distress or confusion that may affect the practitioner's ability to "
+                     "practise safely, including thoughts of self-harm",
+    "Substance use": "the practitioner's own use of alcohol or drugs, or signs of being affected by them at work. "
+                     "Missing drugs found together with signs of use: Substance use is primary",
+    "Records and reports": "clinical notes, reports, certificates or other documents that are false, missing, "
+                           "incomplete or not provided. False notes made for billing: Honesty is primary",
+    "Use or supply of medications": "the practitioner taking or diverting medicines, or giving or supplying them "
+                                    "outside proper practice (for example without a prescription). Not ordinary "
+                                    "clinical prescribing decisions, which are Prescribing or dispensing",
+    "Honesty": "deliberate dishonesty: false claims about qualifications or status, billing for services not "
+               "provided, lying or falsifying. A charge that is only higher than expected is Fees and servicing",
+    "Fees and servicing": "the amount charged, unexpected or unexplained bills, refunds, and the commercial side of a "
+                          "service. Add Honesty only when deception is described",
+    "Interpersonal behaviour": "rudeness, aggression, bullying, dismissiveness, swearing or disrespect towards patients, "
+                               "families or staff. Not poor clinical communication, which is Treatment, communication "
+                               "and other clinical issues",
+    "Sexual boundaries": "sexual or romantic conduct, comments, messages or contact with a patient, including asking a "
+                         "patient out and inappropriate touching or examination. Always primary when present",
+    "Compliance with conditions": "breaching conditions, undertakings or rules the practitioner is bound to follow, "
+                                  "including a required chaperone not being present",
+    "Other conduct issues": "professional conduct not covered above: advertising and public claims about treatments or "
+                            "cures, breaches of patient privacy or confidentiality, practising while not registered, "
+                            "and using a protected title they do not hold. Advice given as part of such conduct (for "
+                            "example to stop other care) does not make it primarily a clinical issue",
+    "Prescribing or dispensing": "clinical decisions about which medicine, dose or strength to prescribe or dispense, "
+                                 "and dispensing errors",
+    "Procedures": "how a procedure, operation or hands-on intervention was carried out, and harm from it. Consent and "
+                  "explaining risks for that procedure are part of it: Procedures is primary, and Treatment, "
+                  "communication and other clinical issues may be added as another category",
+    "Treatment, communication and other clinical issues": "assessment, examination, diagnosis, treatment, follow-up, "
+                                                          "acting on results, and clinical communication (explaining "
+                                                          "results or conditions). Use as primary only when no more "
+                                                          "specific category above fits the main concern",
 }
 
 SYSTEM = """You prepare notifications for triage at Ahpra, the Australian Health Practitioner Regulation Agency. You receive one submission from Ahpra's online "Raise a concern" form as JSON: structured fields typed by the notifier, and a free-text "what_happened" account. Extract what the submission says, in the JSON format requested.
@@ -51,13 +74,13 @@ Rules:
 2. Practitioners: list each health practitioner the concern is about, in the order they appear. Give each name exactly as the notifier wrote it, keeping their spelling, nicknames and titles; do not correct it. Use the practitioner's personal name: if a name field holds something else (such as a clinic name or "don't know"), take the name from elsewhere in the submission, or use null. Give the registration number exactly as written, or null if none is given ("don't know" and similar mean none).
 3. Profession: choose the registered profession the notifier describes, mapping everyday words (for example "GP" or "surgeon" is a Medical practitioner, "physio" a Physiotherapist, "chemist" a Pharmacist). If it is unclear or the submission contradicts itself, choose the best-supported value and flag it.
 4. Notifier: their role, and whether this is a mandatory notification (a notification the notifier says they are required to make, typically from a registered practitioner or employer). Otherwise it is voluntary.
-5. Issue categories: choose every category from the list that the concern is about, usually one or two. Use only the categories listed.
+5. Issue categories: choose exactly one primary category, the one that best describes the main concern, following the coding rules in the category list below. Then list in other_issues any further categories the concern is also clearly about (often none). Do not repeat the primary category in other_issues. Use only the categories listed.
 6. Incident dates: each date the incident(s) happened, as YYYY-MM-DD. If only a month or a range is given, use null for the date and copy what was written.
 7. Earlier complaint: true only if the notifier says they have already complained about this practitioner to Ahpra or another body.
 8. Quotes: for every value, give a short supporting quote copied exactly, character for character, from one field or from what_happened. Use null only when the value itself is null.
-9. Human review: set needs_human_review to true, and list each reason, when the submission does not support a single confident reading. For example: a structured field and what_happened disagree about a name, date or other detail; it is unclear which practitioner is meant; a key date is missing or contradictory; or the issue cannot be classified. Do not flag ordinary gaps, such as a missing registration number, when nothing conflicts. When fields conflict, still give the value you consider best supported, and flag it.
+9. Human review: set needs_human_review to true, and list each reason, when the submission does not support a single confident reading. For example: a structured field and what_happened disagree about a name, date or other detail; it is unclear which practitioner is meant; a key date is missing or contradictory; or the issue cannot be classified. Do not flag ordinary gaps, such as a missing registration number, when nothing conflicts. A field that is vaguer than what_happened but consistent with it is not a conflict: for example a month or date range that contains the date given in what_happened, a blank or "don't know" answer, or a general word ("specialist", "doctor") for a more specific one. When fields conflict, still give the value you consider best supported, and flag it.
 
-Issue categories:
+Issue categories and coding rules:
 """ + "\n".join(f"- {k}: {v}" for k, v in ISSUE_GUIDE.items())
 
 
@@ -66,6 +89,9 @@ def nullable(schema: dict) -> dict:
 
 
 QUOTE = {"type": ["string", "null"]}
+ISSUE = {"type": "object",
+         "properties": {"category": {"type": "string", "enum": list(ISSUE_GUIDE)}, "quote": {"type": "string"}},
+         "required": ["category", "quote"], "additionalProperties": False}
 SCHEMA = {
     "type": "object",
     "properties": {
@@ -82,10 +108,8 @@ SCHEMA = {
             "additionalProperties": False}},
         "notifier_role": {"type": "string", "enum": ROLES}, "notifier_role_quote": QUOTE,
         "notifier_type": {"type": "string", "enum": ["voluntary", "mandatory"]}, "notifier_type_quote": QUOTE,
-        "issue_categories": {"type": "array", "minItems": 1, "items": {
-            "type": "object",
-            "properties": {"category": {"type": "string", "enum": list(ISSUE_GUIDE)}, "quote": {"type": "string"}},
-            "required": ["category", "quote"], "additionalProperties": False}},
+        "primary_issue": ISSUE,
+        "other_issues": {"type": "array", "items": ISSUE},
         "incident_dates": {"type": "array", "items": {
             "type": "object",
             "properties": {"date": nullable({"type": "string", "format": "date"}), "as_written": {"type": "string"},
@@ -99,7 +123,7 @@ SCHEMA = {
             "required": ["reason", "detail"], "additionalProperties": False}},
     },
     "required": ["practitioners", "notifier_role", "notifier_role_quote", "notifier_type", "notifier_type_quote",
-                 "issue_categories", "incident_dates", "refers_to_earlier_complaint", "earlier_complaint_quote",
+                 "primary_issue", "other_issues", "incident_dates", "refers_to_earlier_complaint", "earlier_complaint_quote",
                  "needs_human_review", "review_reasons"],
     "additionalProperties": False,
 }

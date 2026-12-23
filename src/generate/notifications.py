@@ -28,6 +28,8 @@ ISSUE_W = {i[1]: i[2] for i in C.ISSUES}
 ALL_NICKS = {n for v in NICKNAMES.values() for n in v}
 # Generated fields kept when a truth record is rebuilt unchanged (text.py, check.py, render_channels.py)
 KEPT_ON_REBUILD = ("legacy_text", "legacy_generation", "legacy_fact_check", "channel", "form")
+# Truth fields no writer sees: changing only these keeps the generated text
+LABEL_ONLY_KEYS = {"issue_categories", "high_risk_issue"}
 
 # Hard-case recipes: each list is one notification; every type appears at least once.
 # The list is repeated in order until the hard-case set reaches SET_SIZES["hard_cases"].
@@ -170,6 +172,7 @@ class Builder:
 
     def scenario_facts(self, issue, group, role, P, pt, svc):
         sc = self.choice(self.scenarios_for(issue, group, role))
+        self.last_also = list(sc.get("also", []))  # categories the template's facts also cover
         out = []
         for f in sc["facts"]:
             f = f.format(P=P, pt=pt, Pt=pt[0].upper() + pt[1:], svc=svc)
@@ -222,12 +225,16 @@ class Builder:
             extra.append(f"{m2['name_as_written']} was there at the time and did nothing to stop it.")
         P = m["name_as_written"]
         facts = self.scenario_facts(issue, group, role, P, pt, svc)
+        also = self.last_also
         issues = [issue]
         if not hard and self.rng.random() < 0.2:
             second = self.pick_issue(group, role, notifier_type)
             if second != issue:
                 issues.append(second)
                 facts.append(self.scenario_facts(second, group, role, P, pt, svc)[0])
+        # A template whose facts cover a second category lists it in `also`: added after the main
+        # category (which stays first), with no random draw, so other records are unchanged.
+        issues += [a for a in also if a not in issues]
         facts.append(f"This happened on {when_text(incidents)}.")
         facts += extra
         if m["workplace"] and len(facts) < 6:
@@ -382,7 +389,10 @@ def main():
         old = {r["notification_id"]: r for r in read_jsonl(path)} if path.exists() else {}
         for r in recs:  # keep text already generated for an unchanged truth record
             prev = old.get(r["notification_id"])
-            if prev and {k: prev.get(k) for k in r} == r:
+            # The writers never see the issue labels (only the facts), so a change to the labels
+            # alone keeps the text and its checks.
+            same = prev and all(prev.get(k) == v for k, v in r.items() if k not in LABEL_ONLY_KEYS)
+            if same:
                 r.update({k: prev[k] for k in KEPT_ON_REBUILD if k in prev})
         write_jsonl(path, recs)
         mand = sum(r["notifier_type"] == "mandatory" for r in recs)

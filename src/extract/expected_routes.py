@@ -5,8 +5,9 @@ hard-case type alone. Each record gets route "person" or "auto" and its reasons:
 
   Form level (the extraction step can and should flag these):
     field_narrative_conflict  a structured field disagrees with what_happened: a planted
-                              field_narrative_mismatch, or an incident date in the dates field
-                              that the narrative was never given (generator gap, see README)
+                              field_narrative_mismatch; a planted wrong profession in the field
+                              while the narrative states the true one; or an incident date in
+                              the dates field that the narrative was never given
   Register level (for the matching step, design doc step 7; listed now for review):
     no_register_match         the named practitioner is not on the register
     unmatched_registration    the registration number given matches no one
@@ -18,15 +19,27 @@ Output: evals/labels/expected_routes.json. Run: python -m src.extract.expected_r
 from __future__ import annotations
 
 import json
+import re
 from datetime import date
 
 import pandas as pd
 
 from src.generate import config as C
+from src.generate import scenarios as S
 from src.generate.notifications import fmt, read_jsonl
 
 SETS = ["representative", "hard_cases", "stress_test"]
 FORM_LEVEL = {"field_narrative_conflict"}
+
+# Everyday profession words -> registered profession. A wrong profession in the form is a
+# conflict only when both words name registered professions and they differ ("surgeon" vs
+# "GP" is not: both are medical practitioners). Vague or unregistered words ("therapist",
+# "counsellor", "carer", "dental nurse") contradict nothing and are left out.
+_SPECIALTIES = {p[1] for p in C.PROFESSIONS if p[0] == "Medical practitioner"}
+LAY_TO_PROFESSION = {lay: "Medical practitioner" if key in _SPECIALTIES else key
+                     for key, lays in S.LAY_PROFESSION.items() for lay in lays}
+LAY_TO_PROFESSION.update({"specialist": "Medical practitioner", "surgeon": "Medical practitioner",
+                          "orthodontist": "Dental practitioner"})
 OUT = C.ROOT / "evals" / "labels" / "expected_routes.json"
 
 
@@ -69,6 +82,13 @@ def routes() -> dict:
                 reasons.append({"reason": "field_narrative_conflict",
                                 "detail": f"dates field includes {unstated}, which the narrative was not given"})
             wrong_prof = {e["field"] for e in f["planted_errors"] if e["type"] == "wrong_profession"}
+            narrative = f["fields"]["incident"]["what_happened"] or ""
+            for e in f["planted_errors"]:
+                typed, true = LAY_TO_PROFESSION.get(e["typed_value"]), LAY_TO_PROFESSION.get(e["true_value"])
+                if (e["type"] == "wrong_profession" and typed and true and typed != true
+                        and re.search(rf"\b{re.escape(e['true_value'])}\b", narrative, re.I)):
+                    reasons.append({"reason": "field_narrative_conflict",
+                                    "detail": f'profession field "{e["typed_value"]}", narrative says "{e["true_value"]}"'})
             state = f["fields"]["before_you_begin"]["incident_state"]
             for k, m in enumerate(r["practitioners"]):
                 if m["practitioner_id"] is None:

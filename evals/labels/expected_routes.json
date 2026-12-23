@@ -83,8 +83,13 @@
  },
  "N-R012": {
   "set": "representative",
-  "route": "auto",
-  "reasons": [],
+  "route": "person",
+  "reasons": [
+   {
+    "reason": "field_narrative_conflict",
+    "detail": "profession field \"chiropractor\", narrative says \"physio\""
+   }
+  ],
   "hard_case_types": []
  },
  "N-R013": {
@@ -213,8 +218,13 @@
  },
  "N-R030": {
   "set": "representative",
-  "route": "auto",
-  "reasons": [],
+  "route": "person",
+  "reasons": [
+   {
+    "reason": "field_narrative_conflict",
+    "detail": "profession field \"nurse\", narrative says \"doctor\""
+   }
+  ],
   "hard_case_types": []
  },
  "N-R031": {
@@ -1024,8 +1034,13 @@
  },
  "N-R138": {
   "set": "representative",
-  "route": "auto",
-  "reasons": [],
+  "route": "person",
+  "reasons": [
+   {
+    "reason": "field_narrative_conflict",
+    "detail": "profession field \"doctor\", narrative says \"nurse\""
+   }
+  ],
   "hard_case_types": []
  },
  "N-R139": {
@@ -1206,8 +1221,13 @@
  },
  "N-R165": {
   "set": "representative",
-  "route": "auto",
-  "reasons": [],
+  "route": "person",
+  "reasons": [
+   {
+    "reason": "field_narrative_conflict",
+    "detail": "profession field \"midwife\", narrative says \"nurse\""
+   }
+  ],
   "hard_case_types": []
  },
  "N-R166": {

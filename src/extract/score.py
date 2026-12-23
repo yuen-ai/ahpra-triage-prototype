@@ -3,8 +3,12 @@
 Reads evals/results/<run_id>/extractions.jsonl and writes scores.json and report.md there.
 
 Scored per field: practitioner names (as written), profession (register profession),
-workplace, registration number, notifier role and type, issue categories, incident dates,
-earlier complaint. Also:
+workplace, registration number, notifier role and type, primary issue category, incident
+dates, earlier complaint. Issue categories (decided 23 Dec 2026): Claude may give several but
+must pick one primary. The primary is scored against the truth record's first (main)
+category. Further categories are not counted as errors; the report shows how often the
+truth's secondary category was found and how many extra categories were added.
+(extract-v1 runs had no primary: their first listed category is used, and marked.) Also:
   grounding            every non-null quote appears verbatim in the form
   knowing when unsure  of the forms that should go to a person for a form-level reason
                        (evals/labels/expected_routes.json), the share flagged; target 95%.
@@ -32,7 +36,16 @@ from src.extract.expected_routes import FORM_LEVEL, OUT as ROUTES
 
 SETS = ["representative", "hard_cases", "stress_test"]
 FIELDS = ["practitioner_count", "name", "profession", "workplace", "registration_number", "notifier_role",
-          "notifier_type", "issue_categories", "incident_dates", "earlier_complaint"]
+          "notifier_type", "primary_issue", "incident_dates", "earlier_complaint"]
+
+
+def issues_of(e: dict) -> tuple[str, list[str]]:
+    """(primary, all categories) from a v2 extraction, or from a v1 one (first listed as primary)."""
+    if "primary_issue" in e:
+        primary = e["primary_issue"]["category"]
+        return primary, [primary] + [i["category"] for i in e["other_issues"] if i["category"] != primary]
+    cats = [i["category"] for i in e["issue_categories"]]
+    return cats[0], cats
 CAVEAT = ("All notifications in this suite were written by Claude (Opus 5.5 and Sonnet 5.6) and checked by Claude "
           "(Opus 5.5); the extraction model is Claude Opus 5.6. Real notifications are written by people, so these "
           "results are likely to be better than on real notifications (accepted limitation, docs/design.md).")
@@ -73,7 +86,8 @@ def quotes(e: dict) -> list[str]:
     q = [e.get("notifier_role_quote"), e.get("notifier_type_quote"), e.get("earlier_complaint_quote")]
     for p in e["practitioners"]:
         q += [p["name_quote"], p["profession_quote"], p["workplace_quote"], p["registration_number_quote"]]
-    q += [i["quote"] for i in e["issue_categories"]] + [d["quote"] for d in e["incident_dates"]]
+    issues = ([e["primary_issue"]] + e["other_issues"]) if "primary_issue" in e else e["issue_categories"]
+    q += [i["quote"] for i in issues] + [d["quote"] for d in e["incident_dates"]]
     return [x for x in q if x]
 
 
@@ -101,8 +115,14 @@ def score_record(rec: dict, res: dict, register: pd.DataFrame, route: dict) -> d
     ok.update(name=name, profession=prof, workplace=work, registration_number=reg)
     ok["notifier_role"] = e["notifier_role"] == rec["notifier_role"]
     ok["notifier_type"] = e["notifier_type"] == rec["notifier_type"]
-    got_issues = {i["category"] for i in e["issue_categories"]}
-    ok["issue_categories"] = got_issues == set(rec["issue_categories"])
+    primary, all_cats = issues_of(e)
+    got_issues = set(all_cats)
+    ok["primary_issue"] = primary == rec["issue_categories"][0]
+    row["truth_secondary"] = rec["issue_categories"][1:]
+    row["secondary_found"] = [c for c in rec["issue_categories"][1:] if c in got_issues]
+    row["extra_issues"] = sorted(got_issues - set(rec["issue_categories"]))
+    row["truth_in_any"] = rec["issue_categories"][0] in got_issues
+    row["all_categories_exact"] = got_issues == set(rec["issue_categories"])
     got_dates = {d["date"] for d in e["incident_dates"] if d["date"]}
     ok["incident_dates"] = got_dates == set(rec["incident_dates"])
     ok["earlier_complaint"] = e["refers_to_earlier_complaint"] == (rec["related_complaint_id"] is not None)
@@ -136,6 +156,11 @@ def report(rows: list[dict], meta: dict) -> tuple[dict, str]:
     s["field_accuracy"] = {f: float(df[f"ok_{f}"].mean()) for f in FIELDS}
     tp, fp, fn = df.issue_tp.sum(), df.issue_fp.sum(), df.issue_fn.sum()
     s["issue_precision"], s["issue_recall"] = float(tp / (tp + fp)), float(tp / (tp + fn))
+    n_sec = int(df.truth_secondary.map(len).sum())
+    s["secondary_issues"] = {"truth_secondary": n_sec, "found": int(df.secondary_found.map(len).sum()),
+                             "forms_with_extra": int((df.extra_issues.map(len) > 0).sum()),
+                             "main_category_listed_anywhere": float(df.truth_in_any.mean()),
+                             "all_categories_exact": float(df.all_categories_exact.mean())}
     nq, nbad = int(df.quotes.sum()), int(df.ungrounded.map(len).sum())
     s["grounding"] = {"quotes": nq, "ungrounded": nbad, "rate": (nq - nbad) / nq if nq else None}
     exp = df[df.form_level_expected]
@@ -169,11 +194,16 @@ def report(rows: list[dict], meta: dict) -> tuple[dict, str]:
     L = [f"# Extraction results: {meta['run_id']}", "",
          f"Model `{meta['model']}` (effort {meta['effort']}), prompt `{meta['prompt_version']}`, "
          f"{len(rows)} forms, {len(s['errors'])} errors. Estimated cost US${meta.get('estimated_cost_usd')}.", "",
+         *([("> extract-v1 had no primary category: the first category listed is scored as primary."), ""]
+           if meta["prompt_version"] == "extract-v1" else []),
          f"> **Caveat.** {CAVEAT}", "", "## Headline", "",
          "| Measure | Result | Target |", "| --- | --- | --- |"]
     for f in FIELDS:
         L.append(f"| Accuracy: {f} | {pct(int(df[f'ok_{f}'].sum()), len(df))} | 95% |")
-    L += [f"| Issue categories precision / recall | {s['issue_precision']:.1%} / {s['issue_recall']:.1%} | |",
+    si = s["secondary_issues"]
+    L += [f"| Secondary category found (truth has two) | {pct(si['found'], si['truth_secondary'])} | |",
+          f"| Forms with extra categories (not errors) | {pct(si['forms_with_extra'], len(df))} | |",
+          f"| All categories exactly right (old v1 measure) | {si['all_categories_exact']:.1%} | |",
           f"| Grounding (quotes verbatim in form) | {pct(nq - nbad, nq)} | 100% |",
           f"| Knowing when unsure (form-level cases flagged) | {pct(s['knowing_when_unsure']['flagged'], len(exp))} | 95% |",
           f"| Unnecessary flags (clear forms flagged) | {pct(s['unnecessary_flags']['flagged'], len(clear))} | not set |",
@@ -185,12 +215,12 @@ def report(rows: list[dict], meta: dict) -> tuple[dict, str]:
     L += [f"Register-level cases for the matching step (not scored here): {', '.join(s['register_level_for_matching_step'])}", ""]
 
     def table(title, d):
-        out = [f"## {title}", "", "| Group | n | All fields | Name | Profession | Workplace | Reg no. | Role | Type | Issues | Dates |",
+        out = [f"## {title}", "", "| Group | n | All fields | Name | Profession | Workplace | Reg no. | Role | Type | Primary issue | Dates |",
                "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
         for k, v in d.items():
             out.append(f"| {k} | {v['n']} | {v['all_fields']:.0%} | {v['name']:.0%} | {v['profession']:.0%} | "
                        f"{v['workplace']:.0%} | {v['registration_number']:.0%} | {v['notifier_role']:.0%} | "
-                       f"{v['notifier_type']:.0%} | {v['issue_categories']:.0%} | {v['incident_dates']:.0%} |")
+                       f"{v['notifier_type']:.0%} | {v['primary_issue']:.0%} | {v['incident_dates']:.0%} |")
         return out + [""]
     L += table("By set", s["by_set"]) + table("Representative set by risk band", s["by_band_representative"])
     L += table("By writer model", s["by_writer"]) + table("By planted form error", s["by_form_error_type"])

@@ -155,3 +155,13 @@ def test_registration_numbers_start_99(pracs, notes):
         for reg in found:
             assert reg[3:5] == "99", (r["notification_id"], reg)
             assert reg in real or "wrong_registration_number" in kinds, (r["notification_id"], reg)
+
+
+def test_no_fact_fields_never_contradict(notes):
+    """Witnesses, consent and raised-elsewhere hold no facts, so they never give a definite answer
+    the narrative could contradict (v0.1 drew "No" at random; fixed in form v0.2)."""
+    for r in all_recs(notes):
+        f = r["form"]["fields"]
+        assert f["incident"]["were_there_witnesses"] in ("", "Not sure", "Yes"), r["notification_id"]
+        assert f["incident"]["has_this_been_raised_elsewhere"]["raised_already"] in ("", "Not sure", "Yes")
+        assert f["authorised_representative"]["do_you_have_their_consent"] in (None, "Yes")
