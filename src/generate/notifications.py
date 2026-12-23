@@ -19,7 +19,7 @@ from . import history as H
 from . import scenarios as S
 from .practitioners import NICKNAMES
 
-SET_SIZES = {"representative": 100, "stress_test": 30}
+SET_SIZES = C.SET_SIZES
 RECEIVED_FROM, RECEIVED_TO = date(2025, 7, 1), date(2025, 11, 30)
 MANDATORY_ISSUES = {"Substance use", "Mental health", "Physical health", "Sexual boundaries",
                     "Treatment, communication and other clinical issues", "Procedures",
@@ -28,6 +28,7 @@ ISSUE_W = {i[1]: i[2] for i in C.ISSUES}
 ALL_NICKS = {n for v in NICKNAMES.values() for n in v}
 
 # Hard-case recipes: each list is one notification; every type appears at least once.
+# The list is repeated in order until the hard-case set reaches SET_SIZES["hard_cases"].
 HARD_CASES = [
     ["typo_in_name"],
     ["typo_in_name", "nsw_or_qld_practitioner"],
@@ -58,6 +59,8 @@ class Builder:
         self.rng = np.random.default_rng(seed)
         self.by_id = self.p.set_index("practitioner_id")
         self.weights = self._current_rates(base)
+        self.points = H.approx_points(self.p, held)
+        self.band = self.points.map(H.band_of)
         self.last_names = set(self.p.last_name)
         self.regs = set(self.p.registration_number)
         self.n = 0
@@ -168,9 +171,10 @@ class Builder:
         return out
 
     # ---- records -------------------------------------------------------
-    def record(self, set_name, notifier_type, pr=None, role=None, hard=(), high_risk_bias=False):
+    def record(self, set_name, notifier_type, pr=None, role=None, hard=(), high_risk_bias=False, band=None):
         hard = list(hard)
-        pr = pr if pr is not None else self.pick_practitioner()
+        if pr is None:
+            pr = self.pick_practitioner(None if band is None else (self.band == band).to_numpy())
         role = role or self.role_for(notifier_type)
         group = S.group_of(pr.profession)
         received, incidents = self.dates()
@@ -226,7 +230,8 @@ class Builder:
             if "nsw_or_qld_practitioner" in hard:
                 place += f" in {pr.state}"
             facts.append(f"It happened at {place}.")
-        return self.finish(set_name, notifier_type, role, received, incidents, practitioners, issues, facts, hard, related)
+        return self.finish(set_name, notifier_type, role, received, incidents, practitioners, issues, facts, hard,
+                           related, sampling_band=str(self.band[self.p.index[self.p.practitioner_id == pr.practitioner_id][0]]))
 
     def not_registered(self, set_name):
         role, notifier_type = "patient", "voluntary"
@@ -239,9 +244,10 @@ class Builder:
         m = {"practitioner_id": None, "name_as_written": P, "profession": "psychologist",
              "workplace": None, "registration_number": None}
         return self.finish(set_name, notifier_type, role, received, incidents, [m],
-                           [S.NOT_REGISTERED["issue"]], facts, ["practitioner_not_registered"], None)
+                           [S.NOT_REGISTERED["issue"]], facts, ["practitioner_not_registered"], None, sampling_band=None)
 
-    def finish(self, set_name, notifier_type, role, received, incidents, practitioners, issues, facts, hard, related):
+    def finish(self, set_name, notifier_type, role, received, incidents, practitioners, issues, facts, hard, related,
+               sampling_band):
         self.n += 1
         prefix = {"representative": "R", "hard_cases": "H", "stress_test": "S"}[set_name]
         return {
@@ -257,6 +263,7 @@ class Builder:
             "hard_case_types": sorted(set(hard), key=C.HARD_CASE_TYPES.index),
             "related_complaint_id": related,
             "high_risk_issue": notifier_type == "mandatory" or bool(set(issues) & C.HIGH_RISK_ISSUES),
+            "sampling_band": sampling_band,
         }
 
     # ---- hard-case helpers ---------------------------------------------
@@ -325,11 +332,15 @@ def build_notifications(pracs: pd.DataFrame, seed: int = C.SEED) -> dict[str, li
     n = SET_SIZES["representative"]
     types = ["mandatory"] * round(n * C.MANDATORY_SHARE) + ["voluntary"] * (n - round(n * C.MANDATORY_SHARE))
     b.rng.shuffle(types)
-    out["representative"] = [b.record("representative", t) for t in types]
+    labels = [lab for lab, _ in C.SAMPLING_BANDS]
+    bands = [labels[i * len(labels) // n] for i in range(n)]  # equal numbers per band
+    b.rng.shuffle(bands)
+    out["representative"] = [b.record("representative", t, band=k) for t, k in zip(types, bands)]
 
     b.new_set()
     hard = []
-    for kinds in HARD_CASES:
+    n = SET_SIZES["hard_cases"]
+    for kinds in (HARD_CASES * (n // len(HARD_CASES) + 1))[:n]:
         if kinds == ["practitioner_not_registered"]:
             hard.append(b.not_registered("hard_cases"))
             continue

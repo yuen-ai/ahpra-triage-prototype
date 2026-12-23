@@ -7,6 +7,8 @@ Every number here is tagged with where it came from:
   [Ahpra]        Ahpra's public registration number format
   [ASSUMPTION]   not in either paper; agreed with the project owner on 20 Dec 2026
                  or chosen as a generator setting. Listed in data/synthetic/README.md.
+  [TESTING]      chosen on 23 Dec 2026 to give the triage tests enough cases, not to
+                 match real-world rates. Listed in data/synthetic/README.md.
 """
 from datetime import date
 from pathlib import Path
@@ -117,8 +119,17 @@ ISSUES = [
 ISSUE_NAMES = [i[1] for i in ISSUES]
 ISSUE_HR = {i[1]: i[3] for i in ISSUES}
 
-# Overall complaint rate [PRONE-HP: 39,575 complaints / 2,305,763 person-years]
+# Overall complaint rate [PRONE-HP: 39,575 complaints / 2,305,763 person-years].
+# v0.1 calibrated to this; it left only 70 of 2,000 practitioners with any history.
 TARGET_RATE_PER_PY = 39575 / 2305763
+
+# [TESTING] From v0.2 the baseline is calibrated so this share of practitioners has at least
+# one complaint in the full simulated history (about 30% after the NSW/QLD gap). The hazard
+# ratios still decide who gets complaints, so the paper's risk pattern is kept.
+TARGET_SHARE_WITH_HISTORY = 0.40
+# [TESTING] No practitioner gets more than this many complaints in the 5 years. Without a cap
+# the prior-complaint hazard ratios run away at the higher rate (one person reached 58).
+MAX_COMPLAINTS_PER_PRACTITIONER = 12
 
 # High-risk issues [design doc]; "impairment" = Mental health + Physical health
 # [ASSUMPTION agreed 20 Dec 2026]. Any mandatory notification is also high risk.
@@ -150,10 +161,26 @@ HARD_CASE_TYPES = [
 ]
 
 # Generation settings for notification text
-MODEL = "claude-opus-5-5"
+# [TESTING, agreed 23 Dec 2026] Two writers, so triage accuracy can be compared on text from
+# each and any advantage on a model's own writing can be measured. Each set, and each sampling
+# band inside it, is split as evenly as possible between them (text.assign_writers).
+WRITER_MODELS = ("claude-opus-5-5", "claude-sonnet-5-6")
+# One checker for every text, so the check does not differ between the halves
+CHECK_MODEL = "claude-opus-5-5"
+# US$ per million input / output tokens, from the Claude pricing docs on 23 Dec 2026.
+# Used only to print an estimated cost in generation_log.json.
+PRICES = {"claude-opus-5-5": (4.0, 20.0), "claude-sonnet-5-6": (2.0, 10.0), "claude-sonnet-5-5": (2.0, 10.0)}
 EFFORT = "low"
 TEXT_PROMPT_VERSION = "text-v1"
 CHECK_PROMPT_VERSION = "check-v2"  # v2 also shows the checker the practitioner details
 RETRY_WORD_CAP = 420  # a retry after an over-length draft is told to stay under this
 MAX_REGENERATIONS = 2
 MIN_WORDS, MAX_WORDS = 80, 500
+
+# Notification set sizes [TESTING, agreed 23 Dec 2026]
+SET_SIZES = {"representative": 200, "hard_cases": 50, "stress_test": 50}
+
+# [TESTING, agreed 23 Dec 2026] The representative set draws the same number of subjects from
+# each of these bands of approximate PRONE-HP points (history.approx_points), so the fast track
+# and escalation both get enough cases. Upper bounds; the last band is open.
+SAMPLING_BANDS = [("<=4", 4), ("5-14", 14), ("15-24", 24), ("25-34", 34), ("35+", None)]

@@ -1,7 +1,8 @@
 """Step 4: write each notification's free text with Claude, from its truth record.
 
-Adds `text` and `generation` {model, prompt_version, generation_date, style, target_words,
-attempt} to every record in data/synthetic/notifications/*.jsonl.
+Adds `text` and `generation` {model, writer_requested, prompt_version, generation_date, style,
+target_words, attempt} to every record in data/synthetic/notifications/*.jsonl. Half the records
+in each set are written by each of config.WRITER_MODELS (see assign_writers).
 
 Run: python -m src.generate.text [--only N-R001,N-H003] [--limit 3]
 """
@@ -56,6 +57,22 @@ def style_for(rec: dict) -> tuple[str, int]:
     return styles[int(rng.integers(len(styles)))], LENGTHS[int(rng.integers(len(LENGTHS)))]
 
 
+def assign_writers(recs: list[dict]) -> dict[str, str]:
+    """Split one set between the writer models: inside each sampling band, records are put in
+    a fixed order from the seed and given to the writers in turn. The turn carries over from one
+    band to the next, so the set as a whole is split as evenly as possible too."""
+    order = lambda r: hashlib.sha256(f"{C.SEED}:writer:{r['notification_id']}".encode()).hexdigest()
+    bands = {}
+    for r in recs:
+        bands.setdefault(str(r.get("sampling_band")), []).append(r)
+    out, turn = {}, 0
+    for band in sorted(bands):
+        for r in sorted(bands[band], key=order):
+            out[r["notification_id"]] = C.WRITER_MODELS[turn % len(C.WRITER_MODELS)]
+            turn += 1
+    return out
+
+
 def user_prompt(rec: dict, pronouns: dict, feedback: str | None) -> str:
     style, words = style_for(rec)
     lines = [ROLE_LINE[rec["notifier_role"]].format(type=rec["notifier_type"]),
@@ -78,13 +95,17 @@ def pronoun_map() -> dict:
     return dict(zip(p.practitioner_id, p.sex.map({"M": "he", "F": "she"})))
 
 
-def generate(rec: dict, pronouns: dict, attempt: int = 0, feedback: str | None = None) -> dict:
+def generate(rec: dict, pronouns: dict, attempt: int = 0, feedback: str | None = None,
+             writer: str | None = None) -> dict:
+    """Write (or rewrite) one record's text. A rewrite keeps the writer of the first draft."""
     style, words = style_for(rec)
-    out = llm.call(SYSTEM, user_prompt(rec, pronouns, feedback) + ("" if attempt == 0 else f"\n(attempt {attempt + 1})"))
+    writer = writer or rec["generation"]["writer_requested"]
+    out = llm.call(SYSTEM, user_prompt(rec, pronouns, feedback) + ("" if attempt == 0 else f"\n(attempt {attempt + 1})"),
+                   model=writer)
     if out["stop_reason"] != "end_turn":
         raise RuntimeError(f"{rec['notification_id']}: stop_reason {out['stop_reason']}")
     rec["text"] = out["text"]
-    rec["generation"] = {"model": out["model"], "prompt_version": C.TEXT_PROMPT_VERSION,
+    rec["generation"] = {"model": out["model"], "writer_requested": writer, "prompt_version": C.TEXT_PROMPT_VERSION,
                          "generation_date": out["date"], "style": style, "target_words": words,
                          "attempt": attempt + 1}
     rec.pop("fact_check", None)
@@ -96,11 +117,12 @@ def run(only=None, limit=None, workers=8):
     for name in SETS:
         path = C.NOTIFICATIONS_DIR / f"{name}.jsonl"
         recs = read_jsonl(path)
+        writers = assign_writers(recs)
         todo = [r for r in recs if "text" not in r and (not only or r["notification_id"] in only)]
         if limit is not None:
             todo = todo[:limit]
         with ThreadPoolExecutor(workers) as ex:
-            list(ex.map(lambda r: generate(r, pronouns), todo))
+            list(ex.map(lambda r: generate(r, pronouns, writer=writers[r["notification_id"]]), todo))
         write_jsonl(path, recs)
         print(f"text: {name}: {len(todo)} written, {sum('text' in r for r in recs)}/{len(recs)} have text")
     print("api:", json.dumps(llm.STATS))

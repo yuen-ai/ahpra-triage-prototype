@@ -4,8 +4,10 @@ Simulates complaints month by month from 1 July 2020 to 30 June 2025. Each pract
 monthly rate is a baseline times the PRONE-HP hazard ratios for sex, age band, remoteness,
 profession/specialty, number of prior complaints, and the issues of any complaints in the
 last 12 months. Prior complaints raise the rate, so complaints cluster on a few people.
-The baseline is calibrated so the overall rate matches the paper's 17.2 per 1,000
-person-years.
+The baseline is calibrated so that config.TARGET_SHARE_WITH_HISTORY of practitioners get at
+least one complaint, and no one gets more than config.MAX_COMPLAINTS_PER_PRACTITIONER. This
+is a testing choice: the paper's overall rate (17.2 per 1,000 person-years) leaves too few
+practitioners with any history to test triage on.
 
 NSW and QLD practitioners then lose most of their rows (complaints handled by the HPCA/HCCC
 and OHO are not in Ahpra's data). Practitioners with a restrictive-action outcome have
@@ -46,7 +48,8 @@ def static_hr(pracs: pd.DataFrame) -> np.ndarray:
 
 
 def simulate(h0: np.ndarray, base: float, seed: int, record: bool = False):
-    """Returns (total complaints, list of (practitioner index, month, issue index))."""
+    """Returns (share of practitioners with any complaint, list of (practitioner index,
+    month, issue index)). Practitioners at the cap get no more complaints."""
     rng = np.random.default_rng(seed)
     n = len(h0)
     count = np.zeros(n, dtype=int)
@@ -56,25 +59,25 @@ def simulate(h0: np.ndarray, base: float, seed: int, record: bool = False):
         active = (m - recent) < 12
         issue_mult = np.where(active, ISSUE_HR_ARR, 1.0).prod(axis=1)
         lam = base * h0 * PRIOR_HR[np.minimum(count, 7)] * issue_mult
-        hit = rng.random(n) < 1 - np.exp(-lam / 12)
+        hit = (rng.random(n) < 1 - np.exp(-lam / 12)) & (count < C.MAX_COMPLAINTS_PER_PRACTITIONER)
         issues = rng.choice(len(C.ISSUES), size=n, p=ISSUE_P)
         for i in np.flatnonzero(hit):
             count[i] += 1
             recent[i, issues[i]] = m
             if record:
                 events.append((i, m, issues[i]))
-    return count.sum(), events
+    return float((count > 0).mean()), events
 
 
 def calibrate(h0: np.ndarray, seed: int) -> float:
-    """Bisection on the log baseline so total complaints match the paper's overall rate.
-    The same random stream is used in each trial, so the result is deterministic."""
-    target = C.TARGET_RATE_PER_PY * len(h0) * C.HISTORY_MONTHS / 12
-    lo, hi = np.log(1e-5), np.log(1e-1)
+    """Bisection on the log baseline so the share of practitioners with any complaint matches
+    config.TARGET_SHARE_WITH_HISTORY. The same random stream is used in each trial, so the
+    result is deterministic."""
+    lo, hi = np.log(1e-5), np.log(1.0)
     for _ in range(30):
         mid = (lo + hi) / 2
-        total, _ = simulate(h0, np.exp(mid), seed)
-        lo, hi = (mid, hi) if total < target else (lo, mid)
+        share, _ = simulate(h0, np.exp(mid), seed)
+        lo, hi = (mid, hi) if share < C.TARGET_SHARE_WITH_HISTORY else (lo, mid)
     return float(np.exp((lo + hi) / 2))
 
 
@@ -107,6 +110,37 @@ def build_history(pracs: pd.DataFrame, seed: int = C.SEED):
     return full, held, base
 
 
+def approx_points(pracs: pd.DataFrame, held: pd.DataFrame) -> pd.Series:
+    """Approximate PRONE-HP points on 1 July 2025 from the history Ahpra holds, indexed like
+    pracs: profession or specialty, sex, age band, remoteness, prior complaints, and the
+    issues of complaints in the last 12 months [PRONE-HP T2 points].
+
+    Used only to balance the representative set across risk bands. It is not a label and not
+    the project's scorer, which is built separately and scored against the data."""
+    prof = {(p[0], p[1]): p[4] for p in C.PROFESSIONS}
+    age = {b[0]: b[5] for b in C.AGE_BANDS}
+    rem = {r[0]: r[3] for r in C.REMOTENESS}
+    issue = {i[1]: i[4] for i in C.ISSUES}
+    key = pracs.specialty.where(pracs.profession == "Medical practitioner", pracs.subtype)
+    pts = np.array([prof[(p, k)] for p, k in zip(pracs.profession, key)]) \
+        + pracs.sex.map(C.SEX_POINTS).to_numpy() + pracs.age_band.map(age).to_numpy() \
+        + pracs.remoteness.map(rem).to_numpy()
+    counts = pracs.practitioner_id.map(held.practitioner_id.value_counts()).fillna(0).astype(int)
+    pts = pts + counts.clip(upper=7).map(lambda k: C.PRIOR_COMPLAINTS[k][1]).to_numpy()
+    since = (pd.Timestamp(C.REFERENCE_DATE) - pd.DateOffset(years=1)).date().isoformat()
+    recent = held[held.date_received >= since].drop_duplicates(["practitioner_id", "issue_category"])
+    recent_pts = recent.issue_category.map(issue).groupby(recent.practitioner_id).sum()
+    pts = pts + pracs.practitioner_id.map(recent_pts).fillna(0).astype(int).to_numpy()
+    return pd.Series(pts, index=pracs.index)
+
+
+def band_of(points: int) -> str:
+    for label, upper in C.SAMPLING_BANDS:
+        if upper is None or points <= upper:
+            return label
+    raise ValueError(points)
+
+
 def apply_registration_status(pracs: pd.DataFrame, full: pd.DataFrame) -> pd.DataFrame:
     pracs = pracs.copy()
     restricted = set(full.loc[full.outcome == "Restrictive action", "practitioner_id"])
@@ -122,7 +156,8 @@ def main():
     per = held.practitioner_id.value_counts()
     print(f"history: {len(full)} complaints simulated (baseline {base:.5f}/yr), "
           f"{len(held)} held after the NSW/QLD gap -> {C.HISTORY_CSV.relative_to(C.ROOT)}")
-    print(f"  practitioners with any: {len(per)}; with 3 or more: {(per >= 3).sum()}; max: {per.max()}")
+    print(f"  practitioners with any: {len(per)} ({len(per) / len(pracs):.0%}); with 3 or more: "
+          f"{(per >= 3).sum()}; with 7 or more: {(per >= 7).sum()}; max: {per.max()}")
 
 
 if __name__ == "__main__":

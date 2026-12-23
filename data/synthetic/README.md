@@ -4,7 +4,8 @@ Everything in this folder is synthetic. No real person, practitioner, registrati
 
 - **Seed:** `20251231` (`src/generate/config.py`)
 - **Rebuild:** `python -m src.generate.make_data` (or `--no-api` for the structured files only)
-- **Generator version:** v0.1; text prompt `text-v1`, check prompts `check-v1` / `check-v2`
+- **Generator version:** v0.2; text prompt `text-v1`, check prompt `check-v2`
+- **v0.2 changes (23 Dec 2026):** more history (about 30% of practitioners instead of 4%, capped at 12 each), bigger sets (200 / 50 / 50 instead of 100 / 15 / 30), the representative set balanced across risk bands, and two writer models (half Claude Opus 5.5, half Claude Sonnet 5.6) with Opus 5.5 checking every text. These are testing choices, not real-world rates (see *Testing choices* below).
 
 ## Method: labels first, text second
 
@@ -14,10 +15,10 @@ Everything in this folder is synthetic. No real person, practitioner, registrati
    - number of prior complaints
    - the issue categories of complaints in the last 12 months
 
-   Prior complaints raise the rate, so complaints cluster. The baseline is calibrated so the overall rate matches the paper's 17.2 complaints per 1,000 person-years. Issue categories follow the Table 1 shares and outcomes follow the 2016 outcomes paper. NSW and QLD practitioners then keep only 20% of their rows, to mimic the complaints handled outside Ahpra.
-3. **Notification truth records** (`notifications.py`). Each record is built from structured data, including who it is about, what the notifier knows, the issue categories and the 3–6 facts the text must contain. In the representative and stress-test sets, practitioners are drawn in proportion to their complaint rate on 1 July 2025, without reuse inside a set. Hard cases are planted deliberately.
-4. **Text** (`text.py`). One Claude API call per record writes the notification as the notifier would, from the truth record only, in a style and length picked from the seed. Responses are cached in `.cache/`, which git ignores.
-5. **Check** (`check.py`). Code checks confirm the following, and a second Claude call confirms every fact is stated and no new facts about the practitioner were added:
+   Prior complaints raise the rate, so complaints cluster. The baseline is calibrated so 40% of practitioners get at least one complaint in the full history (about 30% after the NSW/QLD gap), and no one gets more than 12. This is well above the paper's 17.2 complaints per 1,000 person-years, on purpose: at the paper's rate only 70 of 2,000 practitioners had any history, too few to test triage. The hazard ratios still decide who gets complaints. Issue categories follow the Table 1 shares and outcomes follow the 2016 outcomes paper. NSW and QLD practitioners then keep only 20% of their rows, to mimic the complaints handled outside Ahpra.
+3. **Notification truth records** (`notifications.py`). Each record is built from structured data, including who it is about, what the notifier knows, the issue categories and the 3–6 facts the text must contain. Practitioners are not reused inside a set. In the representative set, 40 subjects are drawn from each of five bands of approximate PRONE-HP points (≤4, 5–14, 15–24, 25–34, 35+), and in proportion to their complaint rate on 1 July 2025 within each band. In the stress-test set they are drawn in proportion to that rate. Hard cases are planted deliberately; the 15 hard-case recipes are repeated in order to make 50.
+4. **Text** (`text.py`). One Claude API call per record writes the notification as the notifier would, from the truth record only, in a style and length picked from the seed. Half of each set is written by Claude Opus 5.5 and half by Claude Sonnet 5.6, split evenly inside each sampling band (`assign_writers`); a rewrite keeps the first writer. This lets triage results be compared by writer, to see whether a model does better on text from its own family. Responses are cached in `.cache/`, which git ignores.
+5. **Check** (`check.py`). Code checks confirm the following, and a second Claude call (always Claude Opus 5.5) confirms every fact is stated and no new facts about the practitioner were added:
    - names, workplaces and registration numbers appear exactly
    - no other registration numbers appear
    - the text is 80–500 words
@@ -51,9 +52,9 @@ Because the labels exist before the text, they are correct by construction, and 
 | complaint_history_coverage | `partial` for NSW and QLD, `full` otherwise |
 | duplicate_name_group | `D01`–`D10` for the 10 planted same-name pairs; blank otherwise |
 
-### complaint_history.csv (96 rows)
+### complaint_history.csv (2,441 rows)
 
-The complaints Ahpra holds, received between 1 July 2020 and 30 June 2025. The simulation produced 171; 75 NSW/QLD rows were dropped for the coverage gap.
+The complaints Ahpra holds, received between 1 July 2020 and 30 June 2025. The simulation produced 4,223; 1,782 NSW/QLD rows were dropped for the coverage gap.
 
 | Column | Meaning |
 | --- | --- |
@@ -75,9 +76,9 @@ There are three sets with one record per line:
 
 | File | Records | Mandatory | Purpose |
 | --- | --- | --- | --- |
-| representative.jsonl | 100 | 9 | Everyday mix |
-| hard_cases.jsonl | 15 | 1 | Planted hard-case types, each at least once |
-| stress_test.jsonl | 30 | 15 | Weighted to mandatory and high-risk issues (25 of 30 high risk) |
+| representative.jsonl | 200 | 18 | Everyday mix of notifiers and issues; subjects balanced across risk bands (40 per band) |
+| hard_cases.jsonl | 50 | 4 | Planted hard-case types, each at least 3 times |
+| stress_test.jsonl | 50 | 25 | Weighted to mandatory and high-risk issues (47 of 50 high risk) |
 
 **Truth fields**
 
@@ -95,13 +96,14 @@ There are three sets with one record per line:
 | hard_case_types | Planted types (list, may be empty). `nsw_or_qld_practitioner` is also tagged automatically in every set |
 | related_complaint_id | For `refers_to_earlier_incident`: the complaint_history row the notifier refers to; otherwise null |
 | high_risk_issue | True if any issue is Sexual boundaries, Substance use, Mental health, Physical health, Honesty, or Use or supply of medications, or the notification is mandatory |
+| sampling_band | Band of approximate PRONE-HP points of the main practitioner, from the history Ahpra holds on 1 July 2025 (`<=4`, `5-14`, `15-24`, `25-34`, `35+`; null if not registered). Used to balance the representative set. **Not a label:** the approximation (`history.approx_points`) is not the project's scorer |
 
 **Generated fields**
 
 | Field | Meaning |
 | --- | --- |
 | text | The notification text |
-| generation | `model`, `prompt_version`, `generation_date`, `style`, `target_words`, `attempt` (1 = first draft) |
+| generation | `model` (the model that answered), `writer_requested` (the writer assigned; differs from `model` only if a refusal fell back to another model), `prompt_version`, `generation_date`, `style`, `target_words`, `attempt` (1 = first draft) |
 | fact_check | `prompt_version`, `text_hash` (of the text checked), `passed`, `problems`, `facts_present` (one per summary fact), `history` (problems at each attempt) |
 
 **Hard-case types:**
@@ -119,7 +121,7 @@ There are three sets with one record per line:
 
 ### generation_log.json
 
-The seed, model, prompt versions, results per set, and API calls and tokens for each run.
+The seed, writer and check models, prompt versions, results per set, and for each run the API calls and tokens (also per model) and an estimated cost in US$.
 
 ## Sources and assumptions
 
@@ -149,8 +151,16 @@ The seed, model, prompt versions, results per set, and API calls and tokens for 
 - **Generator settings:** fact templates (`scenarios.py`), reporting habits (for example, how often a registration number is given) and text styles.
 - **Paramedics:** left out, because they joined the scheme after the paper's data.
 
+**Testing choices (agreed with the project owner on 23 Dec 2026):** these favour having enough cases to test over matching real rates.
+- **History volume:** 40% of practitioners have at least one complaint in the full history (about 30% after the NSW/QLD gap), instead of the paper's overall rate.
+- **Cap:** at most 12 complaints per practitioner in 5 years. Without it, the prior-complaint hazard ratios run away at the higher rate.
+- **Set sizes:** 200 representative, 50 hard cases, 50 stress test.
+- **Two writers:** Claude Opus 5.5 and Claude Sonnet 5.6 each write half of every set; Claude Opus 5.5 checks all texts.
+- **Even risk bands:** the representative set has 40 subjects in each approximate PRONE-HP band. Real notifications are mostly low risk (the design doc says about 70%), so accuracy on this set should be reported per band, not as one overall figure.
+
 **Known limits:**
 - The paper's hazard ratios are adjusted for clinical hours; this simulation has no hours data, so it uses them unadjusted.
 - Issue categories in the history are drawn independently of profession.
 - All history complaints are treated as closed.
-- With only 2,000 practitioners, few have any history: 70 hold at least one complaint, 4 hold three or more, and the most is 11.
+- History is much denser than real life: 616 practitioners hold at least one complaint, 258 hold three or more, 132 hold seven or more, and the most is 12 (the cap).
+- NSW and QLD practitioners are over-represented in the low bands of the representative set (119 of 200 subjects are NSW/QLD, against 51% of the register), because the coverage gap hides most of their history. This is the under-scoring the design doc warns about, and the triage step should flag it.

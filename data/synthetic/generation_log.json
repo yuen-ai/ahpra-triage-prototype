@@ -1,27 +1,26 @@
 {
   "seed": 20251231,
-  "model": "claude-opus-5-5",
   "text_prompt": "text-v1",
   "check_prompt": "check-v2",
   "sets": {
     "representative": {
-      "records": 100,
-      "checked": 0,
-      "regenerated": 30,
+      "records": 200,
+      "checked": 200,
+      "regenerated": 36,
       "failed": [],
       "no_text": 0
     },
     "hard_cases": {
-      "records": 15,
-      "checked": 0,
-      "regenerated": 7,
+      "records": 50,
+      "checked": 48,
+      "regenerated": 5,
       "failed": [],
       "no_text": 0
     },
     "stress_test": {
-      "records": 30,
-      "checked": 0,
-      "regenerated": 10,
+      "records": 50,
+      "checked": 50,
+      "regenerated": 7,
       "failed": [],
       "no_text": 0
     }
@@ -62,6 +61,45 @@
       "input_tokens": 0,
       "output_tokens": 0,
       "refusals": 0
+    },
+    {
+      "date": "2026-12-23",
+      "step": "smoke test (N-H012, N-H031; one per writer), entered by hand",
+      "estimated_cost_usd": 0.02
+    },
+    {
+      "date": "2026-12-23",
+      "step": "make_data",
+      "api_calls": 698,
+      "cache_hits": 0,
+      "input_tokens": 698661,
+      "output_tokens": 274575,
+      "refusals": 0,
+      "by_model": {
+        "claude-sonnet-5-6": {
+          "calls": 166,
+          "input_tokens": 112637,
+          "output_tokens": 94862
+        },
+        "claude-opus-5-5": {
+          "calls": 532,
+          "input_tokens": 586024,
+          "output_tokens": 179713
+        }
+      },
+      "estimated_cost_usd": 7.11
+    },
+    {
+      "date": "2026-12-23",
+      "step": "two extra rewrites for N-S012 and N-S045 (MAX_REGENERATIONS 4 for this fix only), entered by hand",
+      "api_calls": 4,
+      "cache_hits": 2,
+      "estimated_cost_usd": 0.06
     }
-  ]
+  ],
+  "writer_models": [
+    "claude-opus-5-5",
+    "claude-sonnet-5-6"
+  ],
+  "check_model": "claude-opus-5-5"
 }

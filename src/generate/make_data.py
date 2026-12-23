@@ -31,9 +31,11 @@ def main():
     summary = check.run()
     path = C.DATA_DIR / "generation_log.json"
     log = json.loads(path.read_text()) if path.exists() else {"runs": []}
-    log.update(seed=C.SEED, model=C.MODEL, text_prompt=C.TEXT_PROMPT_VERSION,
-               check_prompt=C.CHECK_PROMPT_VERSION, sets=summary)
-    log["runs"].append({"date": date.today().isoformat(), "step": "make_data", **llm.STATS})
+    log.pop("model", None)
+    log.update(seed=C.SEED, writer_models=list(C.WRITER_MODELS), check_model=C.CHECK_MODEL,
+               text_prompt=C.TEXT_PROMPT_VERSION, check_prompt=C.CHECK_PROMPT_VERSION, sets=summary)
+    log["runs"].append({"date": date.today().isoformat(), "step": "make_data", **llm.STATS,
+                        "estimated_cost_usd": llm.estimated_cost()})
     path.write_text(json.dumps(log, indent=2) + "\n")
     print(json.dumps(log, indent=2))
 

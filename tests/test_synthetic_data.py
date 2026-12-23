@@ -10,7 +10,7 @@ import pandas as pd
 import pytest
 
 from src.generate import config as C
-from src.generate import check, history, notifications, practitioners
+from src.generate import check, history, notifications, practitioners, text
 
 SETS = ["representative", "hard_cases", "stress_test"]
 REG = re.compile(r"\b([A-Z]{3})(\d{10})\b")
@@ -35,9 +35,26 @@ def notes():
 def test_row_counts(pracs, notes):
     assert len(pracs) == C.N_PRACTITIONERS
     assert pracs.practitioner_id.is_unique and pracs.registration_number.is_unique
-    assert len(notes["representative"]) == 100
-    assert 13 <= len(notes["hard_cases"]) <= 17
-    assert 28 <= len(notes["stress_test"]) <= 32
+    for name in SETS:
+        assert len(notes[name]) == C.SET_SIZES[name], name
+
+
+def test_representative_spread_across_bands(pracs, hist, notes):
+    recs = notes["representative"]
+    want = len(recs) // len(C.SAMPLING_BANDS)
+    counts = pd.Series([r["sampling_band"] for r in recs]).value_counts()
+    assert set(counts.index) == {lab for lab, _ in C.SAMPLING_BANDS} and (counts == want).all(), counts.to_dict()
+    band = history.approx_points(pracs, hist).map(history.band_of)
+    ids = pracs.practitioner_id
+    for r in recs:
+        assert band[ids == r["practitioners"][0]["practitioner_id"]].iat[0] == r["sampling_band"]
+
+
+def test_history_spread(pracs, hist):
+    per = hist.practitioner_id.value_counts()
+    assert 0.25 <= len(per) / len(pracs) <= 0.35                   # about 30% hold any history
+    assert per.max() <= C.MAX_COMPLAINTS_PER_PRACTITIONER
+    assert (per >= 3).sum() >= 100 and (per >= 7).sum() >= 50      # enough repeat and high-count cases
 
 
 def test_mandatory_ratio(notes):
@@ -78,6 +95,8 @@ def test_related_complaints_link_to_history(hist, notes):
 def test_hard_case_types(notes):
     seen = {t for r in notes["hard_cases"] for t in r["hard_case_types"]}
     assert seen == set(C.HARD_CASE_TYPES), set(C.HARD_CASE_TYPES) - seen
+    counts = pd.Series([t for r in notes["hard_cases"] for t in r["hard_case_types"]]).value_counts()
+    assert counts.min() >= 3, counts.to_dict()
 
 
 def test_hard_cases_are_planted(pracs, notes):
@@ -160,6 +179,27 @@ def test_generation_metadata(notes):
             g = r["generation"]
             assert g["model"] and g["prompt_version"] == C.TEXT_PROMPT_VERSION and g["generation_date"]
             assert 3 <= len(r["summary_facts"]) <= 6
+
+
+def test_writers_split_evenly(notes):
+    for s in SETS:
+        recs = notes[s]
+        want = text.assign_writers(recs)
+        for r in recs:
+            assert r["generation"]["writer_requested"] == want[r["notification_id"]], r["notification_id"]
+        counts = pd.Series([r["generation"]["writer_requested"] for r in recs]).value_counts()
+        assert set(counts.index) == set(C.WRITER_MODELS) and counts.max() - counts.min() <= 1, (s, counts.to_dict())
+        for band, grp in pd.DataFrame([{"band": str(r["sampling_band"]), "w": r["generation"]["writer_requested"]}
+                                       for r in recs]).groupby("band"):
+            c = grp.w.value_counts().reindex(list(C.WRITER_MODELS), fill_value=0)
+            assert c.max() - c.min() <= 1, (s, band, c.to_dict())
+
+
+def test_writer_that_answered(notes):
+    """Lists any text written by a fallback model instead of the writer asked for."""
+    swapped = [(r["notification_id"], r["generation"]["writer_requested"], r["generation"]["model"])
+               for s in SETS for r in notes[s] if not r["generation"]["model"].startswith(r["generation"]["writer_requested"])]
+    assert len(swapped) <= 3, swapped
 
 
 def test_spelling_ahpra(notes):
