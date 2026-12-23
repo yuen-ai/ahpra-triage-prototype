@@ -124,7 +124,7 @@ def run(only=None, limit=None, workers=8):
         with ThreadPoolExecutor(workers) as ex:
             list(ex.map(lambda r: generate(r, pronouns, writer=writers[r["notification_id"]]), todo))
         write_jsonl(path, recs)
-        print(f"text: {name}: {len(todo)} written, {sum('text' in r for r in recs)}/{len(recs)} have text")
+        print(f"text: {name}: {len(todo)} written, {sum('legacy_text' in r for r in recs)}/{len(recs)} have text")
     print("api:", json.dumps(llm.STATS))
 
 

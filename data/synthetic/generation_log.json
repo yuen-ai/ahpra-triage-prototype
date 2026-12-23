@@ -5,21 +5,21 @@
   "sets": {
     "representative": {
       "records": 200,
-      "checked": 200,
+      "checked": 0,
       "regenerated": 36,
       "failed": [],
       "no_text": 0
     },
     "hard_cases": {
       "records": 50,
-      "checked": 48,
+      "checked": 2,
       "regenerated": 5,
       "failed": [],
       "no_text": 0
     },
     "stress_test": {
       "records": 50,
-      "checked": 50,
+      "checked": 0,
       "regenerated": 7,
       "failed": [],
       "no_text": 0
@@ -129,6 +129,41 @@
       },
       "failed": [],
       "estimated_cost_usd": 6.22
+    },
+    {
+      "date": "2026-12-23",
+      "step": "make_data for N-H015, N-H030 after the date-facts fix: legacy text written, then crashed in check (missed legacy_text rename, fixed), entered by hand",
+      "api_calls": 2,
+      "by_model": {
+        "claude-sonnet-5-6": {
+          "calls": 2,
+          "input_tokens": 1315,
+          "output_tokens": 1097
+        }
+      },
+      "estimated_cost_usd": 0.01
+    },
+    {
+      "date": "2026-12-23",
+      "step": "make_data",
+      "api_calls": 6,
+      "cache_hits": 0,
+      "input_tokens": 7528,
+      "output_tokens": 1558,
+      "refusals": 0,
+      "by_model": {
+        "claude-opus-5-5": {
+          "calls": 4,
+          "input_tokens": 6020,
+          "output_tokens": 699
+        },
+        "claude-sonnet-5-6": {
+          "calls": 2,
+          "input_tokens": 1508,
+          "output_tokens": 859
+        }
+      },
+      "estimated_cost_usd": 0.05
     }
   ],
   "writer_models": [
@@ -138,5 +173,31 @@
   "check_model": "claude-opus-5-5",
   "form_model": "v0.1-approx",
   "form_text_prompt": "form-text-v1",
-  "form_check_prompt": "form-check-v1"
+  "form_check_prompt": "form-check-v1",
+  "forms": {
+    "representative": {
+      "records": 200,
+      "with_narrative": 200,
+      "regenerated": 13,
+      "failed": [],
+      "field_narrative_mismatch": 4,
+      "planted_errors": 119
+    },
+    "hard_cases": {
+      "records": 50,
+      "with_narrative": 50,
+      "regenerated": 1,
+      "failed": [],
+      "field_narrative_mismatch": 4,
+      "planted_errors": 30
+    },
+    "stress_test": {
+      "records": 50,
+      "with_narrative": 50,
+      "regenerated": 8,
+      "failed": [],
+      "field_narrative_mismatch": 0,
+      "planted_errors": 20
+    }
+  }
 }

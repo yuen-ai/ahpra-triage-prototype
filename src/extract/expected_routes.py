@@ -1,0 +1,109 @@
+"""Which notifications should go to a person (decision of 23 Dec 2026, docs/design.md).
+
+Worked out from what each form actually says plus the register, not from the planted
+hard-case type alone. Each record gets route "person" or "auto" and its reasons:
+
+  Form level (the extraction step can and should flag these):
+    field_narrative_conflict  a structured field disagrees with what_happened: a planted
+                              field_narrative_mismatch, or an incident date in the dates field
+                              that the narrative was never given (generator gap, see README)
+  Register level (for the matching step, design doc step 7; listed now for review):
+    no_register_match         the named practitioner is not on the register
+    unmatched_registration    the registration number given matches no one
+    ambiguous_match           two or more register entries fit everything the form says
+                              (name, state, profession, workplace)
+
+Output: evals/labels/expected_routes.json. Run: python -m src.extract.expected_routes
+"""
+from __future__ import annotations
+
+import json
+from datetime import date
+
+import pandas as pd
+
+from src.generate import config as C
+from src.generate.notifications import fmt, read_jsonl
+
+SETS = ["representative", "hard_cases", "stress_test"]
+FORM_LEVEL = {"field_narrative_conflict"}
+OUT = C.ROOT / "evals" / "labels" / "expected_routes.json"
+
+
+def strip_title(name: str) -> str:
+    return name[3:] if name.startswith("Dr ") else name
+
+
+def candidates(m: dict, form_p: dict, state: str, register: pd.DataFrame, truth_prof: str | None,
+               profession_ok: bool) -> pd.DataFrame:
+    """Register rows consistent with what the form says about one practitioner."""
+    name = strip_title(m["name_as_written"])
+    parts = name.split(" ")
+    reg = register[register.state == state]
+    if len(parts) >= 2:
+        first, last = parts[0], " ".join(parts[1:])
+        reg = reg[(reg.last_name == last) & ((reg.first_name == first) | (reg.preferred_name == first))]
+    else:  # a first name only: needs the workplace to narrow it
+        reg = reg[(reg.first_name == name) | (reg.preferred_name == name) | (reg.last_name == name)]
+    if profession_ok and truth_prof:
+        reg = reg[reg.profession == truth_prof]
+    if m["workplace"]:
+        reg = reg[reg.practice_name == m["workplace"]]
+    return reg
+
+
+def routes() -> dict:
+    register = pd.read_csv(C.PRACTITIONERS_CSV, dtype=str, keep_default_na=False)
+    by_id = register.set_index("practitioner_id")
+    regs = set(register.registration_number)
+    out = {}
+    for s in SETS:
+        for r in read_jsonl(C.NOTIFICATIONS_DIR / f"{s}.jsonl"):
+            reasons = []
+            f = r["form"]
+            if "field_narrative_mismatch" in f["hard_case_types"]:
+                reasons.append({"reason": "field_narrative_conflict", "detail": "planted field_narrative_mismatch"})
+            facts = " ".join(r["summary_facts"])
+            unstated = [d for d in r["incident_dates"] if fmt(date.fromisoformat(d)) not in facts]
+            if unstated and f["fields"]["incident"]["dates"]:
+                reasons.append({"reason": "field_narrative_conflict",
+                                "detail": f"dates field includes {unstated}, which the narrative was not given"})
+            wrong_prof = {e["field"] for e in f["planted_errors"] if e["type"] == "wrong_profession"}
+            state = f["fields"]["before_you_begin"]["incident_state"]
+            for k, m in enumerate(r["practitioners"]):
+                if m["practitioner_id"] is None:
+                    reasons.append({"reason": "no_register_match", "detail": f'"{m["name_as_written"]}" is not on the register'})
+                    continue
+                if m["registration_number"]:
+                    if m["registration_number"] not in regs:
+                        reasons.append({"reason": "unmatched_registration",
+                                        "detail": f'{m["registration_number"]} matches no one'})
+                    continue  # a valid number identifies the practitioner
+                truth_prof = by_id.loc[m["practitioner_id"]].profession
+                c = candidates(m, f["fields"]["practitioner"][k], state, register, truth_prof,
+                               f"practitioner[{k}].profession" not in wrong_prof)
+                if len(c) >= 2:
+                    reasons.append({"reason": "ambiguous_match",
+                                    "detail": f'"{m["name_as_written"]}" fits {len(c)} register entries: {sorted(c.practitioner_id)}'})
+            out[r["notification_id"]] = {"set": s, "route": "person" if reasons else "auto", "reasons": reasons,
+                                         "hard_case_types": r["hard_case_types"]}
+    return out
+
+
+def main():
+    res = routes()
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    OUT.write_text(json.dumps(res, indent=1, ensure_ascii=False) + "\n")
+    person = {k: v for k, v in res.items() if v["route"] == "person"}
+    print(f"{len(person)} of {len(res)} should go to a person -> {OUT.relative_to(C.ROOT)}")
+    for k, v in person.items():
+        print(f"  {k} [{v['set']}] {', '.join(x['reason'] for x in v['reasons'])}: "
+              + "; ".join(x["detail"] for x in v["reasons"]) + f"  (planted: {', '.join(v['hard_case_types']) or 'none'})")
+    # same-name planted cases that the form now resolves
+    resolved = [k for k, v in res.items() if "same_name_ambiguity" in v["hard_case_types"]
+                and not any(x["reason"] == "ambiguous_match" for x in v["reasons"])]
+    print(f"same_name_ambiguity cases the form resolves (state/profession/workplace): {resolved}")
+
+
+if __name__ == "__main__":
+    main()

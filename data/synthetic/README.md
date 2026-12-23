@@ -204,6 +204,7 @@ The seed, writer and check models, prompt versions, results per set, and for eac
 - **Even risk bands:** the representative set has 40 subjects in each approximate PRONE-HP band. Real notifications are mostly low risk (the design doc says about 70%), so accuracy on this set should be reported per band, not as one overall figure.
 
 **Known limits:**
+- **Written by Claude (accepted limitation).** All notification text was written by Claude (Opus 5.5 and Sonnet 5.6) and checked by Claude (Opus 5.5), and the extraction step being tested is also Claude (Opus 5.6). Real notifications are written by people, so results on this data are likely to be better than on real notifications. See *Limitations and risks* in `docs/design.md`.
 - The paper's hazard ratios are adjusted for clinical hours; this simulation has no hours data, so it uses them unadjusted.
 - Issue categories in the history are drawn independently of profession.
 - All history complaints are treated as closed.

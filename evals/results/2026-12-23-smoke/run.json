@@ -1,0 +1,14 @@
+{
+  "run_id": "2026-12-23-smoke",
+  "model": "claude-opus-5-6",
+  "effort": "medium",
+  "prompt_version": "extract-v1",
+  "records": 6,
+  "errors": [],
+  "api_calls": 6,
+  "cache_hits": 0,
+  "input_tokens": 25556,
+  "output_tokens": 3807,
+  "refusals": 0,
+  "estimated_cost_usd": 0.18
+}

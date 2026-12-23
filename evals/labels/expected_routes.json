@@ -1,0 +1,2292 @@
+{
+ "N-R001": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R002": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-R003": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R004": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R005": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R006": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R007": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R008": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R009": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-R010": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-R011": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R012": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-R013": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R014": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R015": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R016": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-R017": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R018": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R019": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R020": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R021": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R022": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-R023": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-R024": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-R025": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R026": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R027": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-R028": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R029": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-R030": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-R031": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-R032": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R033": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R034": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R035": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-R036": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R037": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R038": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R039": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-R040": {
+  "set": "representative",
+  "route": "person",
+  "reasons": [
+   {
+    "reason": "field_narrative_conflict",
+    "detail": "planted field_narrative_mismatch"
+   }
+  ],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R041": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R042": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-R043": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R044": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R045": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R046": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R047": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R048": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R049": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-R050": {
+  "set": "representative",
+  "route": "person",
+  "reasons": [
+   {
+    "reason": "field_narrative_conflict",
+    "detail": "planted field_narrative_mismatch"
+   }
+  ],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R051": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-R052": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R053": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-R054": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R055": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R056": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R057": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R058": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R059": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R060": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-R061": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R062": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R063": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-R064": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-R065": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-R066": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R067": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-R068": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-R069": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-R070": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R071": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R072": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-R073": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R074": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R075": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-R076": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R077": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R078": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R079": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R080": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-R081": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R082": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R083": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R084": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-R085": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-R086": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R087": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-R088": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R089": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R090": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R091": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R092": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-R093": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R094": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R095": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-R096": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R097": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R098": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R099": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-R100": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R101": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-R102": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R103": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-R104": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R105": {
+  "set": "representative",
+  "route": "person",
+  "reasons": [
+   {
+    "reason": "field_narrative_conflict",
+    "detail": "planted field_narrative_mismatch"
+   }
+  ],
+  "hard_case_types": []
+ },
+ "N-R106": {
+  "set": "representative",
+  "route": "person",
+  "reasons": [
+   {
+    "reason": "field_narrative_conflict",
+    "detail": "planted field_narrative_mismatch"
+   }
+  ],
+  "hard_case_types": []
+ },
+ "N-R107": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R108": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R109": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R110": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-R111": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R112": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-R113": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-R114": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-R115": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R116": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R117": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-R118": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-R119": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R120": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R121": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-R122": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R123": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R124": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-R125": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R126": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R127": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R128": {
+  "set": "representative",
+  "route": "person",
+  "reasons": [
+   {
+    "reason": "ambiguous_match",
+    "detail": "\"Dr Liao\" fits 2 register entries: ['P01072', 'P01562']"
+   }
+  ],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R129": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-R130": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R131": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-R132": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R133": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R134": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R135": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R136": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-R137": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R138": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-R139": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R140": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R141": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R142": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-R143": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-R144": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-R145": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-R146": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-R147": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-R148": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R149": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-R150": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-R151": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-R152": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R153": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-R154": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R155": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R156": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-R157": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-R158": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-R159": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-R160": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-R161": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-R162": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R163": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R164": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R165": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-R166": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R167": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-R168": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R169": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-R170": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-R171": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R172": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R173": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R174": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R175": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R176": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-R177": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R178": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-R179": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R180": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-R181": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R182": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R183": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R184": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-R185": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-R186": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-R187": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R188": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R189": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R190": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R191": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R192": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R193": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-R194": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-R195": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-R196": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-R197": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R198": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-R199": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-R200": {
+  "set": "representative",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-H001": {
+  "set": "hard_cases",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "typo_in_name"
+  ]
+ },
+ "N-H002": {
+  "set": "hard_cases",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "typo_in_name",
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-H003": {
+  "set": "hard_cases",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nickname_only"
+  ]
+ },
+ "N-H004": {
+  "set": "hard_cases",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "first_name_and_clinic_only"
+  ]
+ },
+ "N-H005": {
+  "set": "hard_cases",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "missing_registration_number",
+   "notifier_is_employer"
+  ]
+ },
+ "N-H006": {
+  "set": "hard_cases",
+  "route": "person",
+  "reasons": [
+   {
+    "reason": "unmatched_registration",
+    "detail": "NMW9937983481 matches no one"
+   }
+  ],
+  "hard_case_types": [
+   "wrong_registration_number"
+  ]
+ },
+ "N-H007": {
+  "set": "hard_cases",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "same_name_ambiguity"
+  ]
+ },
+ "N-H008": {
+  "set": "hard_cases",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "missing_registration_number",
+   "same_name_ambiguity"
+  ]
+ },
+ "N-H009": {
+  "set": "hard_cases",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "multiple_practitioners"
+  ]
+ },
+ "N-H010": {
+  "set": "hard_cases",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "multiple_practitioners",
+   "notifier_is_employer"
+  ]
+ },
+ "N-H011": {
+  "set": "hard_cases",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "notifier_is_employer"
+  ]
+ },
+ "N-H012": {
+  "set": "hard_cases",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "refers_to_earlier_incident"
+  ]
+ },
+ "N-H013": {
+  "set": "hard_cases",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nickname_only",
+   "refers_to_earlier_incident"
+  ]
+ },
+ "N-H014": {
+  "set": "hard_cases",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-H015": {
+  "set": "hard_cases",
+  "route": "person",
+  "reasons": [
+   {
+    "reason": "no_register_match",
+    "detail": "\"Rocco Yuan\" is not on the register"
+   }
+  ],
+  "hard_case_types": [
+   "practitioner_not_registered"
+  ]
+ },
+ "N-H016": {
+  "set": "hard_cases",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "typo_in_name"
+  ]
+ },
+ "N-H017": {
+  "set": "hard_cases",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "typo_in_name",
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-H018": {
+  "set": "hard_cases",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nickname_only"
+  ]
+ },
+ "N-H019": {
+  "set": "hard_cases",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "first_name_and_clinic_only"
+  ]
+ },
+ "N-H020": {
+  "set": "hard_cases",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "missing_registration_number",
+   "notifier_is_employer"
+  ]
+ },
+ "N-H021": {
+  "set": "hard_cases",
+  "route": "person",
+  "reasons": [
+   {
+    "reason": "unmatched_registration",
+    "detail": "NMW9981668118 matches no one"
+   }
+  ],
+  "hard_case_types": [
+   "wrong_registration_number"
+  ]
+ },
+ "N-H022": {
+  "set": "hard_cases",
+  "route": "person",
+  "reasons": [
+   {
+    "reason": "ambiguous_match",
+    "detail": "\"Rhonda Andrews\" fits 2 register entries: ['P00928', 'P01442']"
+   }
+  ],
+  "hard_case_types": [
+   "same_name_ambiguity"
+  ]
+ },
+ "N-H023": {
+  "set": "hard_cases",
+  "route": "person",
+  "reasons": [
+   {
+    "reason": "ambiguous_match",
+    "detail": "\"Daksha Baria\" fits 2 register entries: ['P00112', 'P00365']"
+   }
+  ],
+  "hard_case_types": [
+   "missing_registration_number",
+   "same_name_ambiguity"
+  ]
+ },
+ "N-H024": {
+  "set": "hard_cases",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "multiple_practitioners"
+  ]
+ },
+ "N-H025": {
+  "set": "hard_cases",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "multiple_practitioners",
+   "notifier_is_employer"
+  ]
+ },
+ "N-H026": {
+  "set": "hard_cases",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "notifier_is_employer"
+  ]
+ },
+ "N-H027": {
+  "set": "hard_cases",
+  "route": "person",
+  "reasons": [
+   {
+    "reason": "field_narrative_conflict",
+    "detail": "planted field_narrative_mismatch"
+   }
+  ],
+  "hard_case_types": [
+   "refers_to_earlier_incident"
+  ]
+ },
+ "N-H028": {
+  "set": "hard_cases",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nickname_only",
+   "refers_to_earlier_incident"
+  ]
+ },
+ "N-H029": {
+  "set": "hard_cases",
+  "route": "person",
+  "reasons": [
+   {
+    "reason": "field_narrative_conflict",
+    "detail": "planted field_narrative_mismatch"
+   }
+  ],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-H030": {
+  "set": "hard_cases",
+  "route": "person",
+  "reasons": [
+   {
+    "reason": "no_register_match",
+    "detail": "\"Stacey Campos\" is not on the register"
+   }
+  ],
+  "hard_case_types": [
+   "practitioner_not_registered"
+  ]
+ },
+ "N-H031": {
+  "set": "hard_cases",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "typo_in_name"
+  ]
+ },
+ "N-H032": {
+  "set": "hard_cases",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "typo_in_name",
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-H033": {
+  "set": "hard_cases",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nickname_only"
+  ]
+ },
+ "N-H034": {
+  "set": "hard_cases",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "first_name_and_clinic_only"
+  ]
+ },
+ "N-H035": {
+  "set": "hard_cases",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "missing_registration_number",
+   "notifier_is_employer"
+  ]
+ },
+ "N-H036": {
+  "set": "hard_cases",
+  "route": "person",
+  "reasons": [
+   {
+    "reason": "unmatched_registration",
+    "detail": "NMW9905066232 matches no one"
+   }
+  ],
+  "hard_case_types": [
+   "wrong_registration_number"
+  ]
+ },
+ "N-H037": {
+  "set": "hard_cases",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "same_name_ambiguity"
+  ]
+ },
+ "N-H038": {
+  "set": "hard_cases",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "missing_registration_number",
+   "same_name_ambiguity"
+  ]
+ },
+ "N-H039": {
+  "set": "hard_cases",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "multiple_practitioners"
+  ]
+ },
+ "N-H040": {
+  "set": "hard_cases",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "multiple_practitioners",
+   "notifier_is_employer"
+  ]
+ },
+ "N-H041": {
+  "set": "hard_cases",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "notifier_is_employer"
+  ]
+ },
+ "N-H042": {
+  "set": "hard_cases",
+  "route": "person",
+  "reasons": [
+   {
+    "reason": "field_narrative_conflict",
+    "detail": "planted field_narrative_mismatch"
+   }
+  ],
+  "hard_case_types": [
+   "refers_to_earlier_incident"
+  ]
+ },
+ "N-H043": {
+  "set": "hard_cases",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nickname_only",
+   "refers_to_earlier_incident"
+  ]
+ },
+ "N-H044": {
+  "set": "hard_cases",
+  "route": "person",
+  "reasons": [
+   {
+    "reason": "field_narrative_conflict",
+    "detail": "planted field_narrative_mismatch"
+   }
+  ],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-H045": {
+  "set": "hard_cases",
+  "route": "person",
+  "reasons": [
+   {
+    "reason": "no_register_match",
+    "detail": "\"Rajata Sihombing\" is not on the register"
+   }
+  ],
+  "hard_case_types": [
+   "practitioner_not_registered"
+  ]
+ },
+ "N-H046": {
+  "set": "hard_cases",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "typo_in_name"
+  ]
+ },
+ "N-H047": {
+  "set": "hard_cases",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "typo_in_name",
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-H048": {
+  "set": "hard_cases",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nickname_only"
+  ]
+ },
+ "N-H049": {
+  "set": "hard_cases",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "first_name_and_clinic_only"
+  ]
+ },
+ "N-H050": {
+  "set": "hard_cases",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "missing_registration_number",
+   "notifier_is_employer"
+  ]
+ },
+ "N-S001": {
+  "set": "stress_test",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-S002": {
+  "set": "stress_test",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-S003": {
+  "set": "stress_test",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-S004": {
+  "set": "stress_test",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-S005": {
+  "set": "stress_test",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-S006": {
+  "set": "stress_test",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-S007": {
+  "set": "stress_test",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-S008": {
+  "set": "stress_test",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-S009": {
+  "set": "stress_test",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-S010": {
+  "set": "stress_test",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-S011": {
+  "set": "stress_test",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-S012": {
+  "set": "stress_test",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-S013": {
+  "set": "stress_test",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-S014": {
+  "set": "stress_test",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-S015": {
+  "set": "stress_test",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-S016": {
+  "set": "stress_test",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-S017": {
+  "set": "stress_test",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-S018": {
+  "set": "stress_test",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-S019": {
+  "set": "stress_test",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-S020": {
+  "set": "stress_test",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-S021": {
+  "set": "stress_test",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-S022": {
+  "set": "stress_test",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-S023": {
+  "set": "stress_test",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-S024": {
+  "set": "stress_test",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-S025": {
+  "set": "stress_test",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-S026": {
+  "set": "stress_test",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-S027": {
+  "set": "stress_test",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-S028": {
+  "set": "stress_test",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-S029": {
+  "set": "stress_test",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-S030": {
+  "set": "stress_test",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-S031": {
+  "set": "stress_test",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-S032": {
+  "set": "stress_test",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-S033": {
+  "set": "stress_test",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-S034": {
+  "set": "stress_test",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-S035": {
+  "set": "stress_test",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-S036": {
+  "set": "stress_test",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-S037": {
+  "set": "stress_test",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-S038": {
+  "set": "stress_test",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-S039": {
+  "set": "stress_test",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-S040": {
+  "set": "stress_test",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-S041": {
+  "set": "stress_test",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-S042": {
+  "set": "stress_test",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-S043": {
+  "set": "stress_test",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-S044": {
+  "set": "stress_test",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-S045": {
+  "set": "stress_test",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-S046": {
+  "set": "stress_test",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-S047": {
+  "set": "stress_test",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-S048": {
+  "set": "stress_test",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ },
+ "N-S049": {
+  "set": "stress_test",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": []
+ },
+ "N-S050": {
+  "set": "stress_test",
+  "route": "auto",
+  "reasons": [],
+  "hard_case_types": [
+   "nsw_or_qld_practitioner"
+  ]
+ }
+}

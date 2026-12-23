@@ -54,6 +54,10 @@ def fmt(d: date) -> str:
     return f"{d.day} {d:%B %Y}"
 
 
+def when_text(incidents: list[date]) -> str:
+    return fmt(incidents[0]) if len(incidents) == 1 else f"{fmt(incidents[0])} and again on {fmt(incidents[1])}"
+
+
 class Builder:
     def __init__(self, pracs: pd.DataFrame, full: pd.DataFrame, held: pd.DataFrame, base: float, seed: int):
         self.p = pracs.reset_index(drop=True)
@@ -224,8 +228,7 @@ class Builder:
             if second != issue:
                 issues.append(second)
                 facts.append(self.scenario_facts(second, group, role, P, pt, svc)[0])
-        when = fmt(incidents[0]) if len(incidents) == 1 else f"{fmt(incidents[0])} and again on {fmt(incidents[1])}"
-        facts.append(f"This happened on {when}.")
+        facts.append(f"This happened on {when_text(incidents)}.")
         facts += extra
         if m["workplace"] and len(facts) < 6:
             place = m["workplace"]
@@ -242,7 +245,7 @@ class Builder:
         suburb = self.choice(sorted(set(self.p.suburb)))
         P = f"{first} {last}"
         facts = [f.format(P=P, pt="the notifier", suburb=suburb) for f in S.NOT_REGISTERED["facts"]]
-        facts.append(f"This happened on {fmt(incidents[0])}.")
+        facts.append(f"This happened on {when_text(incidents)}.")  # every incident date (v0.1 gave only the first)
         m = {"practitioner_id": None, "name_as_written": P, "profession": "psychologist",
              "workplace": None, "registration_number": None}
         return self.finish(set_name, notifier_type, role, received, incidents, [m],

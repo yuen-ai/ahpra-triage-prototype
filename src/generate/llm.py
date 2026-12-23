@@ -38,10 +38,11 @@ def _key(params: dict) -> str:
     return hashlib.sha256(json.dumps(params, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
 
 
-def call(system: str, user: str, *, model: str, max_tokens: int = 4000, schema: dict | None = None) -> dict:
+def call(system: str, user: str, *, model: str, max_tokens: int = 4000, schema: dict | None = None,
+         effort: str | None = None, fallback: bool = True) -> dict:
     """One Messages API call (or cache hit). Returns a dict with text, model (the model that
     answered, which can differ from the one asked for if a refusal fell back), stop_reason, date."""
-    output_config = {"effort": C.EFFORT}
+    output_config = {"effort": effort or C.EFFORT}
     if schema:
         output_config["format"] = {"type": "json_schema", "schema": schema}
     params = {"model": model, "max_tokens": max_tokens, "system": system,
@@ -52,10 +53,14 @@ def call(system: str, user: str, *, model: str, max_tokens: int = 4000, schema: 
             STATS["cache_hits"] += 1
         return json.loads(path.read_text(encoding="utf-8"))
 
-    resp = client().beta.messages.create(betas=[FALLBACK_BETA], fallbacks="default", **params)
+    if fallback:
+        resp = client().beta.messages.create(betas=[FALLBACK_BETA], fallbacks="default", **params)
+    else:  # an evaluation must not be answered silently by another model
+        resp = client().messages.create(**params)
     text = "".join(b.text for b in resp.content if b.type == "text").strip()
     out = {"text": text, "model": resp.model, "stop_reason": resp.stop_reason,
-           "date": date.today().isoformat(), "request_id": resp._request_id}
+           "date": date.today().isoformat(), "request_id": resp._request_id,
+           "input_tokens": resp.usage.input_tokens, "output_tokens": resp.usage.output_tokens}
     with _lock:
         STATS["api_calls"] += 1
         STATS["input_tokens"] += resp.usage.input_tokens or 0

@@ -79,7 +79,7 @@ def claude_check(rec: dict) -> dict:
         f"- {p['name_as_written']}; profession: {p['profession'] or 'not given'}; workplace: "
         f"{p['workplace'] or 'not given'}; registration number: {p['registration_number'] or 'not given'}"
         for p in rec["practitioners"])
-    out = llm.call(SYSTEM, f"NOTIFICATION:\n{rec['text']}\n\nPRACTITIONER DETAILS:\n{details}\n\nFACTS:\n{facts}",
+    out = llm.call(SYSTEM, f"NOTIFICATION:\n{rec['legacy_text']}\n\nPRACTITIONER DETAILS:\n{details}\n\nFACTS:\n{facts}",
                    model=C.CHECK_MODEL, max_tokens=4000, schema=SCHEMA)
     return json.loads(out["text"])
 

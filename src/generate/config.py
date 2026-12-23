@@ -169,7 +169,7 @@ WRITER_MODELS = ("claude-opus-5-5", "claude-sonnet-5-6")
 CHECK_MODEL = "claude-opus-5-5"
 # US$ per million input / output tokens, from the Claude pricing docs on 23 Dec 2026.
 # Used only to print an estimated cost in generation_log.json.
-PRICES = {"claude-opus-5-5": (4.0, 20.0), "claude-sonnet-5-6": (2.0, 10.0), "claude-sonnet-5-5": (2.0, 10.0)}
+PRICES = {"claude-opus-5-6": (4.0, 20.0), "claude-opus-5-5": (4.0, 20.0), "claude-sonnet-5-6": (2.0, 10.0), "claude-sonnet-5-5": (2.0, 10.0)}
 EFFORT = "low"
 TEXT_PROMPT_VERSION = "text-v1"
 CHECK_PROMPT_VERSION = "check-v2"  # v2 also shows the checker the practitioner details
@@ -202,3 +202,11 @@ FORM_WRONG_PROFESSION_SHARE = 0.06   # a wrong profession (e.g. "nurse" for a do
 FORM_DATE_RANGE_SHARE = 0.10         # a month or range typed instead of the date
 # Planted field/narrative disagreements (new hard-case type field_narrative_mismatch), per set
 FORM_MISMATCHES = {"representative": 4, "hard_cases": 4}
+
+# ---------------------------------------------------------------------------
+# Extraction step (src/extract) [decided 23 Dec 2026]
+# ---------------------------------------------------------------------------
+EXTRACT_MODEL = "claude-opus-5-6"   # wrote none of the test data
+EXTRACT_EFFORT = "medium"           # the model's default; revisit after the baseline
+EXTRACT_PROMPT_VERSION = "extract-v1"
+EVAL_RESULTS_DIR = ROOT / "evals" / "results"

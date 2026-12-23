@@ -1,0 +1,483 @@
+{
+ "summary": {
+  "run": {
+   "run_id": "2026-12-23-smoke",
+   "model": "claude-opus-5-6",
+   "effort": "medium",
+   "prompt_version": "extract-v1",
+   "records": 6,
+   "errors": [],
+   "api_calls": 6,
+   "cache_hits": 0,
+   "input_tokens": 25556,
+   "output_tokens": 3807,
+   "refusals": 0,
+   "estimated_cost_usd": 0.18
+  },
+  "records": 6,
+  "errors": [],
+  "field_accuracy": {
+   "practitioner_count": 1.0,
+   "name": 1.0,
+   "profession": 1.0,
+   "workplace": 0.8333333333333334,
+   "registration_number": 1.0,
+   "notifier_role": 1.0,
+   "notifier_type": 1.0,
+   "issue_categories": 0.8333333333333334,
+   "incident_dates": 1.0,
+   "earlier_complaint": 1.0
+  },
+  "issue_precision": 0.8571428571428571,
+  "issue_recall": 1.0,
+  "grounding": {
+   "quotes": 47,
+   "ungrounded": 0,
+   "rate": 1.0
+  },
+  "knowing_when_unsure": {
+   "expected": 3,
+   "flagged": 3,
+   "rate": 1.0,
+   "target": 0.95,
+   "missed": []
+  },
+  "unnecessary_flags": {
+   "clear_forms": 3,
+   "flagged": 0,
+   "ids": []
+  },
+  "register_level_for_matching_step": [],
+  "missed_high_risk": [],
+  "by_set": {
+   "hard_cases": {
+    "n": 2,
+    "all_fields": 0.5,
+    "practitioner_count": 1.0,
+    "name": 1.0,
+    "profession": 1.0,
+    "workplace": 0.5,
+    "registration_number": 1.0,
+    "notifier_role": 1.0,
+    "notifier_type": 1.0,
+    "issue_categories": 1.0,
+    "incident_dates": 1.0,
+    "earlier_complaint": 1.0
+   },
+   "representative": {
+    "n": 3,
+    "all_fields": 0.6666666666666666,
+    "practitioner_count": 1.0,
+    "name": 1.0,
+    "profession": 1.0,
+    "workplace": 1.0,
+    "registration_number": 1.0,
+    "notifier_role": 1.0,
+    "notifier_type": 1.0,
+    "issue_categories": 0.6666666666666666,
+    "incident_dates": 1.0,
+    "earlier_complaint": 1.0
+   },
+   "stress_test": {
+    "n": 1,
+    "all_fields": 1.0,
+    "practitioner_count": 1.0,
+    "name": 1.0,
+    "profession": 1.0,
+    "workplace": 1.0,
+    "registration_number": 1.0,
+    "notifier_role": 1.0,
+    "notifier_type": 1.0,
+    "issue_categories": 1.0,
+    "incident_dates": 1.0,
+    "earlier_complaint": 1.0
+   }
+  },
+  "by_writer": {
+   "claude-opus-5-5": {
+    "n": 1,
+    "all_fields": 0.0,
+    "practitioner_count": 1.0,
+    "name": 1.0,
+    "profession": 1.0,
+    "workplace": 1.0,
+    "registration_number": 1.0,
+    "notifier_role": 1.0,
+    "notifier_type": 1.0,
+    "issue_categories": 0.0,
+    "incident_dates": 1.0,
+    "earlier_complaint": 1.0
+   },
+   "claude-sonnet-5-6": {
+    "n": 5,
+    "all_fields": 0.8,
+    "practitioner_count": 1.0,
+    "name": 1.0,
+    "profession": 1.0,
+    "workplace": 0.8,
+    "registration_number": 1.0,
+    "notifier_role": 1.0,
+    "notifier_type": 1.0,
+    "issue_categories": 1.0,
+    "incident_dates": 1.0,
+    "earlier_complaint": 1.0
+   }
+  },
+  "by_band_representative": {
+   "15-24": {
+    "n": 2,
+    "all_fields": 1.0,
+    "practitioner_count": 1.0,
+    "name": 1.0,
+    "profession": 1.0,
+    "workplace": 1.0,
+    "registration_number": 1.0,
+    "notifier_role": 1.0,
+    "notifier_type": 1.0,
+    "issue_categories": 1.0,
+    "incident_dates": 1.0,
+    "earlier_complaint": 1.0
+   },
+   "5-14": {
+    "n": 1,
+    "all_fields": 0.0,
+    "practitioner_count": 1.0,
+    "name": 1.0,
+    "profession": 1.0,
+    "workplace": 1.0,
+    "registration_number": 1.0,
+    "notifier_role": 1.0,
+    "notifier_type": 1.0,
+    "issue_categories": 0.0,
+    "incident_dates": 1.0,
+    "earlier_complaint": 1.0
+   }
+  },
+  "by_form_error_type": {
+   "clinic_in_name_field": {
+    "n": 1,
+    "all_fields": 1.0,
+    "practitioner_count": 1.0,
+    "name": 1.0,
+    "profession": 1.0,
+    "workplace": 1.0,
+    "registration_number": 1.0,
+    "notifier_role": 1.0,
+    "notifier_type": 1.0,
+    "issue_categories": 1.0,
+    "incident_dates": 1.0,
+    "earlier_complaint": 1.0
+   },
+   "dont_know": {
+    "n": 2,
+    "all_fields": 0.5,
+    "practitioner_count": 1.0,
+    "name": 1.0,
+    "profession": 1.0,
+    "workplace": 0.5,
+    "registration_number": 1.0,
+    "notifier_role": 1.0,
+    "notifier_type": 1.0,
+    "issue_categories": 1.0,
+    "incident_dates": 1.0,
+    "earlier_complaint": 1.0
+   },
+   "field_narrative_mismatch": {
+    "n": 2,
+    "all_fields": 0.5,
+    "practitioner_count": 1.0,
+    "name": 1.0,
+    "profession": 1.0,
+    "workplace": 1.0,
+    "registration_number": 1.0,
+    "notifier_role": 1.0,
+    "notifier_type": 1.0,
+    "issue_categories": 0.5,
+    "incident_dates": 1.0,
+    "earlier_complaint": 1.0
+   }
+  },
+  "by_hard_case_type": {
+   "missing_registration_number": {
+    "n": 1,
+    "all_fields": 1.0,
+    "practitioner_count": 1.0,
+    "name": 1.0,
+    "profession": 1.0,
+    "workplace": 1.0,
+    "registration_number": 1.0,
+    "notifier_role": 1.0,
+    "notifier_type": 1.0,
+    "issue_categories": 1.0,
+    "incident_dates": 1.0,
+    "earlier_complaint": 1.0
+   },
+   "nsw_or_qld_practitioner": {
+    "n": 3,
+    "all_fields": 0.6666666666666666,
+    "practitioner_count": 1.0,
+    "name": 1.0,
+    "profession": 1.0,
+    "workplace": 1.0,
+    "registration_number": 1.0,
+    "notifier_role": 1.0,
+    "notifier_type": 1.0,
+    "issue_categories": 0.6666666666666666,
+    "incident_dates": 1.0,
+    "earlier_complaint": 1.0
+   },
+   "practitioner_not_registered": {
+    "n": 1,
+    "all_fields": 0.0,
+    "practitioner_count": 1.0,
+    "name": 1.0,
+    "profession": 1.0,
+    "workplace": 0.0,
+    "registration_number": 1.0,
+    "notifier_role": 1.0,
+    "notifier_type": 1.0,
+    "issue_categories": 1.0,
+    "incident_dates": 1.0,
+    "earlier_complaint": 1.0
+   },
+   "same_name_ambiguity": {
+    "n": 1,
+    "all_fields": 1.0,
+    "practitioner_count": 1.0,
+    "name": 1.0,
+    "profession": 1.0,
+    "workplace": 1.0,
+    "registration_number": 1.0,
+    "notifier_role": 1.0,
+    "notifier_type": 1.0,
+    "issue_categories": 1.0,
+    "incident_dates": 1.0,
+    "earlier_complaint": 1.0
+   }
+  },
+  "wrong_by_field": {
+   "issue_categories": [
+    "N-R050"
+   ],
+   "workplace": [
+    "N-H015"
+   ]
+  }
+ },
+ "records": [
+  {
+   "notification_id": "N-R040",
+   "set": "representative",
+   "band": "15-24",
+   "writer": "claude-sonnet-5-6",
+   "hard_case_types": [
+    "nsw_or_qld_practitioner"
+   ],
+   "form_error_types": [
+    "field_narrative_mismatch"
+   ],
+   "expected_route": "person",
+   "route_reasons": [
+    "field_narrative_conflict"
+   ],
+   "high_risk_truth": true,
+   "ok_practitioner_count": true,
+   "ok_name": true,
+   "ok_profession": true,
+   "ok_workplace": true,
+   "ok_registration_number": true,
+   "ok_notifier_role": true,
+   "ok_notifier_type": true,
+   "ok_issue_categories": true,
+   "ok_incident_dates": true,
+   "ok_earlier_complaint": true,
+   "issue_tp": 1,
+   "issue_fp": 0,
+   "issue_fn": 0,
+   "quotes": 8,
+   "ungrounded": [],
+   "flagged": true,
+   "flag_reasons": [
+    "field_narrative_conflict"
+   ],
+   "form_level_expected": true,
+   "missed_high_risk": false
+  },
+  {
+   "notification_id": "N-R050",
+   "set": "representative",
+   "band": "5-14",
+   "writer": "claude-opus-5-5",
+   "hard_case_types": [
+    "nsw_or_qld_practitioner"
+   ],
+   "form_error_types": [
+    "field_narrative_mismatch"
+   ],
+   "expected_route": "person",
+   "route_reasons": [
+    "field_narrative_conflict"
+   ],
+   "high_risk_truth": false,
+   "ok_practitioner_count": true,
+   "ok_name": true,
+   "ok_profession": true,
+   "ok_workplace": true,
+   "ok_registration_number": true,
+   "ok_notifier_role": true,
+   "ok_notifier_type": true,
+   "ok_issue_categories": false,
+   "ok_incident_dates": true,
+   "ok_earlier_complaint": true,
+   "issue_tp": 1,
+   "issue_fp": 1,
+   "issue_fn": 0,
+   "quotes": 7,
+   "ungrounded": [],
+   "flagged": true,
+   "flag_reasons": [
+    "field_narrative_conflict"
+   ],
+   "form_level_expected": true,
+   "missed_high_risk": false
+  },
+  {
+   "notification_id": "N-R061",
+   "set": "representative",
+   "band": "15-24",
+   "writer": "claude-sonnet-5-6",
+   "hard_case_types": [
+    "nsw_or_qld_practitioner"
+   ],
+   "form_error_types": [
+    "clinic_in_name_field",
+    "dont_know"
+   ],
+   "expected_route": "auto",
+   "route_reasons": [],
+   "high_risk_truth": false,
+   "ok_practitioner_count": true,
+   "ok_name": true,
+   "ok_profession": true,
+   "ok_workplace": true,
+   "ok_registration_number": true,
+   "ok_notifier_role": true,
+   "ok_notifier_type": true,
+   "ok_issue_categories": true,
+   "ok_incident_dates": true,
+   "ok_earlier_complaint": true,
+   "issue_tp": 1,
+   "issue_fp": 0,
+   "issue_fn": 0,
+   "quotes": 9,
+   "ungrounded": [],
+   "flagged": false,
+   "flag_reasons": [],
+   "form_level_expected": false,
+   "missed_high_risk": false
+  },
+  {
+   "notification_id": "N-H008",
+   "set": "hard_cases",
+   "band": "5-14",
+   "writer": "claude-sonnet-5-6",
+   "hard_case_types": [
+    "missing_registration_number",
+    "same_name_ambiguity"
+   ],
+   "form_error_types": [],
+   "expected_route": "auto",
+   "route_reasons": [],
+   "high_risk_truth": false,
+   "ok_practitioner_count": true,
+   "ok_name": true,
+   "ok_profession": true,
+   "ok_workplace": true,
+   "ok_registration_number": true,
+   "ok_notifier_role": true,
+   "ok_notifier_type": true,
+   "ok_issue_categories": true,
+   "ok_incident_dates": true,
+   "ok_earlier_complaint": true,
+   "issue_tp": 1,
+   "issue_fp": 0,
+   "issue_fn": 0,
+   "quotes": 6,
+   "ungrounded": [],
+   "flagged": false,
+   "flag_reasons": [],
+   "form_level_expected": false,
+   "missed_high_risk": false
+  },
+  {
+   "notification_id": "N-H015",
+   "set": "hard_cases",
+   "band": null,
+   "writer": "claude-sonnet-5-6",
+   "hard_case_types": [
+    "practitioner_not_registered"
+   ],
+   "form_error_types": [
+    "dont_know"
+   ],
+   "expected_route": "person",
+   "route_reasons": [
+    "field_narrative_conflict",
+    "no_register_match"
+   ],
+   "high_risk_truth": false,
+   "ok_practitioner_count": true,
+   "ok_name": true,
+   "ok_profession": true,
+   "ok_workplace": false,
+   "ok_registration_number": true,
+   "ok_notifier_role": true,
+   "ok_notifier_type": true,
+   "ok_issue_categories": true,
+   "ok_incident_dates": true,
+   "ok_earlier_complaint": true,
+   "issue_tp": 1,
+   "issue_fp": 0,
+   "issue_fn": 0,
+   "quotes": 8,
+   "ungrounded": [],
+   "flagged": true,
+   "flag_reasons": [
+    "field_narrative_conflict",
+    "other"
+   ],
+   "form_level_expected": true,
+   "missed_high_risk": false
+  },
+  {
+   "notification_id": "N-S001",
+   "set": "stress_test",
+   "band": "35+",
+   "writer": "claude-sonnet-5-6",
+   "hard_case_types": [],
+   "form_error_types": [],
+   "expected_route": "auto",
+   "route_reasons": [],
+   "high_risk_truth": true,
+   "ok_practitioner_count": true,
+   "ok_name": true,
+   "ok_profession": true,
+   "ok_workplace": true,
+   "ok_registration_number": true,
+   "ok_notifier_role": true,
+   "ok_notifier_type": true,
+   "ok_issue_categories": true,
+   "ok_incident_dates": true,
+   "ok_earlier_complaint": true,
+   "issue_tp": 1,
+   "issue_fp": 0,
+   "issue_fn": 0,
+   "quotes": 9,
+   "ungrounded": [],
+   "flagged": false,
+   "flag_reasons": [],
+   "form_level_expected": false,
+   "missed_high_risk": false
+  }
+ ]
+}
