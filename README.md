@@ -22,6 +22,7 @@ python -m src.generate.make_data           # rebuild everything (API calls are c
 python -m src.generate.make_data --no-api  # structured data only
 pytest -q                                  # validate the data and the matching rules
 python -m src.match.evaluate --run-id <id> --extraction-run 2026-12-23-v3  # match and score (no API calls)
+python -m src.score.safety --run-id <id> --extraction-run 2026-12-23-v3    # fast-track rule and safety test (no API calls)
 ```
 
 ## Layout
@@ -32,7 +33,7 @@ data/synthetic/    generated synthetic notifications and practitioner records
 src/generate/      synthetic data generation
 src/extract/       structured field extraction from notification text
 src/match/         practitioner record matching
-src/score/         PRONE-HP risk score
+src/score/         PRONE-HP risk score, fast-track rule and safety test
 evals/labels/      hand-labelled evaluation examples
 evals/results/     evaluation run outputs
 agent/             Phase 2 agent

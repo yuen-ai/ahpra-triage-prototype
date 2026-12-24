@@ -1,0 +1,177 @@
+{
+ "run_id": "2026-12-24-score-v1",
+ "score_version": "prone-hp-v1",
+ "match_run": "2026-12-24-match-v2",
+ "extraction_run": "2026-12-23-v3",
+ "forms": 300,
+ "forms_with_a_score": 268,
+ "otherwise_eligible": 163,
+ "with_current": {
+  "pipeline_equals_truth": [
+   272,
+   273
+  ],
+  "different": [
+   "N-R170: 39 (truth 38)"
+  ],
+  "bands": {
+   "all": {
+    "0-4": 0,
+    "5-9": 4,
+    "10-14": 44,
+    "15-19": 52,
+    "20-24": 28,
+    "25-29": 41,
+    "30-34": 37,
+    "35+": 91
+   },
+   "representative": {
+    "0-4": 0,
+    "5-9": 3,
+    "10-14": 34,
+    "15-19": 30,
+    "20-24": 24,
+    "25-29": 32,
+    "30-34": 25,
+    "35+": 52
+   }
+  },
+  "nsw_qld_underscored": [
+   115,
+   151
+  ],
+  "thresholds": {
+   "4": {
+    "fast_tracked": 0,
+    "representative": 0,
+    "high_risk_truth": 0,
+    "nsw_qld": 0,
+    "over_threshold_with_full_history": 0,
+    "scores_30_or_more_with_full_history": 0
+   },
+   "9": {
+    "fast_tracked": 3,
+    "representative": 3,
+    "high_risk_truth": 0,
+    "nsw_qld": 2,
+    "over_threshold_with_full_history": 0,
+    "scores_30_or_more_with_full_history": 0
+   },
+   "14": {
+    "fast_tracked": 38,
+    "representative": 31,
+    "high_risk_truth": 0,
+    "nsw_qld": 19,
+    "over_threshold_with_full_history": 3,
+    "scores_30_or_more_with_full_history": 0
+   },
+   "19": {
+    "fast_tracked": 68,
+    "representative": 52,
+    "high_risk_truth": 0,
+    "nsw_qld": 32,
+    "over_threshold_with_full_history": 9,
+    "scores_30_or_more_with_full_history": 3
+   },
+   "24": {
+    "fast_tracked": 87,
+    "representative": 68,
+    "high_risk_truth": 0,
+    "nsw_qld": 43,
+    "over_threshold_with_full_history": 10,
+    "scores_30_or_more_with_full_history": 9
+   },
+   "29": {
+    "fast_tracked": 112,
+    "representative": 92,
+    "high_risk_truth": 0,
+    "nsw_qld": 66,
+    "over_threshold_with_full_history": 32,
+    "scores_30_or_more_with_full_history": 32
+   }
+  }
+ },
+ "history_only": {
+  "pipeline_equals_truth": [
+   273,
+   273
+  ],
+  "different": [],
+  "bands": {
+   "all": {
+    "0-4": 45,
+    "5-9": 36,
+    "10-14": 33,
+    "15-19": 28,
+    "20-24": 27,
+    "25-29": 31,
+    "30-34": 38,
+    "35+": 59
+   },
+   "representative": {
+    "0-4": 40,
+    "5-9": 16,
+    "10-14": 24,
+    "15-19": 21,
+    "20-24": 21,
+    "25-29": 21,
+    "30-34": 22,
+    "35+": 35
+   }
+  },
+  "nsw_qld_underscored": [
+   116,
+   151
+  ],
+  "thresholds": {
+   "4": {
+    "fast_tracked": 33,
+    "representative": 31,
+    "high_risk_truth": 0,
+    "nsw_qld": 18,
+    "over_threshold_with_full_history": 5,
+    "scores_30_or_more_with_full_history": 0
+   },
+   "9": {
+    "fast_tracked": 53,
+    "representative": 43,
+    "high_risk_truth": 0,
+    "nsw_qld": 27,
+    "over_threshold_with_full_history": 10,
+    "scores_30_or_more_with_full_history": 1
+   },
+   "14": {
+    "fast_tracked": 75,
+    "representative": 59,
+    "high_risk_truth": 0,
+    "nsw_qld": 36,
+    "over_threshold_with_full_history": 11,
+    "scores_30_or_more_with_full_history": 4
+   },
+   "19": {
+    "fast_tracked": 90,
+    "representative": 73,
+    "high_risk_truth": 0,
+    "nsw_qld": 49,
+    "over_threshold_with_full_history": 20,
+    "scores_30_or_more_with_full_history": 12
+   },
+   "24": {
+    "fast_tracked": 108,
+    "representative": 88,
+    "high_risk_truth": 0,
+    "nsw_qld": 62,
+    "over_threshold_with_full_history": 28,
+    "scores_30_or_more_with_full_history": 22
+   },
+   "29": {
+    "fast_tracked": 121,
+    "representative": 101,
+    "high_risk_truth": 0,
+    "nsw_qld": 75,
+    "over_threshold_with_full_history": 34,
+    "scores_30_or_more_with_full_history": 34
+   }
+  }
+ }
+}
