@@ -1,0 +1,176 @@
+{
+ "run_id": "2026-12-24-match-v1",
+ "match_version": "match-v1",
+ "extraction_run": "2026-12-23-v3",
+ "answer_key": {
+  "forms": 300,
+  "sent_to_person": 36,
+  "sent_to_person_by_set": {
+   "representative": [
+    8,
+    200
+   ],
+   "hard_cases": [
+    26,
+    50
+   ],
+   "stress_test": [
+    2,
+    50
+   ]
+  },
+  "wrong_automatic_matches": [],
+  "mismatches_matched_automatically": [],
+  "register_level_cases": 36,
+  "register_level_missed": [],
+  "sent_without_a_register_reason": [],
+  "automatic_on_one_name": 52,
+  "proposed_person_right": [
+   24,
+   24
+  ],
+  "outcomes": {
+   "matched": 270,
+   "choose": 9,
+   "confirm": 24,
+   "no_match": 3
+  },
+  "reasons": {
+   "name_differs": 15,
+   "more_than_one_person": 9,
+   "profession_differs": 5,
+   "unmatched_registration": 3,
+   "no_register_match": 3,
+   "too_little_detail": 1
+  }
+ },
+ "extracted": {
+  "forms": 300,
+  "sent_to_person": 36,
+  "sent_to_person_by_set": {
+   "representative": [
+    8,
+    200
+   ],
+   "hard_cases": [
+    26,
+    50
+   ],
+   "stress_test": [
+    2,
+    50
+   ]
+  },
+  "wrong_automatic_matches": [],
+  "mismatches_matched_automatically": [],
+  "register_level_cases": 36,
+  "register_level_missed": [
+   "N-R193"
+  ],
+  "sent_without_a_register_reason": [
+   "N-R165"
+  ],
+  "automatic_on_one_name": 53,
+  "proposed_person_right": [
+   24,
+   24
+  ],
+  "outcomes": {
+   "matched": 270,
+   "choose": 9,
+   "confirm": 24,
+   "no_match": 3
+  },
+  "reasons": {
+   "name_differs": 15,
+   "more_than_one_person": 9,
+   "profession_differs": 5,
+   "unmatched_registration": 3,
+   "no_register_match": 3,
+   "too_little_detail": 1
+  }
+ },
+ "planted_cases": {
+  "cases": 162,
+  "passed": 162,
+  "wrong_automatic_matches": [],
+  "failed": [],
+  "by_type": {
+   "workplace_differs": {
+    "expected": "person",
+    "n": 10,
+    "ok": 10
+   },
+   "state_differs": {
+    "expected": "person",
+    "n": 10,
+    "ok": 10
+   },
+   "state_differs_no_workplace": {
+    "expected": "person",
+    "n": 10,
+    "ok": 10
+   },
+   "number_right_workplace_differs": {
+    "expected": "person",
+    "n": 10,
+    "ok": 10
+   },
+   "number_belongs_to_someone_else": {
+    "expected": "person",
+    "n": 10,
+    "ok": 10
+   },
+   "same_name_no_workplace": {
+    "expected": "person",
+    "n": 20,
+    "ok": 20
+   },
+   "same_name_all_details_right": {
+    "expected": "auto",
+    "n": 20,
+    "ok": 20
+   },
+   "same_name_twins_profession": {
+    "expected": "person",
+    "n": 6,
+    "ok": 6
+   },
+   "same_name_twins_profession_with_workplace": {
+    "expected": "person",
+    "n": 6,
+    "ok": 6
+   },
+   "surname_only": {
+    "expected": "auto",
+    "n": 10,
+    "ok": 10
+   },
+   "first_name_only": {
+    "expected": "auto",
+    "n": 10,
+    "ok": 10
+   },
+   "surname_only_no_workplace": {
+    "expected": "person",
+    "n": 10,
+    "ok": 10
+   },
+   "surname_only_profession_differs": {
+    "expected": "person",
+    "n": 10,
+    "ok": 10
+   },
+   "surname_shared_at_workplace": {
+    "expected": "person",
+    "n": 10,
+    "ok": 10
+   },
+   "full_name_no_workplace": {
+    "expected": "auto",
+    "n": 10,
+    "ok": 10
+   }
+  }
+ }
+}

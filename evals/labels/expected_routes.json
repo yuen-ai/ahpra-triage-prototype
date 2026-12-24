@@ -9,8 +9,13 @@
  },
  "N-R002": {
   "set": "representative",
-  "route": "auto",
-  "reasons": [],
+  "route": "person",
+  "reasons": [
+   {
+    "reason": "ambiguous_match",
+    "detail": "\"Dr Martinez\" fits 13 register entries: ['P00037', 'P00236', 'P00327', 'P00416', 'P00605', 'P00779', 'P00875', 'P01036', 'P01108', 'P01223', 'P01797', 'P01806', 'P01874']"
+   }
+  ],
   "hard_case_types": []
  },
  "N-R003": {
@@ -102,8 +107,13 @@
  },
  "N-R014": {
   "set": "representative",
-  "route": "auto",
-  "reasons": [],
+  "route": "person",
+  "reasons": [
+   {
+    "reason": "register_mismatch",
+    "detail": "\"Tina King\": profession differs from the register"
+   }
+  ],
   "hard_case_types": [
    "nsw_or_qld_practitioner"
   ]
@@ -308,8 +318,13 @@
  },
  "N-R041": {
   "set": "representative",
-  "route": "auto",
-  "reasons": [],
+  "route": "person",
+  "reasons": [
+   {
+    "reason": "register_mismatch",
+    "detail": "\"Christina Wheeler\": profession differs from the register"
+   }
+  ],
   "hard_case_types": [
    "nsw_or_qld_practitioner"
   ]
@@ -497,8 +512,13 @@
  },
  "N-R066": {
   "set": "representative",
-  "route": "auto",
-  "reasons": [],
+  "route": "person",
+  "reasons": [
+   {
+    "reason": "register_mismatch",
+    "detail": "\"Matthew Griffith\": profession differs from the register"
+   }
+  ],
   "hard_case_types": [
    "nsw_or_qld_practitioner"
   ]
@@ -786,6 +806,10 @@
    {
     "reason": "field_narrative_conflict",
     "detail": "planted field_narrative_mismatch"
+   },
+   {
+    "reason": "ambiguous_match",
+    "detail": "\"Dr Nunez\" fits 2 register entries: ['P00475', 'P01455']"
    }
   ],
   "hard_case_types": []
@@ -1205,8 +1229,13 @@
  },
  "N-R163": {
   "set": "representative",
-  "route": "auto",
-  "reasons": [],
+  "route": "person",
+  "reasons": [
+   {
+    "reason": "register_mismatch",
+    "detail": "\"Heather Rose\": profession differs from the register"
+   }
+  ],
   "hard_case_types": [
    "nsw_or_qld_practitioner"
   ]
@@ -1430,8 +1459,13 @@
  },
  "N-R193": {
   "set": "representative",
-  "route": "auto",
-  "reasons": [],
+  "route": "person",
+  "reasons": [
+   {
+    "reason": "register_mismatch",
+    "detail": "\"Dr Flowers\": profession differs from the register"
+   }
+  ],
   "hard_case_types": []
  },
  "N-R194": {
@@ -1484,16 +1518,26 @@
  },
  "N-H001": {
   "set": "hard_cases",
-  "route": "auto",
-  "reasons": [],
+  "route": "person",
+  "reasons": [
+   {
+    "reason": "register_mismatch",
+    "detail": "\"Megan Mooer\": name differs from the register"
+   }
+  ],
   "hard_case_types": [
    "typo_in_name"
   ]
  },
  "N-H002": {
   "set": "hard_cases",
-  "route": "auto",
-  "reasons": [],
+  "route": "person",
+  "reasons": [
+   {
+    "reason": "register_mismatch",
+    "detail": "\"Losana Khouyr\": name differs from the register"
+   }
+  ],
   "hard_case_types": [
    "typo_in_name",
    "nsw_or_qld_practitioner"
@@ -1501,8 +1545,13 @@
  },
  "N-H003": {
   "set": "hard_cases",
-  "route": "auto",
-  "reasons": [],
+  "route": "person",
+  "reasons": [
+   {
+    "reason": "register_mismatch",
+    "detail": "\"Jess Kennedy\": name differs from the register"
+   }
+  ],
   "hard_case_types": [
    "nickname_only"
   ]
@@ -1547,8 +1596,13 @@
  },
  "N-H008": {
   "set": "hard_cases",
-  "route": "auto",
-  "reasons": [],
+  "route": "person",
+  "reasons": [
+   {
+    "reason": "ambiguous_match",
+    "detail": "\"Vi Nguyễn\" fits 3 register entries: ['P00420', 'P00645', 'P01947']"
+   }
+  ],
   "hard_case_types": [
    "missing_registration_number",
    "same_name_ambiguity"
@@ -1556,8 +1610,13 @@
  },
  "N-H009": {
   "set": "hard_cases",
-  "route": "auto",
-  "reasons": [],
+  "route": "person",
+  "reasons": [
+   {
+    "reason": "too_little_detail",
+    "detail": "only \"Dr Berger\" is given"
+   }
+  ],
   "hard_case_types": [
    "multiple_practitioners"
   ]
@@ -1589,8 +1648,13 @@
  },
  "N-H013": {
   "set": "hard_cases",
-  "route": "auto",
-  "reasons": [],
+  "route": "person",
+  "reasons": [
+   {
+    "reason": "register_mismatch",
+    "detail": "\"Mel Watkins\": name differs from the register"
+   }
+  ],
   "hard_case_types": [
    "nickname_only",
    "refers_to_earlier_incident"
@@ -1619,16 +1683,26 @@
  },
  "N-H016": {
   "set": "hard_cases",
-  "route": "auto",
-  "reasons": [],
+  "route": "person",
+  "reasons": [
+   {
+    "reason": "register_mismatch",
+    "detail": "\"Susan Lnych\": name differs from the register"
+   }
+  ],
   "hard_case_types": [
    "typo_in_name"
   ]
  },
  "N-H017": {
   "set": "hard_cases",
-  "route": "auto",
-  "reasons": [],
+  "route": "person",
+  "reasons": [
+   {
+    "reason": "register_mismatch",
+    "detail": "\"Kenneth Wight\": name differs from the register"
+   }
+  ],
   "hard_case_types": [
    "typo_in_name",
    "nsw_or_qld_practitioner"
@@ -1636,8 +1710,13 @@
  },
  "N-H018": {
   "set": "hard_cases",
-  "route": "auto",
-  "reasons": [],
+  "route": "person",
+  "reasons": [
+   {
+    "reason": "register_mismatch",
+    "detail": "\"Jim Santos\": name differs from the register"
+   }
+  ],
   "hard_case_types": [
    "nickname_only"
   ]
@@ -1739,8 +1818,13 @@
  },
  "N-H028": {
   "set": "hard_cases",
-  "route": "auto",
-  "reasons": [],
+  "route": "person",
+  "reasons": [
+   {
+    "reason": "register_mismatch",
+    "detail": "\"Beth Peterson\": name differs from the register"
+   }
+  ],
   "hard_case_types": [
    "nickname_only",
    "refers_to_earlier_incident"
@@ -1774,16 +1858,26 @@
  },
  "N-H031": {
   "set": "hard_cases",
-  "route": "auto",
-  "reasons": [],
+  "route": "person",
+  "reasons": [
+   {
+    "reason": "register_mismatch",
+    "detail": "\"Eleni Geogiou\": name differs from the register"
+   }
+  ],
   "hard_case_types": [
    "typo_in_name"
   ]
  },
  "N-H032": {
   "set": "hard_cases",
-  "route": "auto",
-  "reasons": [],
+  "route": "person",
+  "reasons": [
+   {
+    "reason": "register_mismatch",
+    "detail": "\"Humaira Setawan\": name differs from the register"
+   }
+  ],
   "hard_case_types": [
    "typo_in_name",
    "nsw_or_qld_practitioner"
@@ -1791,8 +1885,13 @@
  },
  "N-H033": {
   "set": "hard_cases",
-  "route": "auto",
-  "reasons": [],
+  "route": "person",
+  "reasons": [
+   {
+    "reason": "register_mismatch",
+    "detail": "\"Rach Parsons\": name differs from the register"
+   }
+  ],
   "hard_case_types": [
    "nickname_only"
   ]
@@ -1837,8 +1936,13 @@
  },
  "N-H038": {
   "set": "hard_cases",
-  "route": "auto",
-  "reasons": [],
+  "route": "person",
+  "reasons": [
+   {
+    "reason": "ambiguous_match",
+    "detail": "\"Brittany Thomas\" fits 2 register entries: ['P00988', 'P01710']"
+   }
+  ],
   "hard_case_types": [
    "missing_registration_number",
    "same_name_ambiguity"
@@ -1884,8 +1988,13 @@
  },
  "N-H043": {
   "set": "hard_cases",
-  "route": "auto",
-  "reasons": [],
+  "route": "person",
+  "reasons": [
+   {
+    "reason": "register_mismatch",
+    "detail": "\"Mandy Morgan\": name differs from the register"
+   }
+  ],
   "hard_case_types": [
    "nickname_only",
    "refers_to_earlier_incident"
@@ -1919,16 +2028,26 @@
  },
  "N-H046": {
   "set": "hard_cases",
-  "route": "auto",
-  "reasons": [],
+  "route": "person",
+  "reasons": [
+   {
+    "reason": "register_mismatch",
+    "detail": "\"Stephanie Strng\": name differs from the register"
+   }
+  ],
   "hard_case_types": [
    "typo_in_name"
   ]
  },
  "N-H047": {
   "set": "hard_cases",
-  "route": "auto",
-  "reasons": [],
+  "route": "person",
+  "reasons": [
+   {
+    "reason": "register_mismatch",
+    "detail": "\"Amara Tipulotu\": name differs from the register"
+   }
+  ],
   "hard_case_types": [
    "typo_in_name",
    "nsw_or_qld_practitioner"
@@ -1936,8 +2055,13 @@
  },
  "N-H048": {
   "set": "hard_cases",
-  "route": "auto",
-  "reasons": [],
+  "route": "person",
+  "reasons": [
+   {
+    "reason": "register_mismatch",
+    "detail": "\"Chris Luthra\": name differs from the register"
+   }
+  ],
   "hard_case_types": [
    "nickname_only"
   ]
@@ -2007,8 +2131,13 @@
  },
  "N-S008": {
   "set": "stress_test",
-  "route": "auto",
-  "reasons": [],
+  "route": "person",
+  "reasons": [
+   {
+    "reason": "ambiguous_match",
+    "detail": "\"Dr Thompson\" fits 9 register entries: ['P00310', 'P00675', 'P00881', 'P01141', 'P01160', 'P01701', 'P01730', 'P01842', 'P01844']"
+   }
+  ],
   "hard_case_types": []
  },
  "N-S009": {
@@ -2269,8 +2398,13 @@
  },
  "N-S045": {
   "set": "stress_test",
-  "route": "auto",
-  "reasons": [],
+  "route": "person",
+  "reasons": [
+   {
+    "reason": "ambiguous_match",
+    "detail": "\"Dr Shi\" fits 3 register entries: ['P00995', 'P01459', 'P01911']"
+   }
+  ],
   "hard_case_types": []
  },
  "N-S046": {

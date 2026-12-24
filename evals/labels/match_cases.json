@@ -1,0 +1,2108 @@
+[
+ {
+  "case_id": "M001",
+  "type": "workplace_differs",
+  "state": "WA",
+  "practitioner": {
+   "name": "Nathan Rodgers",
+   "profession": "Nurse",
+   "workplace": "East Valerieport Counselling Centre",
+   "registration_number": null
+  },
+  "true_practitioner_id": "P00253",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M002",
+  "type": "workplace_differs",
+  "state": "NSW",
+  "practitioner": {
+   "name": "Adriana Baroffio",
+   "profession": "Nurse",
+   "workplace": "West Michelle Chiropractic",
+   "registration_number": null
+  },
+  "true_practitioner_id": "P00877",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M003",
+  "type": "workplace_differs",
+  "state": "QLD",
+  "practitioner": {
+   "name": "Cynthia Garner",
+   "profession": "Medical practitioner",
+   "workplace": "Port Josephton Aged Care",
+   "registration_number": null
+  },
+  "true_practitioner_id": "P01903",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M004",
+  "type": "workplace_differs",
+  "state": "SA",
+  "practitioner": {
+   "name": "Duyên Hoàng",
+   "profession": "Occupational therapist",
+   "workplace": "Yorkville Optometrists",
+   "registration_number": null
+  },
+  "true_practitioner_id": "P01689",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M005",
+  "type": "workplace_differs",
+  "state": "ACT",
+  "practitioner": {
+   "name": "Na Zhou",
+   "profession": "Nurse",
+   "workplace": "Edwardsburgh Radiology",
+   "registration_number": null
+  },
+  "true_practitioner_id": "P01100",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M006",
+  "type": "workplace_differs",
+  "state": "QLD",
+  "practitioner": {
+   "name": "Sara Bell",
+   "profession": "Chiropractor",
+   "workplace": "North Lindsey Private Hospital",
+   "registration_number": null
+  },
+  "true_practitioner_id": "P01343",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M007",
+  "type": "workplace_differs",
+  "state": "VIC",
+  "practitioner": {
+   "name": "Cheryl Davidson",
+   "profession": "Nurse",
+   "workplace": "New Jason Medical Centre",
+   "registration_number": null
+  },
+  "true_practitioner_id": "P01151",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M008",
+  "type": "workplace_differs",
+  "state": "VIC",
+  "practitioner": {
+   "name": "Kelly Davis",
+   "profession": "Nurse",
+   "workplace": "Lake Andresberg Hospital",
+   "registration_number": null
+  },
+  "true_practitioner_id": "P00615",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M009",
+  "type": "workplace_differs",
+  "state": "NSW",
+  "practitioner": {
+   "name": "Bakianto Laksmiwati",
+   "profession": "Psychologist",
+   "workplace": "Lake Paulfort Medical Centre",
+   "registration_number": null
+  },
+  "true_practitioner_id": "P00069",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M010",
+  "type": "workplace_differs",
+  "state": "NSW",
+  "practitioner": {
+   "name": "Sandra Norris",
+   "profession": "Nurse",
+   "workplace": "Rosstown Chemist",
+   "registration_number": null
+  },
+  "true_practitioner_id": "P00700",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M011",
+  "type": "state_differs",
+  "state": "SA",
+  "practitioner": {
+   "name": "Xiuying Wang",
+   "profession": "Midwife",
+   "workplace": "Port Michaeltown Birth Centre",
+   "registration_number": null
+  },
+  "true_practitioner_id": "P00679",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M012",
+  "type": "state_differs",
+  "state": "NT",
+  "practitioner": {
+   "name": "Brittany Patrick",
+   "profession": "Nurse",
+   "workplace": "Port Josephton Medical Centre",
+   "registration_number": null
+  },
+  "true_practitioner_id": "P01123",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M013",
+  "type": "state_differs",
+  "state": "NT",
+  "practitioner": {
+   "name": "Qiang Kong",
+   "profession": "Medical practitioner",
+   "workplace": "Leonardmouth Hospital",
+   "registration_number": null
+  },
+  "true_practitioner_id": "P00456",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M014",
+  "type": "state_differs",
+  "state": "TAS",
+  "practitioner": {
+   "name": "Amber Stein",
+   "profession": "Midwife",
+   "workplace": "East Valerieport Birth Centre",
+   "registration_number": null
+  },
+  "true_practitioner_id": "P01778",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M015",
+  "type": "state_differs",
+  "state": "NSW",
+  "practitioner": {
+   "name": "Tao Wei",
+   "profession": "Nurse",
+   "workplace": "North Marcushaven Medical Centre",
+   "registration_number": null
+  },
+  "true_practitioner_id": "P01422",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M016",
+  "type": "state_differs",
+  "state": "QLD",
+  "practitioner": {
+   "name": "Daniel Baker",
+   "profession": "Nurse",
+   "workplace": "North Paigemouth Hospital",
+   "registration_number": null
+  },
+  "true_practitioner_id": "P01339",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M017",
+  "type": "state_differs",
+  "state": "SA",
+  "practitioner": {
+   "name": "Karen Day",
+   "profession": "Nurse",
+   "workplace": "St. Bonniefurt Aged Care",
+   "registration_number": null
+  },
+  "true_practitioner_id": "P01227",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M018",
+  "type": "state_differs",
+  "state": "TAS",
+  "practitioner": {
+   "name": "Brittany Holmes",
+   "profession": "Nurse",
+   "workplace": "Brownborough Aged Care",
+   "registration_number": null
+  },
+  "true_practitioner_id": "P00518",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M019",
+  "type": "state_differs",
+  "state": "TAS",
+  "practitioner": {
+   "name": "Victoria Cruz",
+   "profession": "Nurse",
+   "workplace": "North Jennifer Medical Centre",
+   "registration_number": null
+  },
+  "true_practitioner_id": "P01646",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M020",
+  "type": "state_differs",
+  "state": "ACT",
+  "practitioner": {
+   "name": "Rachel Reeves",
+   "profession": "Psychologist",
+   "workplace": "West Carl Counselling Centre",
+   "registration_number": null
+  },
+  "true_practitioner_id": "P00299",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M021",
+  "type": "state_differs_no_workplace",
+  "state": "SA",
+  "practitioner": {
+   "name": "Jing Qian",
+   "profession": "Nurse",
+   "workplace": null,
+   "registration_number": null
+  },
+  "true_practitioner_id": "P00300",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M022",
+  "type": "state_differs_no_workplace",
+  "state": "ACT",
+  "practitioner": {
+   "name": "William Rose",
+   "profession": "Nurse",
+   "workplace": null,
+   "registration_number": null
+  },
+  "true_practitioner_id": "P00713",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M023",
+  "type": "state_differs_no_workplace",
+  "state": "NSW",
+  "practitioner": {
+   "name": "Brittany Carlson",
+   "profession": "Nurse",
+   "workplace": null,
+   "registration_number": null
+  },
+  "true_practitioner_id": "P01927",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M024",
+  "type": "state_differs_no_workplace",
+  "state": "ACT",
+  "practitioner": {
+   "name": "Michael Simpson",
+   "profession": "Nurse",
+   "workplace": null,
+   "registration_number": null
+  },
+  "true_practitioner_id": "P01198",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M025",
+  "type": "state_differs_no_workplace",
+  "state": "WA",
+  "practitioner": {
+   "name": "Carla Murphy",
+   "profession": "Medical practitioner",
+   "workplace": null,
+   "registration_number": null
+  },
+  "true_practitioner_id": "P00099",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M026",
+  "type": "state_differs_no_workplace",
+  "state": "NSW",
+  "practitioner": {
+   "name": "Guneet Purohit",
+   "profession": "Medical practitioner",
+   "workplace": null,
+   "registration_number": null
+  },
+  "true_practitioner_id": "P00549",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M027",
+  "type": "state_differs_no_workplace",
+  "state": "ACT",
+  "practitioner": {
+   "name": "Tao Dai",
+   "profession": "Nurse",
+   "workplace": null,
+   "registration_number": null
+  },
+  "true_practitioner_id": "P00360",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M028",
+  "type": "state_differs_no_workplace",
+  "state": "SA",
+  "practitioner": {
+   "name": "Elizabeth Young",
+   "profession": "Medical practitioner",
+   "workplace": null,
+   "registration_number": null
+  },
+  "true_practitioner_id": "P01502",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M029",
+  "type": "state_differs_no_workplace",
+  "state": "ACT",
+  "practitioner": {
+   "name": "Kristi Webster",
+   "profession": "Nurse",
+   "workplace": null,
+   "registration_number": null
+  },
+  "true_practitioner_id": "P01329",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M030",
+  "type": "state_differs_no_workplace",
+  "state": "VIC",
+  "practitioner": {
+   "name": "Anthony Lopez",
+   "profession": "Pharmacist",
+   "workplace": null,
+   "registration_number": null
+  },
+  "true_practitioner_id": "P00721",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M031",
+  "type": "number_right_workplace_differs",
+  "state": "QLD",
+  "practitioner": {
+   "name": "Leah Thompson",
+   "profession": "Nurse",
+   "workplace": "Beckstad Medical Centre",
+   "registration_number": "NMW9940529039"
+  },
+  "true_practitioner_id": "P01844",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M032",
+  "type": "number_right_workplace_differs",
+  "state": "SA",
+  "practitioner": {
+   "name": "Cheyenne Turner",
+   "profession": "Nurse",
+   "workplace": "Port Dustin Medical Centre",
+   "registration_number": "NMW9940145914"
+  },
+  "true_practitioner_id": "P01695",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M033",
+  "type": "number_right_workplace_differs",
+  "state": "QLD",
+  "practitioner": {
+   "name": "Rebecca Fowler",
+   "profession": "Medical practitioner",
+   "workplace": "North Coreyside Private Hospital",
+   "registration_number": "MED9967880935"
+  },
+  "true_practitioner_id": "P01820",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M034",
+  "type": "number_right_workplace_differs",
+  "state": "QLD",
+  "practitioner": {
+   "name": "Ciaobella Hassanah",
+   "profession": "Pharmacist",
+   "workplace": "Barryhaven Optometrists",
+   "registration_number": "PHA9995727524"
+  },
+  "true_practitioner_id": "P00408",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M035",
+  "type": "number_right_workplace_differs",
+  "state": "NSW",
+  "practitioner": {
+   "name": "Julie Wilson",
+   "profession": "Pharmacist",
+   "workplace": "Lake Paulfort Medical Centre",
+   "registration_number": "PHA9906565156"
+  },
+  "true_practitioner_id": "P01176",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M036",
+  "type": "number_right_workplace_differs",
+  "state": "TAS",
+  "practitioner": {
+   "name": "Omar Okafor",
+   "profession": "Chiropractor",
+   "workplace": "Nguyenberg Hospital",
+   "registration_number": "CHI9991122047"
+  },
+  "true_practitioner_id": "P01423",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M037",
+  "type": "number_right_workplace_differs",
+  "state": "QLD",
+  "practitioner": {
+   "name": "Jun Wang",
+   "profession": "Nurse",
+   "workplace": "Hartmouth Birth Centre",
+   "registration_number": "NMW9903995437"
+  },
+  "true_practitioner_id": "P01992",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M038",
+  "type": "number_right_workplace_differs",
+  "state": "NSW",
+  "practitioner": {
+   "name": "Misty Rowland",
+   "profession": "Medical radiation practitioner",
+   "workplace": "Clayshire District Hospital",
+   "registration_number": "MRP9991330495"
+  },
+  "true_practitioner_id": "P01490",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M039",
+  "type": "number_right_workplace_differs",
+  "state": "NSW",
+  "practitioner": {
+   "name": "Fatima Tuipulotu",
+   "profession": "Physiotherapist",
+   "workplace": "Pattersonchester Sports Physio",
+   "registration_number": "PHY9942877301"
+  },
+  "true_practitioner_id": "P01306",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M040",
+  "type": "number_right_workplace_differs",
+  "state": "NSW",
+  "practitioner": {
+   "name": "Ngọc Lê",
+   "profession": "Nurse",
+   "workplace": "Lake David Aged Care",
+   "registration_number": "NMW9946107839"
+  },
+  "true_practitioner_id": "P01560",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M041",
+  "type": "number_belongs_to_someone_else",
+  "state": "SA",
+  "practitioner": {
+   "name": "Rebecca Herrera",
+   "profession": "Nurse",
+   "workplace": "Grimeston Aged Care",
+   "registration_number": "NMW9920436056"
+  },
+  "true_practitioner_id": "P01658",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M042",
+  "type": "number_belongs_to_someone_else",
+  "state": "QLD",
+  "practitioner": {
+   "name": "Laurie Tucker",
+   "profession": "Nurse",
+   "workplace": "West Jeffburgh Medical Centre",
+   "registration_number": "NMW9937996330"
+  },
+  "true_practitioner_id": "P00482",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M043",
+  "type": "number_belongs_to_someone_else",
+  "state": "NSW",
+  "practitioner": {
+   "name": "Christopher Miles",
+   "profession": "Medical radiation practitioner",
+   "workplace": "North Jesusshire Radiology",
+   "registration_number": "NMW9943966730"
+  },
+  "true_practitioner_id": "P00937",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M044",
+  "type": "number_belongs_to_someone_else",
+  "state": "VIC",
+  "practitioner": {
+   "name": "Christopher Dean",
+   "profession": "Medical radiation practitioner",
+   "workplace": "North Thomasshire Radiology",
+   "registration_number": "NMW9917581633"
+  },
+  "true_practitioner_id": "P00816",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M045",
+  "type": "number_belongs_to_someone_else",
+  "state": "WA",
+  "practitioner": {
+   "name": "Gang Lu",
+   "profession": "Medical practitioner",
+   "workplace": "Murphyport Family Practice",
+   "registration_number": "NMW9940145914"
+  },
+  "true_practitioner_id": "P00336",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M046",
+  "type": "number_belongs_to_someone_else",
+  "state": "NSW",
+  "practitioner": {
+   "name": "Neelima Aggarwal",
+   "profession": "Medical practitioner",
+   "workplace": "Garciaville Private Hospital",
+   "registration_number": "MED9955947968"
+  },
+  "true_practitioner_id": "P00003",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M047",
+  "type": "number_belongs_to_someone_else",
+  "state": "QLD",
+  "practitioner": {
+   "name": "Rachel Harding",
+   "profession": "Nurse",
+   "workplace": "Newtontown Aged Care",
+   "registration_number": "MED9944658026"
+  },
+  "true_practitioner_id": "P01762",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M048",
+  "type": "number_belongs_to_someone_else",
+  "state": "NSW",
+  "practitioner": {
+   "name": "Gaurangi Sarma",
+   "profession": "Medical practitioner",
+   "workplace": "Clayshire District Hospital",
+   "registration_number": "DEN9952862560"
+  },
+  "true_practitioner_id": "P00940",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M049",
+  "type": "number_belongs_to_someone_else",
+  "state": "VIC",
+  "practitioner": {
+   "name": "Sherri Gilbert",
+   "profession": "Midwife",
+   "workplace": "South Tiffanyville Birth Centre",
+   "registration_number": "NMW9938920404"
+  },
+  "true_practitioner_id": "P01371",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M050",
+  "type": "number_belongs_to_someone_else",
+  "state": "VIC",
+  "practitioner": {
+   "name": "Jonathan Clarke",
+   "profession": "Nurse",
+   "workplace": "Nancyshire Medical Centre",
+   "registration_number": "NMW9926941389"
+  },
+  "true_practitioner_id": "P01174",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M051",
+  "type": "same_name_no_workplace",
+  "state": "NSW",
+  "practitioner": {
+   "name": "Amanda Craig",
+   "profession": "Nurse",
+   "workplace": null,
+   "registration_number": null
+  },
+  "true_practitioner_id": "P01013",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M052",
+  "type": "same_name_all_details_right",
+  "state": "NSW",
+  "practitioner": {
+   "name": "Amanda Craig",
+   "profession": "Nurse",
+   "workplace": "West Johnfort Private Hospital",
+   "registration_number": null
+  },
+  "true_practitioner_id": "P01013",
+  "expected_route": "auto"
+ },
+ {
+  "case_id": "M053",
+  "type": "same_name_no_workplace",
+  "state": "NSW",
+  "practitioner": {
+   "name": "Amanda Craig",
+   "profession": "Nurse",
+   "workplace": null,
+   "registration_number": null
+  },
+  "true_practitioner_id": "P01850",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M054",
+  "type": "same_name_all_details_right",
+  "state": "NSW",
+  "practitioner": {
+   "name": "Amanda Craig",
+   "profession": "Nurse",
+   "workplace": "West Carl Hospital",
+   "registration_number": null
+  },
+  "true_practitioner_id": "P01850",
+  "expected_route": "auto"
+ },
+ {
+  "case_id": "M055",
+  "type": "same_name_no_workplace",
+  "state": "VIC",
+  "practitioner": {
+   "name": "Daksha Baria",
+   "profession": "Medical practitioner",
+   "workplace": null,
+   "registration_number": null
+  },
+  "true_practitioner_id": "P00112",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M056",
+  "type": "same_name_all_details_right",
+  "state": "VIC",
+  "practitioner": {
+   "name": "Daksha Baria",
+   "profession": "Medical practitioner",
+   "workplace": "Adamsside Hospital",
+   "registration_number": null
+  },
+  "true_practitioner_id": "P00112",
+  "expected_route": "auto"
+ },
+ {
+  "case_id": "M057",
+  "type": "same_name_no_workplace",
+  "state": "VIC",
+  "practitioner": {
+   "name": "Daksha Baria",
+   "profession": "Medical practitioner",
+   "workplace": null,
+   "registration_number": null
+  },
+  "true_practitioner_id": "P00365",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M058",
+  "type": "same_name_all_details_right",
+  "state": "VIC",
+  "practitioner": {
+   "name": "Daksha Baria",
+   "profession": "Medical practitioner",
+   "workplace": "West Abigail Specialist Centre",
+   "registration_number": null
+  },
+  "true_practitioner_id": "P00365",
+  "expected_route": "auto"
+ },
+ {
+  "case_id": "M059",
+  "type": "same_name_no_workplace",
+  "state": "SA",
+  "practitioner": {
+   "name": "Bridget Smith",
+   "profession": "Medical practitioner",
+   "workplace": null,
+   "registration_number": null
+  },
+  "true_practitioner_id": "P00363",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M060",
+  "type": "same_name_all_details_right",
+  "state": "SA",
+  "practitioner": {
+   "name": "Bridget Smith",
+   "profession": "Medical practitioner",
+   "workplace": "East Tinashire Mental Health Clinic",
+   "registration_number": null
+  },
+  "true_practitioner_id": "P00363",
+  "expected_route": "auto"
+ },
+ {
+  "case_id": "M061",
+  "type": "same_name_no_workplace",
+  "state": "SA",
+  "practitioner": {
+   "name": "Bridget Smith",
+   "profession": "Medical practitioner",
+   "workplace": null,
+   "registration_number": null
+  },
+  "true_practitioner_id": "P01803",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M062",
+  "type": "same_name_all_details_right",
+  "state": "SA",
+  "practitioner": {
+   "name": "Bridget Smith",
+   "profession": "Medical practitioner",
+   "workplace": "Emilyberg Medical Centre",
+   "registration_number": null
+  },
+  "true_practitioner_id": "P01803",
+  "expected_route": "auto"
+ },
+ {
+  "case_id": "M063",
+  "type": "same_name_no_workplace",
+  "state": "VIC",
+  "practitioner": {
+   "name": "Rhonda Andrews",
+   "profession": "Nurse",
+   "workplace": null,
+   "registration_number": null
+  },
+  "true_practitioner_id": "P00928",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M064",
+  "type": "same_name_all_details_right",
+  "state": "VIC",
+  "practitioner": {
+   "name": "Rhonda Andrews",
+   "profession": "Nurse",
+   "workplace": "New Jason Aged Care",
+   "registration_number": null
+  },
+  "true_practitioner_id": "P00928",
+  "expected_route": "auto"
+ },
+ {
+  "case_id": "M065",
+  "type": "same_name_no_workplace",
+  "state": "VIC",
+  "practitioner": {
+   "name": "Rhonda Andrews",
+   "profession": "Nurse",
+   "workplace": null,
+   "registration_number": null
+  },
+  "true_practitioner_id": "P01442",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M066",
+  "type": "same_name_all_details_right",
+  "state": "VIC",
+  "practitioner": {
+   "name": "Rhonda Andrews",
+   "profession": "Nurse",
+   "workplace": "South Tiffanyville Aged Care",
+   "registration_number": null
+  },
+  "true_practitioner_id": "P01442",
+  "expected_route": "auto"
+ },
+ {
+  "case_id": "M067",
+  "type": "same_name_no_workplace",
+  "state": "WA",
+  "practitioner": {
+   "name": "Vân Phạm",
+   "profession": "Medical radiation practitioner",
+   "workplace": null,
+   "registration_number": null
+  },
+  "true_practitioner_id": "P00668",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M068",
+  "type": "same_name_all_details_right",
+  "state": "WA",
+  "practitioner": {
+   "name": "Vân Phạm",
+   "profession": "Medical radiation practitioner",
+   "workplace": "Lake John Private Hospital",
+   "registration_number": null
+  },
+  "true_practitioner_id": "P00668",
+  "expected_route": "auto"
+ },
+ {
+  "case_id": "M069",
+  "type": "same_name_no_workplace",
+  "state": "NT",
+  "practitioner": {
+   "name": "Vân Phạm",
+   "profession": "Medical radiation practitioner",
+   "workplace": null,
+   "registration_number": null
+  },
+  "true_practitioner_id": "P01698",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M070",
+  "type": "same_name_all_details_right",
+  "state": "NT",
+  "practitioner": {
+   "name": "Vân Phạm",
+   "profession": "Medical radiation practitioner",
+   "workplace": "Choiburgh Radiology",
+   "registration_number": null
+  },
+  "true_practitioner_id": "P01698",
+  "expected_route": "auto"
+ },
+ {
+  "case_id": "M071",
+  "type": "same_name_no_workplace",
+  "state": "WA",
+  "practitioner": {
+   "name": "Vi Nguyễn",
+   "profession": "Nurse",
+   "workplace": null,
+   "registration_number": null
+  },
+  "true_practitioner_id": "P00645",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M072",
+  "type": "same_name_all_details_right",
+  "state": "WA",
+  "practitioner": {
+   "name": "Vi Nguyễn",
+   "profession": "Nurse",
+   "workplace": "Melaniemouth Aged Care",
+   "registration_number": null
+  },
+  "true_practitioner_id": "P00645",
+  "expected_route": "auto"
+ },
+ {
+  "case_id": "M073",
+  "type": "same_name_no_workplace",
+  "state": "VIC",
+  "practitioner": {
+   "name": "Vi Nguyễn",
+   "profession": "Nurse",
+   "workplace": null,
+   "registration_number": null
+  },
+  "true_practitioner_id": "P01947",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M074",
+  "type": "same_name_all_details_right",
+  "state": "VIC",
+  "practitioner": {
+   "name": "Vi Nguyễn",
+   "profession": "Nurse",
+   "workplace": "East Carriemouth Aged Care",
+   "registration_number": null
+  },
+  "true_practitioner_id": "P01947",
+  "expected_route": "auto"
+ },
+ {
+  "case_id": "M075",
+  "type": "same_name_no_workplace",
+  "state": "QLD",
+  "practitioner": {
+   "name": "Megan Mcbride",
+   "profession": "Nurse",
+   "workplace": null,
+   "registration_number": null
+  },
+  "true_practitioner_id": "P00136",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M076",
+  "type": "same_name_all_details_right",
+  "state": "QLD",
+  "practitioner": {
+   "name": "Megan Mcbride",
+   "profession": "Nurse",
+   "workplace": "Kimberlytown Medical Centre",
+   "registration_number": null
+  },
+  "true_practitioner_id": "P00136",
+  "expected_route": "auto"
+ },
+ {
+  "case_id": "M077",
+  "type": "same_name_no_workplace",
+  "state": "NSW",
+  "practitioner": {
+   "name": "Megan Mcbride",
+   "profession": "Nurse",
+   "workplace": null,
+   "registration_number": null
+  },
+  "true_practitioner_id": "P01702",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M078",
+  "type": "same_name_all_details_right",
+  "state": "NSW",
+  "practitioner": {
+   "name": "Megan Mcbride",
+   "profession": "Nurse",
+   "workplace": "West Caseyport Aged Care",
+   "registration_number": null
+  },
+  "true_practitioner_id": "P01702",
+  "expected_route": "auto"
+ },
+ {
+  "case_id": "M079",
+  "type": "same_name_no_workplace",
+  "state": "NSW",
+  "practitioner": {
+   "name": "Hoàng Phạm",
+   "profession": "Medical practitioner",
+   "workplace": null,
+   "registration_number": null
+  },
+  "true_practitioner_id": "P00954",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M080",
+  "type": "same_name_all_details_right",
+  "state": "NSW",
+  "practitioner": {
+   "name": "Hoàng Phạm",
+   "profession": "Medical practitioner",
+   "workplace": "South Kimberlymouth Hospital",
+   "registration_number": null
+  },
+  "true_practitioner_id": "P00954",
+  "expected_route": "auto"
+ },
+ {
+  "case_id": "M081",
+  "type": "same_name_twins_profession",
+  "state": "NSW",
+  "practitioner": {
+   "name": "Hoàng Phạm",
+   "profession": "Nurse",
+   "workplace": null,
+   "registration_number": null
+  },
+  "true_practitioner_id": "P00954",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M082",
+  "type": "same_name_twins_profession_with_workplace",
+  "state": "NSW",
+  "practitioner": {
+   "name": "Hoàng Phạm",
+   "profession": "Nurse",
+   "workplace": "South Kimberlymouth Hospital",
+   "registration_number": null
+  },
+  "true_practitioner_id": "P00954",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M083",
+  "type": "same_name_no_workplace",
+  "state": "NSW",
+  "practitioner": {
+   "name": "Hoàng Phạm",
+   "profession": "Nurse",
+   "workplace": null,
+   "registration_number": null
+  },
+  "true_practitioner_id": "P01507",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M084",
+  "type": "same_name_all_details_right",
+  "state": "NSW",
+  "practitioner": {
+   "name": "Hoàng Phạm",
+   "profession": "Nurse",
+   "workplace": "Rosstown Medical Centre",
+   "registration_number": null
+  },
+  "true_practitioner_id": "P01507",
+  "expected_route": "auto"
+ },
+ {
+  "case_id": "M085",
+  "type": "same_name_twins_profession",
+  "state": "NSW",
+  "practitioner": {
+   "name": "Hoàng Phạm",
+   "profession": "Medical practitioner",
+   "workplace": null,
+   "registration_number": null
+  },
+  "true_practitioner_id": "P01507",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M086",
+  "type": "same_name_twins_profession_with_workplace",
+  "state": "NSW",
+  "practitioner": {
+   "name": "Hoàng Phạm",
+   "profession": "Medical practitioner",
+   "workplace": "Rosstown Medical Centre",
+   "registration_number": null
+  },
+  "true_practitioner_id": "P01507",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M087",
+  "type": "same_name_no_workplace",
+  "state": "VIC",
+  "practitioner": {
+   "name": "Yang Mao",
+   "profession": "Medical practitioner",
+   "workplace": null,
+   "registration_number": null
+  },
+  "true_practitioner_id": "P00702",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M088",
+  "type": "same_name_all_details_right",
+  "state": "VIC",
+  "practitioner": {
+   "name": "Yang Mao",
+   "profession": "Medical practitioner",
+   "workplace": "South Danielle Private Hospital",
+   "registration_number": null
+  },
+  "true_practitioner_id": "P00702",
+  "expected_route": "auto"
+ },
+ {
+  "case_id": "M089",
+  "type": "same_name_twins_profession",
+  "state": "VIC",
+  "practitioner": {
+   "name": "Yang Mao",
+   "profession": "Midwife",
+   "workplace": null,
+   "registration_number": null
+  },
+  "true_practitioner_id": "P00702",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M090",
+  "type": "same_name_twins_profession_with_workplace",
+  "state": "VIC",
+  "practitioner": {
+   "name": "Yang Mao",
+   "profession": "Midwife",
+   "workplace": "South Danielle Private Hospital",
+   "registration_number": null
+  },
+  "true_practitioner_id": "P00702",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M091",
+  "type": "same_name_no_workplace",
+  "state": "VIC",
+  "practitioner": {
+   "name": "Yang Mao",
+   "profession": "Midwife",
+   "workplace": null,
+   "registration_number": null
+  },
+  "true_practitioner_id": "P01535",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M092",
+  "type": "same_name_all_details_right",
+  "state": "VIC",
+  "practitioner": {
+   "name": "Yang Mao",
+   "profession": "Midwife",
+   "workplace": "Lake Michelle Private Hospital",
+   "registration_number": null
+  },
+  "true_practitioner_id": "P01535",
+  "expected_route": "auto"
+ },
+ {
+  "case_id": "M093",
+  "type": "same_name_twins_profession",
+  "state": "VIC",
+  "practitioner": {
+   "name": "Yang Mao",
+   "profession": "Medical practitioner",
+   "workplace": null,
+   "registration_number": null
+  },
+  "true_practitioner_id": "P01535",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M094",
+  "type": "same_name_twins_profession_with_workplace",
+  "state": "VIC",
+  "practitioner": {
+   "name": "Yang Mao",
+   "profession": "Medical practitioner",
+   "workplace": "Lake Michelle Private Hospital",
+   "registration_number": null
+  },
+  "true_practitioner_id": "P01535",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M095",
+  "type": "same_name_no_workplace",
+  "state": "VIC",
+  "practitioner": {
+   "name": "Brittany Thomas",
+   "profession": "Pharmacist",
+   "workplace": null,
+   "registration_number": null
+  },
+  "true_practitioner_id": "P00988",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M096",
+  "type": "same_name_all_details_right",
+  "state": "VIC",
+  "practitioner": {
+   "name": "Brittany Thomas",
+   "profession": "Pharmacist",
+   "workplace": "Christodoulou's Chemist Port Gary",
+   "registration_number": null
+  },
+  "true_practitioner_id": "P00988",
+  "expected_route": "auto"
+ },
+ {
+  "case_id": "M097",
+  "type": "same_name_twins_profession",
+  "state": "VIC",
+  "practitioner": {
+   "name": "Brittany Thomas",
+   "profession": "Nurse",
+   "workplace": null,
+   "registration_number": null
+  },
+  "true_practitioner_id": "P00988",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M098",
+  "type": "same_name_twins_profession_with_workplace",
+  "state": "VIC",
+  "practitioner": {
+   "name": "Brittany Thomas",
+   "profession": "Nurse",
+   "workplace": "Christodoulou's Chemist Port Gary",
+   "registration_number": null
+  },
+  "true_practitioner_id": "P00988",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M099",
+  "type": "same_name_no_workplace",
+  "state": "VIC",
+  "practitioner": {
+   "name": "Brittany Thomas",
+   "profession": "Nurse",
+   "workplace": null,
+   "registration_number": null
+  },
+  "true_practitioner_id": "P01710",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M100",
+  "type": "same_name_all_details_right",
+  "state": "VIC",
+  "practitioner": {
+   "name": "Brittany Thomas",
+   "profession": "Nurse",
+   "workplace": "Fitzgeraldview Medical Centre",
+   "registration_number": null
+  },
+  "true_practitioner_id": "P01710",
+  "expected_route": "auto"
+ },
+ {
+  "case_id": "M101",
+  "type": "same_name_twins_profession",
+  "state": "VIC",
+  "practitioner": {
+   "name": "Brittany Thomas",
+   "profession": "Pharmacist",
+   "workplace": null,
+   "registration_number": null
+  },
+  "true_practitioner_id": "P01710",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M102",
+  "type": "same_name_twins_profession_with_workplace",
+  "state": "VIC",
+  "practitioner": {
+   "name": "Brittany Thomas",
+   "profession": "Pharmacist",
+   "workplace": "Fitzgeraldview Medical Centre",
+   "registration_number": null
+  },
+  "true_practitioner_id": "P01710",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M103",
+  "type": "surname_only",
+  "state": "NSW",
+  "practitioner": {
+   "name": "Rollins",
+   "profession": "Nurse",
+   "workplace": "Marshallside Aged Care",
+   "registration_number": null
+  },
+  "true_practitioner_id": "P00607",
+  "expected_route": "auto"
+ },
+ {
+  "case_id": "M104",
+  "type": "surname_only",
+  "state": "QLD",
+  "practitioner": {
+   "name": "Moreno",
+   "profession": "Nurse",
+   "workplace": "New Kerry Aged Care",
+   "registration_number": null
+  },
+  "true_practitioner_id": "P00624",
+  "expected_route": "auto"
+ },
+ {
+  "case_id": "M105",
+  "type": "surname_only",
+  "state": "NSW",
+  "practitioner": {
+   "name": "Ray",
+   "profession": "Nurse",
+   "workplace": "Lake Paulfort District Hospital",
+   "registration_number": null
+  },
+  "true_practitioner_id": "P01745",
+  "expected_route": "auto"
+ },
+ {
+  "case_id": "M106",
+  "type": "surname_only",
+  "state": "QLD",
+  "practitioner": {
+   "name": "Price",
+   "profession": "Nurse",
+   "workplace": "Lake Kristaburgh Aged Care",
+   "registration_number": null
+  },
+  "true_practitioner_id": "P01668",
+  "expected_route": "auto"
+ },
+ {
+  "case_id": "M107",
+  "type": "surname_only",
+  "state": "QLD",
+  "practitioner": {
+   "name": "Fischer",
+   "profession": "Physiotherapist",
+   "workplace": "North Lindsey Sports Physio",
+   "registration_number": null
+  },
+  "true_practitioner_id": "P01997",
+  "expected_route": "auto"
+ },
+ {
+  "case_id": "M108",
+  "type": "surname_only",
+  "state": "QLD",
+  "practitioner": {
+   "name": "Costa",
+   "profession": "Medical practitioner",
+   "workplace": "South Shawnland Hospital",
+   "registration_number": null
+  },
+  "true_practitioner_id": "P00731",
+  "expected_route": "auto"
+ },
+ {
+  "case_id": "M109",
+  "type": "surname_only",
+  "state": "NSW",
+  "practitioner": {
+   "name": "D’Alia",
+   "profession": "Midwife",
+   "workplace": "North Jesusshire Birth Centre",
+   "registration_number": null
+  },
+  "true_practitioner_id": "P00320",
+  "expected_route": "auto"
+ },
+ {
+  "case_id": "M110",
+  "type": "surname_only",
+  "state": "NT",
+  "practitioner": {
+   "name": "Kong",
+   "profession": "Pharmacist",
+   "workplace": "Timothytown Pharmacy",
+   "registration_number": null
+  },
+  "true_practitioner_id": "P00038",
+  "expected_route": "auto"
+ },
+ {
+  "case_id": "M111",
+  "type": "surname_only",
+  "state": "QLD",
+  "practitioner": {
+   "name": "Singh",
+   "profession": "Pharmacist",
+   "workplace": "Williamson's Pharmacy North John",
+   "registration_number": null
+  },
+  "true_practitioner_id": "P01552",
+  "expected_route": "auto"
+ },
+ {
+  "case_id": "M112",
+  "type": "surname_only",
+  "state": "VIC",
+  "practitioner": {
+   "name": "Vasquez",
+   "profession": "Nurse",
+   "workplace": "Patrickstad Aged Care",
+   "registration_number": null
+  },
+  "true_practitioner_id": "P00667",
+  "expected_route": "auto"
+ },
+ {
+  "case_id": "M113",
+  "type": "first_name_only",
+  "state": "NSW",
+  "practitioner": {
+   "name": "Harini",
+   "profession": "Nurse",
+   "workplace": "Sosabury Medical Centre",
+   "registration_number": null
+  },
+  "true_practitioner_id": "P01186",
+  "expected_route": "auto"
+ },
+ {
+  "case_id": "M114",
+  "type": "first_name_only",
+  "state": "ACT",
+  "practitioner": {
+   "name": "Whitney",
+   "profession": "Nurse",
+   "workplace": "Walkertown Aged Care",
+   "registration_number": null
+  },
+  "true_practitioner_id": "P01625",
+  "expected_route": "auto"
+ },
+ {
+  "case_id": "M115",
+  "type": "first_name_only",
+  "state": "VIC",
+  "practitioner": {
+   "name": "Min",
+   "profession": "Nurse",
+   "workplace": "North Andreastad Medical Centre",
+   "registration_number": null
+  },
+  "true_practitioner_id": "P00164",
+  "expected_route": "auto"
+ },
+ {
+  "case_id": "M116",
+  "type": "first_name_only",
+  "state": "VIC",
+  "practitioner": {
+   "name": "Julie",
+   "profession": "Nurse",
+   "workplace": "Fitzgeraldview Medical Centre",
+   "registration_number": null
+  },
+  "true_practitioner_id": "P01659",
+  "expected_route": "auto"
+ },
+ {
+  "case_id": "M117",
+  "type": "first_name_only",
+  "state": "ACT",
+  "practitioner": {
+   "name": "Amanda",
+   "profession": "Nurse",
+   "workplace": "New John Medical Centre",
+   "registration_number": null
+  },
+  "true_practitioner_id": "P01245",
+  "expected_route": "auto"
+ },
+ {
+  "case_id": "M118",
+  "type": "first_name_only",
+  "state": "VIC",
+  "practitioner": {
+   "name": "Heather",
+   "profession": "Nurse",
+   "workplace": "Nancyshire Medical Centre",
+   "registration_number": null
+  },
+  "true_practitioner_id": "P01519",
+  "expected_route": "auto"
+ },
+ {
+  "case_id": "M119",
+  "type": "first_name_only",
+  "state": "SA",
+  "practitioner": {
+   "name": "John",
+   "profession": "Dental practitioner",
+   "workplace": "St. Christine Dental",
+   "registration_number": null
+  },
+  "true_practitioner_id": "P01904",
+  "expected_route": "auto"
+ },
+ {
+  "case_id": "M120",
+  "type": "first_name_only",
+  "state": "WA",
+  "practitioner": {
+   "name": "Amanda",
+   "profession": "Pharmacist",
+   "workplace": "Murphyport Chemist",
+   "registration_number": null
+  },
+  "true_practitioner_id": "P00831",
+  "expected_route": "auto"
+ },
+ {
+  "case_id": "M121",
+  "type": "first_name_only",
+  "state": "NSW",
+  "practitioner": {
+   "name": "Heather",
+   "profession": "Osteopath",
+   "workplace": "North Emily Osteopathy",
+   "registration_number": null
+  },
+  "true_practitioner_id": "P00464",
+  "expected_route": "auto"
+ },
+ {
+  "case_id": "M122",
+  "type": "first_name_only",
+  "state": "VIC",
+  "practitioner": {
+   "name": "Steven",
+   "profession": "Medical radiation practitioner",
+   "workplace": "Jessemouth Private Hospital",
+   "registration_number": null
+  },
+  "true_practitioner_id": "P00436",
+  "expected_route": "auto"
+ },
+ {
+  "case_id": "M123",
+  "type": "surname_only_no_workplace",
+  "state": "SA",
+  "practitioner": {
+   "name": "Kane",
+   "profession": "Nurse",
+   "workplace": null,
+   "registration_number": null
+  },
+  "true_practitioner_id": "P00681",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M124",
+  "type": "surname_only_no_workplace",
+  "state": "QLD",
+  "practitioner": {
+   "name": "Morrison",
+   "profession": "Nurse",
+   "workplace": null,
+   "registration_number": null
+  },
+  "true_practitioner_id": "P00726",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M125",
+  "type": "surname_only_no_workplace",
+  "state": "VIC",
+  "practitioner": {
+   "name": "Kade",
+   "profession": "Midwife",
+   "workplace": null,
+   "registration_number": null
+  },
+  "true_practitioner_id": "P00262",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M126",
+  "type": "surname_only_no_workplace",
+  "state": "NSW",
+  "practitioner": {
+   "name": "Fleming",
+   "profession": "Nurse",
+   "workplace": null,
+   "registration_number": null
+  },
+  "true_practitioner_id": "P00160",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M127",
+  "type": "surname_only_no_workplace",
+  "state": "VIC",
+  "practitioner": {
+   "name": "Maryati",
+   "profession": "Nurse",
+   "workplace": null,
+   "registration_number": null
+  },
+  "true_practitioner_id": "P00430",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M128",
+  "type": "surname_only_no_workplace",
+  "state": "ACT",
+  "practitioner": {
+   "name": "Smith",
+   "profession": "Medical practitioner",
+   "workplace": null,
+   "registration_number": null
+  },
+  "true_practitioner_id": "P01749",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M129",
+  "type": "surname_only_no_workplace",
+  "state": "VIC",
+  "practitioner": {
+   "name": "Williams",
+   "profession": "Nurse",
+   "workplace": null,
+   "registration_number": null
+  },
+  "true_practitioner_id": "P01580",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M130",
+  "type": "surname_only_no_workplace",
+  "state": "VIC",
+  "practitioner": {
+   "name": "Spencer",
+   "profession": "Nurse",
+   "workplace": null,
+   "registration_number": null
+  },
+  "true_practitioner_id": "P01252",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M131",
+  "type": "surname_only_no_workplace",
+  "state": "QLD",
+  "practitioner": {
+   "name": "Pitts",
+   "profession": "Nurse",
+   "workplace": null,
+   "registration_number": null
+  },
+  "true_practitioner_id": "P01096",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M132",
+  "type": "surname_only_no_workplace",
+  "state": "WA",
+  "practitioner": {
+   "name": "Sullivan",
+   "profession": "Podiatrist",
+   "workplace": null,
+   "registration_number": null
+  },
+  "true_practitioner_id": "P01218",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M133",
+  "type": "surname_only_profession_differs",
+  "state": "NSW",
+  "practitioner": {
+   "name": "Bruce",
+   "profession": "Osteopath",
+   "workplace": "North Megan Medical Centre",
+   "registration_number": null
+  },
+  "true_practitioner_id": "P01748",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M134",
+  "type": "surname_only_profession_differs",
+  "state": "NSW",
+  "practitioner": {
+   "name": "Williams",
+   "profession": "Physiotherapist",
+   "workplace": "Adambury Aged Care",
+   "registration_number": null
+  },
+  "true_practitioner_id": "P01889",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M135",
+  "type": "surname_only_profession_differs",
+  "state": "QLD",
+  "practitioner": {
+   "name": "Harding",
+   "profession": "Physiotherapist",
+   "workplace": "Newtontown Aged Care",
+   "registration_number": null
+  },
+  "true_practitioner_id": "P01762",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M136",
+  "type": "surname_only_profession_differs",
+  "state": "WA",
+  "practitioner": {
+   "name": "Miller",
+   "profession": "Occupational therapist",
+   "workplace": "Lake John Hospital",
+   "registration_number": null
+  },
+  "true_practitioner_id": "P00020",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M137",
+  "type": "surname_only_profession_differs",
+  "state": "SA",
+  "practitioner": {
+   "name": "Pitts",
+   "profession": "Physiotherapist",
+   "workplace": "Port Dustin Medical Centre",
+   "registration_number": null
+  },
+  "true_practitioner_id": "P01938",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M138",
+  "type": "surname_only_profession_differs",
+  "state": "NSW",
+  "practitioner": {
+   "name": "Owens",
+   "profession": "Medical practitioner",
+   "workplace": "Matthewshire Medical Centre",
+   "registration_number": null
+  },
+  "true_practitioner_id": "P00432",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M139",
+  "type": "surname_only_profession_differs",
+  "state": "QLD",
+  "practitioner": {
+   "name": "Ward",
+   "profession": "Chinese medicine practitioner",
+   "workplace": "North Coreyside Private Hospital",
+   "registration_number": null
+  },
+  "true_practitioner_id": "P01855",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M140",
+  "type": "surname_only_profession_differs",
+  "state": "VIC",
+  "practitioner": {
+   "name": "Gong",
+   "profession": "Physiotherapist",
+   "workplace": "North Andreastad Medical Centre",
+   "registration_number": null
+  },
+  "true_practitioner_id": "P00164",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M141",
+  "type": "surname_only_profession_differs",
+  "state": "QLD",
+  "practitioner": {
+   "name": "Gibson",
+   "profession": "Midwife",
+   "workplace": "North Carolyn Aged Care",
+   "registration_number": null
+  },
+  "true_practitioner_id": "P01406",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M142",
+  "type": "surname_only_profession_differs",
+  "state": "QLD",
+  "practitioner": {
+   "name": "Hussein",
+   "profession": "Physiotherapist",
+   "workplace": "Douglasberg Aged Care",
+   "registration_number": null
+  },
+  "true_practitioner_id": "P01299",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M143",
+  "type": "surname_shared_at_workplace",
+  "state": "QLD",
+  "practitioner": {
+   "name": "Christodoulou",
+   "profession": "Nurse",
+   "workplace": "Lake George Medical Centre",
+   "registration_number": null
+  },
+  "true_practitioner_id": "P00162",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M144",
+  "type": "surname_shared_at_workplace",
+  "state": "QLD",
+  "practitioner": {
+   "name": "Haddad",
+   "profession": "Medical radiation practitioner",
+   "workplace": "Newtontown Private Hospital",
+   "registration_number": null
+  },
+  "true_practitioner_id": "P00011",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M145",
+  "type": "surname_shared_at_workplace",
+  "state": "NSW",
+  "practitioner": {
+   "name": "James",
+   "profession": "Nurse",
+   "workplace": "Lake Paulfort Medical Centre",
+   "registration_number": null
+  },
+  "true_practitioner_id": "P00349",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M146",
+  "type": "surname_shared_at_workplace",
+  "state": "TAS",
+  "practitioner": {
+   "name": "Johnson",
+   "profession": "Nurse",
+   "workplace": "Nguyenberg Hospital",
+   "registration_number": null
+  },
+  "true_practitioner_id": "P00581",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M147",
+  "type": "surname_shared_at_workplace",
+  "state": "NSW",
+  "practitioner": {
+   "name": "Liao",
+   "profession": "Medical practitioner",
+   "workplace": "West William Hospital",
+   "registration_number": null
+  },
+  "true_practitioner_id": "P01072",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M148",
+  "type": "surname_shared_at_workplace",
+  "state": "QLD",
+  "practitioner": {
+   "name": "Luo",
+   "profession": "Pharmacist",
+   "workplace": "West Martinfurt Chemist",
+   "registration_number": null
+  },
+  "true_practitioner_id": "P00151",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M149",
+  "type": "surname_shared_at_workplace",
+  "state": "WA",
+  "practitioner": {
+   "name": "Miller",
+   "profession": "Occupational therapist",
+   "workplace": "Santiagoland Private Hospital",
+   "registration_number": null
+  },
+  "true_practitioner_id": "P00491",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M150",
+  "type": "surname_shared_at_workplace",
+  "state": "NSW",
+  "practitioner": {
+   "name": "Scott",
+   "profession": "Nurse",
+   "workplace": "Matthewshire Medical Centre",
+   "registration_number": null
+  },
+  "true_practitioner_id": "P00086",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M151",
+  "type": "surname_shared_at_workplace",
+  "state": "VIC",
+  "practitioner": {
+   "name": "Smith",
+   "profession": "Nurse",
+   "workplace": "Millershire Medical Centre",
+   "registration_number": null
+  },
+  "true_practitioner_id": "P01324",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M152",
+  "type": "surname_shared_at_workplace",
+  "state": "WA",
+  "practitioner": {
+   "name": "Trần",
+   "profession": "Midwife",
+   "workplace": "Berryberg Private Hospital",
+   "registration_number": null
+  },
+  "true_practitioner_id": "P00796",
+  "expected_route": "person"
+ },
+ {
+  "case_id": "M153",
+  "type": "full_name_no_workplace",
+  "state": "WA",
+  "practitioner": {
+   "name": "Darpan Mutti",
+   "profession": "Nurse",
+   "workplace": null,
+   "registration_number": null
+  },
+  "true_practitioner_id": "P00291",
+  "expected_route": "auto"
+ },
+ {
+  "case_id": "M154",
+  "type": "full_name_no_workplace",
+  "state": "SA",
+  "practitioner": {
+   "name": "Patricia Ray",
+   "profession": "Medical practitioner",
+   "workplace": null,
+   "registration_number": null
+  },
+  "true_practitioner_id": "P00778",
+  "expected_route": "auto"
+ },
+ {
+  "case_id": "M155",
+  "type": "full_name_no_workplace",
+  "state": "VIC",
+  "practitioner": {
+   "name": "Barbara Hall",
+   "profession": "Nurse",
+   "workplace": null,
+   "registration_number": null
+  },
+  "true_practitioner_id": "P00083",
+  "expected_route": "auto"
+ },
+ {
+  "case_id": "M156",
+  "type": "full_name_no_workplace",
+  "state": "QLD",
+  "practitioner": {
+   "name": "Anita Holt",
+   "profession": "Nurse",
+   "workplace": null,
+   "registration_number": null
+  },
+  "true_practitioner_id": "P00572",
+  "expected_route": "auto"
+ },
+ {
+  "case_id": "M157",
+  "type": "full_name_no_workplace",
+  "state": "NSW",
+  "practitioner": {
+   "name": "Ladli Nadkarni",
+   "profession": "Nurse",
+   "workplace": null,
+   "registration_number": null
+  },
+  "true_practitioner_id": "P01068",
+  "expected_route": "auto"
+ },
+ {
+  "case_id": "M158",
+  "type": "full_name_no_workplace",
+  "state": "QLD",
+  "practitioner": {
+   "name": "Donna Patton",
+   "profession": "Nurse",
+   "workplace": null,
+   "registration_number": null
+  },
+  "true_practitioner_id": "P00777",
+  "expected_route": "auto"
+ },
+ {
+  "case_id": "M159",
+  "type": "full_name_no_workplace",
+  "state": "NSW",
+  "practitioner": {
+   "name": "Mandy Clark",
+   "profession": "Midwife",
+   "workplace": null,
+   "registration_number": null
+  },
+  "true_practitioner_id": "P01628",
+  "expected_route": "auto"
+ },
+ {
+  "case_id": "M160",
+  "type": "full_name_no_workplace",
+  "state": "SA",
+  "practitioner": {
+   "name": "Cheyenne Turner",
+   "profession": "Nurse",
+   "workplace": null,
+   "registration_number": null
+  },
+  "true_practitioner_id": "P01695",
+  "expected_route": "auto"
+ },
+ {
+  "case_id": "M161",
+  "type": "full_name_no_workplace",
+  "state": "SA",
+  "practitioner": {
+   "name": "Paige Schaefer",
+   "profession": "Nurse",
+   "workplace": null,
+   "registration_number": null
+  },
+  "true_practitioner_id": "P01307",
+  "expected_route": "auto"
+ },
+ {
+  "case_id": "M162",
+  "type": "full_name_no_workplace",
+  "state": "VIC",
+  "practitioner": {
+   "name": "Brandi Russell",
+   "profession": "Physiotherapist",
+   "workplace": null,
+   "registration_number": null
+  },
+  "true_practitioner_id": "P01157",
+  "expected_route": "auto"
+ }
+]

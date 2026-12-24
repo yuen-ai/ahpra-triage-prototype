@@ -20,7 +20,8 @@ Each notification's ground truth is generated first, as structured data, by seed
 ```bash
 python -m src.generate.make_data           # rebuild everything (API calls are cached)
 python -m src.generate.make_data --no-api  # structured data only
-pytest -q                                  # validate the data
+pytest -q                                  # validate the data and the matching rules
+python -m src.match.evaluate --run-id <id> --extraction-run 2026-12-23-v3  # match and score (no API calls)
 ```
 
 ## Layout
