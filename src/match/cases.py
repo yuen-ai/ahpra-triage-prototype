@@ -12,6 +12,7 @@ import json
 import random
 from collections import Counter, defaultdict
 
+from src.extract.expected_routes import LAY_TO_PROFESSION
 from src.generate import config as C
 
 OUT = C.ROOT / "evals" / "labels" / "match_cases.json"
@@ -84,6 +85,17 @@ def build(register: list[dict]) -> list[dict]:
         add("surname_shared_at_workplace", group[0], "person", name=group[0]["last_name"])
     for r in rng.sample(unique, PER_TYPE):
         add("full_name_no_workplace", r, "auto", workplace=None)
+
+    for r in rng.sample(unique, PER_TYPE):  # Claude corrected the profession; the form's field is still wrong
+        add("typed_profession_differs", r, "person",
+            typed_profession=rng.choice([w for w, p in LAY_TO_PROFESSION.items() if p != r["profession"]]))
+    names = Counter(n for r in register for n in {(r["first_name"], r["last_name"]), (r["preferred_name"], r["last_name"])})
+    pref = [r for r in alone if r["preferred_name"] and names[(r["preferred_name"], r["last_name"])] == 1]
+    for r in rng.sample(pref, PER_TYPE):
+        add("preferred_name", r, "auto", name=f"{r['preferred_name']} {r['last_name']}")
+    for r in rng.sample(pref, PER_TYPE):
+        add("preferred_name_workplace_differs", r, "person", name=f"{r['preferred_name']} {r['last_name']}",
+            workplace=other_work(r))
     return cases
 
 

@@ -43,7 +43,10 @@ def form(name, work=None, profession="Nurse", number=None):
     (form("Carl Stone", "Bay Clinic"), "QLD", "confirm", ["state_differs"], "P6"),
     (form("Carl Stone", "Bay Clinic", "Midwife"), "NSW", "confirm", ["profession_differs"], "P6"),
     (form("Carl Stoen", "Bay Clinic"), "NSW", "confirm", ["name_differs"], "P6"),  # typo
-    (form("Jess Moore", "Hill Clinic"), "NSW", "confirm", ["name_differs"], "P3"),  # short name
+    (form("Jess Moore", "Hill Clinic"), "NSW", "matched", [], "P3"),                  # preferred name on the register
+    (form("Jessie Moore", "Hill Clinic"), "NSW", "confirm", ["name_differs"], "P3"),  # short name not listed
+    ({**form("Carl Stone", "Bay Clinic"), "typed_profession": "Midwife"}, "NSW", "confirm", ["profession_differs"], "P6"),
+    ({**form("Carl Stone", "Bay Clinic"), "typed_profession": "therapist"}, "NSW", "matched", [], "P6"),  # vague word
     (form("Van Pham", "Bay Clinic"), "NSW", "confirm", ["name_differs"], "P4"),     # accents left off
     (form("Heather Rose", "Hill Clinic"), "NSW", "matched", [], "P1"),             # workplace separates the pair
     (form("Heather Rose"), "NSW", "choose", ["more_than_one_person"], "P1"),       # state alone does not
@@ -73,9 +76,14 @@ def test_nobody_fits(register):
 
 def test_form_is_automatic_only_if_everyone_is(register):
     good, bad = form("Carl Stone", "Bay Clinic"), form("Heather Rose")
-    assert match_form([good], "NSW", register)["route"] == "auto"
-    assert match_form([good, bad], "NSW", register)["route"] == "person"
-    assert match_form([], "NSW", register)["route"] == "person"
+
+    def fields(*professions):
+        return {"before_you_begin": {"incident_state": "NSW"}, "practitioner": [{"profession": p} for p in professions]}
+    assert match_form([good], fields("nurse"), register)["route"] == "auto"
+    assert match_form([good], fields("doctor"), register)["route"] == "person"
+    assert match_form([good, bad], fields("nurse", "nurse"), register)["route"] == "person"
+    assert match_form([good], fields("nurse", "nurse"), register)["route"] == "person"  # one was not extracted
+    assert match_form([], fields(), register)["route"] == "person"
 
 
 def test_planted_cases():

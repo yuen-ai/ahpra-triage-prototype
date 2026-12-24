@@ -13,8 +13,9 @@ hard-case type alone. Each record gets route "person" or "auto" and its reasons:
     unmatched_registration    the registration number given matches no one
     ambiguous_match           two or more register entries fit the name and any workplace given
                               (state and profession never separate two people)
-    register_mismatch         the name (typos and short names included), workplace, state or
-                              profession on the form differs from the register
+    register_mismatch         the name (typos and unlisted short names included), workplace, state or
+                              profession on the form differs from the register, even if
+                              the narrative corrects it
     too_little_detail         one name only and no workplace or registration number
 
 Output: evals/labels/expected_routes.json. Run: python -m src.extract.expected_routes
@@ -52,20 +53,19 @@ def strip_title(name: str) -> str:
     return name[3:] if name.startswith("Dr ") else name
 
 
-def unnoticed_profession(f: dict, k: int) -> str | None:
-    """The wrong registered profession typed for practitioner k, if the narrative never corrects it."""
+def wrong_profession(f: dict, k: int) -> str | None:
+    """The wrong registered profession planted in the form's field for practitioner k, if any."""
     for e in f["planted_errors"]:
         if e["type"] == "wrong_profession" and e["field"] == f"practitioner[{k}].profession":
             typed, true = LAY_TO_PROFESSION.get(e["typed_value"]), LAY_TO_PROFESSION.get(e["true_value"])
-            narrative = f["fields"]["incident"]["what_happened"] or ""
-            if typed and typed != true and not re.search(rf"\b{re.escape(e['true_value'])}\b", narrative, re.I):
+            if typed and typed != true:
                 return typed
     return None
 
 
 def mismatches(m: dict, state: str, profession: str | None, row) -> list[str]:
     """Details on the form that differ from the practitioner's own register entry."""
-    names = f"{row.first_name} {row.last_name}".split(" ")
+    names = f"{row.first_name} {row.preferred_name} {row.last_name}".split(" ")
     out = [] if all(w in names for w in strip_title(m["name_as_written"]).split(" ")) else ["name"]
     if m["workplace"] and m["workplace"] != row.practice_name:
         out.append("workplace")
@@ -119,7 +119,7 @@ def routes() -> dict:
                 if m["practitioner_id"] is None:
                     reasons.append({"reason": "no_register_match", "detail": f'"{m["name_as_written"]}" is not on the register'})
                     continue
-                diff = mismatches(m, state, unnoticed_profession(f, k), by_id.loc[m["practitioner_id"]])
+                diff = mismatches(m, state, wrong_profession(f, k), by_id.loc[m["practitioner_id"]])
                 if diff:
                     reasons.append({"reason": "register_mismatch",
                                     "detail": f'"{m["name_as_written"]}": {", ".join(diff)} differs from the register'})

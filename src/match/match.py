@@ -2,11 +2,13 @@
 
 Rules (decided 24 Dec 2026, docs/design.md):
   - Any detail that DIFFERS from the register (name, workplace, state, profession) goes to a
-    person to confirm. Typos and short names count as different.
+    person to confirm. Typos and unlisted short names count as different; first name or preferred
+    name as listed on the register, with the surname, counts as the same.
   - More than one possible practitioner always goes to a person.
   - A detail that is MISSING (surname only, first name only, blank workplace) is not flagged on
     its own, provided the other details point to exactly one person.
-  - Profession never rules anyone in or out; a different profession is only flagged.
+  - Profession never rules anyone in or out; a different profession is only flagged. The profession typed on the form is checked as well as the extracted one, so a
+    wrong profession that Claude corrected is still flagged.
 
 Outcome per practitioner:
   matched   one person, nothing differs: the only outcome that needs no human
@@ -22,9 +24,10 @@ import unicodedata
 
 from rapidfuzz import fuzz
 
+from src.extract.expected_routes import LAY_TO_PROFESSION
 from src.generate import config as C
 
-MATCH_VERSION = "match-v1"
+MATCH_VERSION = "match-v2"
 NEAR = 85  # rapidfuzz ratio (0-100) at or above which two different strings count as a likely typo
 TITLES = {"dr", "prof", "professor", "mr", "mrs", "ms", "miss", "mx", "nurse", "sister"}
 
@@ -60,14 +63,12 @@ def load_register(path=C.PRACTITIONERS_CSV) -> list[dict]:
 
 
 def name_level(name: str, r: dict) -> str | None:
-    """exact | near (typo or short name) | partial (one name only) | partial_near | None."""
+    """exact (legal or listed preferred name) | near (typo) | partial (one name only) | partial_near | None."""
     first, last, pref = r["_first"], r["_last"], r["_pref"]
-    if name == f"{first} {last}":
+    if name == f"{first} {last}" or (pref and name == f"{pref} {last}"):
         return "exact"
-    if name in (last, first):
+    if name in (last, first) or (pref and name == pref):
         return "partial"
-    if pref and name in (pref, f"{pref} {last}"):
-        return "near" if name != pref else "partial_near"
     if " " in name:
         return "near" if near(name, f"{first} {last}") or (pref and near(name, f"{pref} {last}")) else None
     return "partial_near" if near(name, last) or near(name, first) else None
@@ -77,13 +78,16 @@ def compare(p: dict, state: str | None, r: dict, level: str | None) -> dict:
     """Each detail against one register row: same | missing | different."""
     def cmp(given, same):
         return "missing" if not given else "same" if same else "different"
-    prof = p.get("profession")
+    prof = p.get("profession") if p.get("profession") != "Not stated" else None
+    # Vague or unregistered words typed on the form ("therapist", "counsellor") contradict nothing.
+    typed = LAY_TO_PROFESSION.get((p.get("typed_profession") or "").strip().casefold())
+    given = [x for x in (prof, typed) if x]
     return {
         "name": "missing" if not norm_name(p.get("name")) else
                 {"exact": "same", "partial": "missing"}.get(level, "different"),
         "workplace": cmp(norm(p.get("workplace")), norm(p.get("workplace")) == r["_work"]),
         "state": cmp(state, state == r["state"]),
-        "profession": cmp(prof if prof != "Not stated" else None, prof == r["profession"]),
+        "profession": cmp(given, all(x == r["profession"] for x in given)),
     }
 
 
@@ -111,7 +115,8 @@ def possible_people(name: str, workplace: str, register: list[dict]) -> list[tup
 
 
 def match_one(p: dict, state: str | None, register: list[dict]) -> dict:
-    """p: name, profession, workplace, registration_number, as extracted from the form."""
+    """p: name, profession, workplace, registration_number as extracted from the form, and
+    typed_profession: the profession field exactly as the notifier typed it."""
     name, workplace = norm_name(p.get("name")), norm(p.get("workplace"))
     number = re.sub(r"\s", "", p.get("registration_number") or "").upper()
     people = possible_people(name, workplace, register) if name else []
@@ -134,7 +139,14 @@ def match_one(p: dict, state: str | None, register: list[dict]) -> dict:
     return result("confirm" if reasons else "matched", reasons, [r], comp)
 
 
-def match_form(practitioners: list[dict], state: str | None, register: list[dict]) -> dict:
-    """All practitioners on one form. The form is automatic only if every one is matched."""
-    res = [match_one(p, state, register) for p in practitioners]
-    return {"route": "auto" if res and all(x["route"] == "auto" for x in res) else "person", "practitioners": res}
+def match_form(practitioners: list[dict], fields: dict, register: list[dict]) -> dict:
+    """All practitioners on one form. The form is automatic only if every one is matched.
+
+    fields: the form's own fields, for the state and each profession as typed. If the number of
+    practitioners extracted differs from the number on the form, a person checks it."""
+    state, typed = fields["before_you_begin"]["incident_state"], [x["profession"] for x in fields["practitioner"]]
+    paired = len(typed) == len(practitioners)
+    res = [match_one({**p, "typed_profession": typed[k] if paired else None}, state, register)
+           for k, p in enumerate(practitioners)]
+    auto = paired and res and all(x["route"] == "auto" for x in res)
+    return {"route": "auto" if auto else "person", "practitioner_count_differs": not paired, "practitioners": res}

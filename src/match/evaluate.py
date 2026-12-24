@@ -1,17 +1,16 @@
 """Run and score the matching step. No API calls.
 
 The 300 forms are matched twice, so matching errors and extraction errors can be told apart:
-  answer_key  the correct reading of each form, so any error is matching's own (a wrong profession
-              the narrative never corrects stays wrong: nobody could tell from the form)
+  answer_key  the true details of each practitioner, so any error is matching's own
   extracted   what Claude actually extracted in --extraction-run
-Then the planted cases in evals/labels/match_cases.json are matched.
+Both also get the profession as typed on the form. Then the planted cases in evals/labels/match_cases.json are matched.
 
 Measures: wrong automatic matches (target 0); mismatches matched automatically (target 0,
 checked here with plain string comparison, not the matcher's own); register-level cases from
 expected_routes.json sent to a person; forms with no register-level reason sent anyway; and the
 share sent to a person.
 
-Run: python -m src.match.evaluate --run-id 2026-12-24-match-v1 --extraction-run 2026-12-23-v3
+Run: python -m src.match.evaluate --run-id 2026-12-24-match-v2 --extraction-run 2026-12-23-v3
 """
 from __future__ import annotations
 
@@ -19,7 +18,7 @@ import argparse
 import json
 from collections import Counter
 
-from src.extract.expected_routes import OUT as ROUTES, REGISTER_LEVEL, unnoticed_profession
+from src.extract.expected_routes import OUT as ROUTES, REGISTER_LEVEL, wrong_profession
 from src.generate import config as C
 from src.generate.notifications import read_jsonl
 from src.match.cases import OUT as CASES
@@ -31,7 +30,7 @@ SETS = ["representative", "hard_cases", "stress_test"]
 def differs(p: dict, state: str, r: dict) -> list[str]:
     """Details given on the form that contradict the register row. Independent of match.py."""
     words = (p["name"] or "").replace("Dr ", "").split()
-    allowed = f"{r['first_name']} {r['last_name']}".split()
+    allowed = f"{r['first_name']} {r['preferred_name']} {r['last_name']}".split()
     out = []
     if any(w not in allowed for w in words):
         out.append("name")
@@ -50,7 +49,7 @@ def score_forms(recs, inputs, register, routes) -> tuple[dict, list[dict]]:
     for rec in recs:
         ps = inputs[rec["notification_id"]]
         state = rec["form"]["fields"]["before_you_begin"]["incident_state"]
-        res = match_form(ps, state, register)
+        res = match_form(ps, rec["form"]["fields"], register)
         truth = [m["practitioner_id"] for m in rec["practitioners"]]
         wrong, slipped, surname_only = [], [], 0
         for k, x in enumerate(res["practitioners"]):
@@ -60,6 +59,7 @@ def score_forms(recs, inputs, register, routes) -> tuple[dict, list[dict]]:
                 if x["practitioner_id"] != t:
                     wrong.append(x["practitioner_id"])
                 slipped += differs(ps[k], state, by_id[x["practitioner_id"]])
+                slipped += ["typed_profession"] if wrong_profession(rec["form"], k) else []
                 surname_only += x["comparison"]["name"] == "missing"
         rows.append({"notification_id": rec["notification_id"], "set": rec["set"], **res, "wrong": wrong,
                      "unflagged_mismatches": slipped, "auto_on_one_name": surname_only,
@@ -139,9 +139,8 @@ def run(run_id: str, extraction_run: str) -> dict:
     routes = json.loads(ROUTES.read_text(encoding="utf-8"))
     key = {r["notification_id"]: [
         {"name": m["name_as_written"], "workplace": m["workplace"], "registration_number": m["registration_number"],
-         "profession": unnoticed_profession(r["form"], k)
-         or (by_id[m["practitioner_id"]]["profession"] if m["practitioner_id"] else "Psychologist")}
-        for k, m in enumerate(r["practitioners"])] for r in recs}
+         "profession": by_id[m["practitioner_id"]]["profession"] if m["practitioner_id"] else "Psychologist"}
+        for m in r["practitioners"]] for r in recs}
     got = {r["notification_id"]: r["extraction"]["practitioners"]
            for r in read_jsonl(C.EVAL_RESULTS_DIR / extraction_run / "extractions.jsonl")}
     a, a_rows = score_forms(recs, key, register, routes)

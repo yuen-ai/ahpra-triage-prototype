@@ -93,6 +93,10 @@
    {
     "reason": "field_narrative_conflict",
     "detail": "profession field \"chiropractor\", narrative says \"physio\""
+   },
+   {
+    "reason": "register_mismatch",
+    "detail": "\"Xia Han\": profession differs from the register"
    }
   ],
   "hard_case_types": []
@@ -233,6 +237,10 @@
    {
     "reason": "field_narrative_conflict",
     "detail": "profession field \"nurse\", narrative says \"doctor\""
+   },
+   {
+    "reason": "register_mismatch",
+    "detail": "\"Dr Eleni Fifita\": profession differs from the register"
    }
   ],
   "hard_case_types": []
@@ -1063,6 +1071,10 @@
    {
     "reason": "field_narrative_conflict",
     "detail": "profession field \"doctor\", narrative says \"nurse\""
+   },
+   {
+    "reason": "register_mismatch",
+    "detail": "\"Alisha Brown\": profession differs from the register"
    }
   ],
   "hard_case_types": []
@@ -1255,6 +1267,10 @@
    {
     "reason": "field_narrative_conflict",
     "detail": "profession field \"midwife\", narrative says \"nurse\""
+   },
+   {
+    "reason": "register_mismatch",
+    "detail": "\"Linda Ryan\": profession differs from the register"
    }
   ],
   "hard_case_types": []
@@ -1545,13 +1561,8 @@
  },
  "N-H003": {
   "set": "hard_cases",
-  "route": "person",
-  "reasons": [
-   {
-    "reason": "register_mismatch",
-    "detail": "\"Jess Kennedy\": name differs from the register"
-   }
-  ],
+  "route": "auto",
+  "reasons": [],
   "hard_case_types": [
    "nickname_only"
   ]
@@ -1648,13 +1659,8 @@
  },
  "N-H013": {
   "set": "hard_cases",
-  "route": "person",
-  "reasons": [
-   {
-    "reason": "register_mismatch",
-    "detail": "\"Mel Watkins\": name differs from the register"
-   }
-  ],
+  "route": "auto",
+  "reasons": [],
   "hard_case_types": [
    "nickname_only",
    "refers_to_earlier_incident"
@@ -1710,13 +1716,8 @@
  },
  "N-H018": {
   "set": "hard_cases",
-  "route": "person",
-  "reasons": [
-   {
-    "reason": "register_mismatch",
-    "detail": "\"Jim Santos\": name differs from the register"
-   }
-  ],
+  "route": "auto",
+  "reasons": [],
   "hard_case_types": [
    "nickname_only"
   ]
@@ -1818,13 +1819,8 @@
  },
  "N-H028": {
   "set": "hard_cases",
-  "route": "person",
-  "reasons": [
-   {
-    "reason": "register_mismatch",
-    "detail": "\"Beth Peterson\": name differs from the register"
-   }
-  ],
+  "route": "auto",
+  "reasons": [],
   "hard_case_types": [
    "nickname_only",
    "refers_to_earlier_incident"
@@ -1885,13 +1881,8 @@
  },
  "N-H033": {
   "set": "hard_cases",
-  "route": "person",
-  "reasons": [
-   {
-    "reason": "register_mismatch",
-    "detail": "\"Rach Parsons\": name differs from the register"
-   }
-  ],
+  "route": "auto",
+  "reasons": [],
   "hard_case_types": [
    "nickname_only"
   ]
@@ -1988,13 +1979,8 @@
  },
  "N-H043": {
   "set": "hard_cases",
-  "route": "person",
-  "reasons": [
-   {
-    "reason": "register_mismatch",
-    "detail": "\"Mandy Morgan\": name differs from the register"
-   }
-  ],
+  "route": "auto",
+  "reasons": [],
   "hard_case_types": [
    "nickname_only",
    "refers_to_earlier_incident"
@@ -2055,13 +2041,8 @@
  },
  "N-H048": {
   "set": "hard_cases",
-  "route": "person",
-  "reasons": [
-   {
-    "reason": "register_mismatch",
-    "detail": "\"Chris Luthra\": name differs from the register"
-   }
-  ],
+  "route": "auto",
+  "reasons": [],
   "hard_case_types": [
    "nickname_only"
   ]
