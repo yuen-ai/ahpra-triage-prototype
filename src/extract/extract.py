@@ -20,9 +20,9 @@ from concurrent.futures import ThreadPoolExecutor
 
 from src.generate import config as C
 from src.generate import llm
-from src.generate.notifications import read_jsonl
 
-SETS = ["representative", "hard_cases", "stress_test"]
+from .sets import records
+
 PROFESSIONS = sorted({p[0] for p in C.PROFESSIONS}) + ["Not stated"]
 ROLES = ["patient", "family member", "colleague", "employer", "other"]
 REVIEW_REASONS = ["field_narrative_conflict", "practitioner_unclear", "date_unclear", "issue_unclear", "other"]
@@ -150,9 +150,8 @@ def extract_one(rec: dict) -> dict:
     return out
 
 
-def run(run_id: str, only=None, workers=8):
-    recs = [r for s in SETS for r in read_jsonl(C.NOTIFICATIONS_DIR / f"{s}.jsonl")
-            if not only or r["notification_id"] in only]
+def run(run_id: str, only=None, workers=8, held_out=False):
+    recs = [r for r in records(held_out) if not only or r["notification_id"] in only]
     with ThreadPoolExecutor(workers) as ex:
         results = list(ex.map(extract_one, recs))
     d = C.EVAL_RESULTS_DIR / run_id
@@ -174,8 +173,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--run-id", required=True)
     ap.add_argument("--only", help="comma-separated notification ids")
+    ap.add_argument("--held-out", action="store_true", help="the human-written held-out set, not the 300 tuning forms")
     a = ap.parse_args()
-    run(a.run_id, set(a.only.split(",")) if a.only else None)
+    run(a.run_id, set(a.only.split(",")) if a.only else None, held_out=a.held_out)
 
 
 if __name__ == "__main__":

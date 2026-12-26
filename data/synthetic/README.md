@@ -2,6 +2,8 @@
 
 Everything in this folder is synthetic. No real person, practitioner, registration number, workplace or notification appears here. Names come from Faker; suburbs are Faker's invented place names (for example "East Jonathan"); registration numbers all start with 99 after the prefix.
 
+> **Not published:** `notifications/*.jsonl`, described below, is left out of this repo. The complaints are invented, but out of context they could be mistaken for real ones.
+
 - **Seed:** `20251231` (`src/generate/config.py`)
 - **Rebuild:** `python -m src.generate.make_data` (or `--no-api` for the structured files only)
 - **Generator version:** v0.2; text prompt `text-v1`, check prompt `check-v2`

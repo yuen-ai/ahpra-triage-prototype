@@ -40,3 +40,19 @@ docs/references/*.pdf
 
 # API response cache for the data generator
 data/synthetic/.cache/
+
+# The 50 stories written by a person are private, and so is anything that quotes or describes them
+data/heldout_human/forms.jsonl
+data/heldout_human/original/
+src/generate/heldout_complete.py
+tests/test_heldout_complete.py
+evals/results/*heldout*/*
+!evals/results/*heldout*/report.md
+!evals/results/*heldout*/run.json
+data/heldout_human/spare_version_2/
+
+# The 300 stories written by Claude are not published either, nor files that quote them
+data/synthetic/notifications/
+evals/results/*/extractions.jsonl
+evals/results/*/audit.*
+evals/results/2026-12-26-safety-v*/routes.jsonl

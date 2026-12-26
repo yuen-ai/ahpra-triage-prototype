@@ -91,6 +91,47 @@ def candidates(m: dict, register: pd.DataFrame) -> pd.DataFrame:
     return reg
 
 
+def reasons_for(r: dict, register: pd.DataFrame, by_id: pd.DataFrame, regs: set[str]) -> list[dict]:
+    """Every reason one truth record (with its form) should go to a person."""
+    reasons = []
+    f = r["form"]
+    if "field_narrative_mismatch" in f["hard_case_types"]:
+        reasons.append({"reason": "field_narrative_conflict", "detail": "planted field_narrative_mismatch"})
+    facts = " ".join(r["summary_facts"])
+    unstated = [d for d in r["incident_dates"] if fmt(date.fromisoformat(d)) not in facts]
+    if unstated and f["fields"]["incident"]["dates"]:
+        reasons.append({"reason": "field_narrative_conflict",
+                        "detail": f"dates field includes {unstated}, which the narrative was not given"})
+    narrative = f["fields"]["incident"]["what_happened"] or ""
+    for e in f["planted_errors"]:
+        typed, true = LAY_TO_PROFESSION.get(e["typed_value"]), LAY_TO_PROFESSION.get(e["true_value"])
+        if (e["type"] == "wrong_profession" and typed and true and typed != true
+                and re.search(rf"\b{re.escape(e['true_value'])}\b", narrative, re.I)):
+            reasons.append({"reason": "field_narrative_conflict",
+                            "detail": f'profession field "{e["typed_value"]}", narrative says "{e["true_value"]}"'})
+    state = f["fields"]["before_you_begin"]["incident_state"]
+    for k, m in enumerate(r["practitioners"]):
+        if m["practitioner_id"] is None:
+            reasons.append({"reason": "no_register_match", "detail": f'"{m["name_as_written"]}" is not on the register'})
+            continue
+        diff = mismatches(m, state, wrong_profession(f, k), by_id.loc[m["practitioner_id"]])
+        if diff:
+            reasons.append({"reason": "register_mismatch",
+                            "detail": f'"{m["name_as_written"]}": {", ".join(diff)} differs from the register'})
+        if m["registration_number"]:
+            if m["registration_number"] not in regs:
+                reasons.append({"reason": "unmatched_registration",
+                                "detail": f'{m["registration_number"]} matches no one'})
+            continue  # a valid number identifies the practitioner
+        c = candidates(m, register)
+        if len(c) >= 2:
+            reasons.append({"reason": "ambiguous_match",
+                            "detail": f'"{m["name_as_written"]}" fits {len(c)} register entries: {sorted(c.practitioner_id)}'})
+        elif " " not in strip_title(m["name_as_written"]) and not m["workplace"]:
+            reasons.append({"reason": "too_little_detail", "detail": f'only "{m["name_as_written"]}" is given'})
+    return reasons
+
+
 def routes() -> dict:
     register = pd.read_csv(C.PRACTITIONERS_CSV, dtype=str, keep_default_na=False)
     by_id = register.set_index("practitioner_id")
@@ -98,42 +139,7 @@ def routes() -> dict:
     out = {}
     for s in SETS:
         for r in read_jsonl(C.NOTIFICATIONS_DIR / f"{s}.jsonl"):
-            reasons = []
-            f = r["form"]
-            if "field_narrative_mismatch" in f["hard_case_types"]:
-                reasons.append({"reason": "field_narrative_conflict", "detail": "planted field_narrative_mismatch"})
-            facts = " ".join(r["summary_facts"])
-            unstated = [d for d in r["incident_dates"] if fmt(date.fromisoformat(d)) not in facts]
-            if unstated and f["fields"]["incident"]["dates"]:
-                reasons.append({"reason": "field_narrative_conflict",
-                                "detail": f"dates field includes {unstated}, which the narrative was not given"})
-            narrative = f["fields"]["incident"]["what_happened"] or ""
-            for e in f["planted_errors"]:
-                typed, true = LAY_TO_PROFESSION.get(e["typed_value"]), LAY_TO_PROFESSION.get(e["true_value"])
-                if (e["type"] == "wrong_profession" and typed and true and typed != true
-                        and re.search(rf"\b{re.escape(e['true_value'])}\b", narrative, re.I)):
-                    reasons.append({"reason": "field_narrative_conflict",
-                                    "detail": f'profession field "{e["typed_value"]}", narrative says "{e["true_value"]}"'})
-            state = f["fields"]["before_you_begin"]["incident_state"]
-            for k, m in enumerate(r["practitioners"]):
-                if m["practitioner_id"] is None:
-                    reasons.append({"reason": "no_register_match", "detail": f'"{m["name_as_written"]}" is not on the register'})
-                    continue
-                diff = mismatches(m, state, wrong_profession(f, k), by_id.loc[m["practitioner_id"]])
-                if diff:
-                    reasons.append({"reason": "register_mismatch",
-                                    "detail": f'"{m["name_as_written"]}": {", ".join(diff)} differs from the register'})
-                if m["registration_number"]:
-                    if m["registration_number"] not in regs:
-                        reasons.append({"reason": "unmatched_registration",
-                                        "detail": f'{m["registration_number"]} matches no one'})
-                    continue  # a valid number identifies the practitioner
-                c = candidates(m, register)
-                if len(c) >= 2:
-                    reasons.append({"reason": "ambiguous_match",
-                                    "detail": f'"{m["name_as_written"]}" fits {len(c)} register entries: {sorted(c.practitioner_id)}'})
-                elif " " not in strip_title(m["name_as_written"]) and not m["workplace"]:
-                    reasons.append({"reason": "too_little_detail", "detail": f'only "{m["name_as_written"]}" is given'})
+            reasons = reasons_for(r, register, by_id, regs)
             out[r["notification_id"]] = {"set": s, "route": "person" if reasons else "auto", "reasons": reasons,
                                          "hard_case_types": r["hard_case_types"]}
     return out

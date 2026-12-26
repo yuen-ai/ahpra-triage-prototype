@@ -32,9 +32,9 @@ import pandas as pd
 
 from src.generate import config as C
 from src.generate.notifications import read_jsonl
-from src.extract.expected_routes import FORM_LEVEL, OUT as ROUTES
+from src.extract.expected_routes import FORM_LEVEL
+from src.extract.sets import records, routes as expected
 
-SETS = ["representative", "hard_cases", "stress_test"]
 FIELDS = ["practitioner_count", "name", "profession", "workplace", "registration_number", "notifier_role",
           "notifier_type", "primary_issue", "incident_dates", "earlier_complaint"]
 
@@ -149,7 +149,11 @@ def pct(n, d):
     return f"{n / d:.1%} ({n}/{d})" if d else "n/a"
 
 
-def report(rows: list[dict], meta: dict) -> tuple[dict, str]:
+HELD_OUT_CAVEAT = ("The 50 complaints were written by one person from briefs, so this tests one writing style. It is a held-out "
+                   "set: do not change the prompt or the rules because of these results and then score it again.")
+
+
+def report(rows: list[dict], meta: dict, caveat: str = CAVEAT) -> tuple[dict, str]:
     ok_rows = [r for r in rows if "error" not in r]
     df = pd.DataFrame(ok_rows)
     s = {"run": meta, "records": len(rows), "errors": [r["notification_id"] for r in rows if "error" in r]}
@@ -196,7 +200,7 @@ def report(rows: list[dict], meta: dict) -> tuple[dict, str]:
          f"{len(rows)} forms, {len(s['errors'])} errors. Estimated cost US${meta.get('estimated_cost_usd')}.", "",
          *([("> extract-v1 had no primary category: the first category listed is scored as primary."), ""]
            if meta["prompt_version"] == "extract-v1" else []),
-         f"> **Caveat.** {CAVEAT}", "", "## Headline", "",
+         f"> **Caveat.** {caveat}", "", "## Headline", "",
          "| Measure | Result | Target |", "| --- | --- | --- |"]
     for f in FIELDS:
         L.append(f"| Accuracy: {f} | {pct(int(df[f'ok_{f}'].sum()), len(df))} | 95% |")
@@ -229,15 +233,15 @@ def report(rows: list[dict], meta: dict) -> tuple[dict, str]:
     return s, "\n".join(L) + "\n"
 
 
-def run(run_id: str):
+def run(run_id: str, held_out: bool = False):
     d = C.EVAL_RESULTS_DIR / run_id
     meta = json.loads((d / "run.json").read_text())
     results = {r["notification_id"]: r for r in read_jsonl(d / "extractions.jsonl")}
-    routes = json.loads(ROUTES.read_text())
+    routes = expected(held_out)
     register = pd.read_csv(C.PRACTITIONERS_CSV, dtype=str, keep_default_na=False)
     rows = [score_record(rec, results[rec["notification_id"]], register, routes[rec["notification_id"]])
-            for s in SETS for rec in read_jsonl(C.NOTIFICATIONS_DIR / f"{s}.jsonl") if rec["notification_id"] in results]
-    summary, md = report(rows, meta)
+            for rec in records(held_out) if rec["notification_id"] in results]
+    summary, md = report(rows, meta, HELD_OUT_CAVEAT if held_out else CAVEAT)
     (d / "scores.json").write_text(json.dumps({"summary": summary, "records": rows}, indent=1, default=str) + "\n")
     (d / "report.md").write_text(md)
     print(md)
@@ -246,7 +250,9 @@ def run(run_id: str):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--run-id", required=True)
-    run(ap.parse_args().run_id)
+    ap.add_argument("--held-out", action="store_true", help="the human-written held-out set, not the 300 tuning forms")
+    a = ap.parse_args()
+    run(a.run_id, a.held_out)
 
 
 if __name__ == "__main__":

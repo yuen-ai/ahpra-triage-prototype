@@ -1,0 +1,120 @@
+{
+ "run_id": "2026-12-26-safety-v2",
+ "rule_version": "fast-track-v2",
+ "max_score": 24,
+ "extraction_run": "2026-12-23-v3",
+ "forms": {
+  "forms": 300,
+  "fast_tracked": 45,
+  "fast_tracked_by_set": {
+   "representative": [
+    26,
+    200
+   ],
+   "hard_cases": [
+    19,
+    50
+   ],
+   "stress_test": [
+    0,
+    50
+   ]
+  },
+  "high_risk_or_mandatory_forms": 104,
+  "high_risk_fast_tracked": [],
+  "stopped_only_by_high_risk_or_mandatory": 7,
+  "fast_tracked_against_truth": {
+   "N-H042": [
+    "should_go_to_a_person"
+   ]
+  },
+  "wrong_practitioner_fast_tracked": [],
+  "fast_tracked_with_a_flag": [
+   "N-H042"
+  ],
+  "should_be_fast_tracked": 44,
+  "should_be_but_sent_to_person": {},
+  "reasons": {
+   "score_over_threshold": 157,
+   "nsw_or_qld": 142,
+   "high_risk_issue": 85,
+   "mandatory": 47,
+   "match_not_clean": 33
+  },
+  "professions_fast_tracked": {
+   "Nurse": 28,
+   "Midwife": 11,
+   "Physiotherapist": 5,
+   "Psychologist": 3,
+   "Medical radiation practitioner": 2,
+   "Chiropractor": 1
+  }
+ },
+ "register_sweep": {
+  "combinations": 56000,
+  "fast_tracked": 5961,
+  "violations": 0,
+  "by_profession": {
+   "Medical practitioner": {
+    "practitioners": 291,
+    "can_be_fast_tracked": 32
+   },
+   "Midwife": {
+    "practitioners": 126,
+    "can_be_fast_tracked": 64
+   },
+   "Nurse": {
+    "practitioners": 1097,
+    "can_be_fast_tracked": 537
+   },
+   "Dental practitioner": {
+    "practitioners": 64,
+    "can_be_fast_tracked": 5
+   },
+   "Medical radiation practitioner": {
+    "practitioners": 45,
+    "can_be_fast_tracked": 22
+   },
+   "Pharmacist": {
+    "practitioners": 86,
+    "can_be_fast_tracked": 17
+   },
+   "Optometrist": {
+    "practitioners": 14,
+    "can_be_fast_tracked": 7
+   },
+   "Podiatrist": {
+    "practitioners": 13,
+    "can_be_fast_tracked": 5
+   },
+   "Physiotherapist": {
+    "practitioners": 81,
+    "can_be_fast_tracked": 39
+   },
+   "Psychologist": {
+    "practitioners": 96,
+    "can_be_fast_tracked": 17
+   },
+   "Occupational therapist": {
+    "practitioners": 52,
+    "can_be_fast_tracked": 22
+   },
+   "Chiropractor": {
+    "practitioners": 14,
+    "can_be_fast_tracked": 2
+   },
+   "Osteopath": {
+    "practitioners": 6,
+    "can_be_fast_tracked": 2
+   },
+   "Chinese medicine practitioner": {
+    "practitioners": 13,
+    "can_be_fast_tracked": 5
+   },
+   "Aboriginal and Torres Strait Islander health practitioner": {
+    "practitioners": 2,
+    "can_be_fast_tracked": 0
+   }
+  }
+ }
+}

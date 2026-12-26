@@ -16,7 +16,8 @@ import json
 from collections import Counter
 from datetime import date
 
-from src.extract.expected_routes import OUT as ROUTES
+from src.extract.score import HELD_OUT_CAVEAT
+from src.extract.sets import HELD_OUT, TUNING, records, routes as expected
 from src.generate import config as C
 from src.generate.notifications import read_jsonl
 from src.match.match import load_register
@@ -24,15 +25,16 @@ from src.score.evaluate import load_histories
 from src.score.fast_track import MAX_SCORE, RULE_VERSION, decide, triage
 from src.score.prone_hp import score
 
-SETS = ["representative", "hard_cases", "stress_test"]
+TUNING_CAVEAT = ("Synthetic forms, all written by Claude and used to tune the extraction prompt. Zero errors here does "
+                 "not show that the rate on real notifications is zero.")
 
 
-def forms(extraction_run: str, register, held, full) -> tuple[dict, list[dict]]:
+def forms(extraction_run: str, register, held, full, held_out: bool = False) -> tuple[dict, list[dict]]:
     by_id = {r["practitioner_id"]: r for r in register}
-    routes = json.loads(ROUTES.read_text(encoding="utf-8"))
+    routes = expected(held_out)
     got = {r["notification_id"]: r.get("extraction") for r in read_jsonl(C.EVAL_RESULTS_DIR / extraction_run / "extractions.jsonl")}
     rows = []
-    for rec in (r for s in SETS for r in read_jsonl(C.NOTIFICATIONS_DIR / f"{s}.jsonl")):
+    for rec in records(held_out):
         nid, on = rec["notification_id"], date.fromisoformat(rec["date_received"])
         res = triage(rec["form"]["fields"], got.get(nid), on, register, held)
         ids = [p["practitioner_id"] for p in rec["practitioners"]]
@@ -50,7 +52,7 @@ def forms(extraction_run: str, register, held, full) -> tuple[dict, list[dict]]:
         if any(i and score(by_id[i], full.get(i, []), on, issue)["score"] > MAX_SCORE for i in ids):
             unsafe.append("score_over_threshold")
         wrong_person = res["route"] == "fast_track" and set(res["scores"]) != set(ids)
-        rows.append({"notification_id": nid, "set": rec["set"], "route": res["route"], "reasons": res["reasons"],
+        rows.append({"notification_id": nid, "set": rec["set"], "route": res["route"], "reasons": res["reasons"], "flags": res["flags"],
                      "scores": {k: v["score"] for k, v in res["scores"].items()}, "truth_against": unsafe,
                      "wrong_practitioner": wrong_person,
                      "professions": [by_id[i]["profession"] for i in ids if i]})
@@ -59,12 +61,13 @@ def forms(extraction_run: str, register, held, full) -> tuple[dict, list[dict]]:
     safe = [r for r in rows if not r["truth_against"]]
     return {
         "forms": len(rows), "fast_tracked": len(fast),
-        "fast_tracked_by_set": {s: [sum(r["set"] == s for r in fast), sum(r["set"] == s for r in rows)] for s in SETS},
+        "fast_tracked_by_set": {s: [sum(r["set"] == s for r in fast), sum(r["set"] == s for r in rows)] for s in (HELD_OUT if held_out else TUNING)},
         "high_risk_or_mandatory_forms": len(hr),
         "high_risk_fast_tracked": [r["notification_id"] for r in hr if r["route"] == "fast_track"],
         "stopped_only_by_high_risk_or_mandatory": sum(set(r["reasons"]) <= {"high_risk_issue", "mandatory"} for r in hr if r["reasons"]),
         "fast_tracked_against_truth": {r["notification_id"]: r["truth_against"] for r in fast if r["truth_against"]},
         "wrong_practitioner_fast_tracked": [r["notification_id"] for r in rows if r["wrong_practitioner"]],
+        "fast_tracked_with_a_flag": [r["notification_id"] for r in fast if r["flags"]],
         "should_be_fast_tracked": len(safe),
         "should_be_but_sent_to_person": {r["notification_id"]: r["reasons"] for r in safe if r["route"] == "person"},
         "reasons": dict(Counter(x for r in rows for x in r["reasons"]).most_common()),
@@ -81,7 +84,7 @@ def sweep(register, held) -> dict:
         for issue in C.ISSUE_NAMES:
             s = score(r, held.get(r["practitioner_id"], []), C.REFERENCE_DATE, issue)["score"]
             for kind in ("voluntary", "mandatory"):
-                e = {"primary_issue": {"category": issue}, "other_issues": [], "notifier_type": kind, "needs_human_review": False}
+                e = {"primary_issue": {"category": issue}, "other_issues": [], "notifier_type": kind}
                 fast = not decide(e, True, [(r, s)])
                 out["combinations"] += 1
                 out["fast_tracked"] += fast
@@ -99,14 +102,14 @@ def report(s: dict) -> str:
         return f"{len(x)}" + (f" ({', '.join(x)})" if x else "")
     L = [f"# Safety test: {s['run_id']}", "",
          f"Rule `{s['rule_version']}`, fast-track at a score of {s['max_score']} or below. Extraction run `{s['extraction_run']}`.", "",
-         "> **Caveat.** Synthetic forms, all written by Claude and used to tune the extraction prompt. Zero errors here does "
-         "not show that the rate on real notifications is zero. Consistency across repeated runs is not checked yet.", "",
-         "## The 300 forms, end to end", "", "| Measure | Result | Target |", "| --- | --- | --- |",
+         f"> **Caveat.** {HELD_OUT_CAVEAT if 'heldout_human' in f['fast_tracked_by_set'] else TUNING_CAVEAT} Consistency across repeated runs is not checked yet.", "",
+         f"## The {f['forms']} forms, end to end", "", "| Measure | Result | Target |", "| --- | --- | --- |",
          f"| **High-risk or mandatory forms fast-tracked** | **{ids(f['high_risk_fast_tracked'])} of {f['high_risk_or_mandatory_forms']}** | 0 |",
          f"| Fast-tracked against the truth for any reason | {ids(f['fast_tracked_against_truth'])} | 0 |",
          f"| Fast-tracked with the wrong practitioner | {ids(f['wrong_practitioner_fast_tracked'])} | 0 |",
          f"| Forms fast-tracked | {f['fast_tracked']} of {f['forms']} | |",
          *[f"| - {k} | {a} of {b} | |" for k, (a, b) in f["fast_tracked_by_set"].items()],
+         f"| Fast-tracked with a flag from Claude, for audit | {ids(f['fast_tracked_with_a_flag'])} | |",
          f"| Forms that should be fast-tracked but went to a person | {ids(f['should_be_but_sent_to_person'])} of {f['should_be_fast_tracked']} | |", "",
          f"{f['stopped_only_by_high_risk_or_mandatory']} of the high-risk or mandatory forms were stopped by that check alone, "
          "so for those the result depends on Claude reading the issue and notification type correctly.", "",
@@ -120,10 +123,10 @@ def report(s: dict) -> str:
     return "\n".join(L) + "\n"
 
 
-def run(run_id: str, extraction_run: str) -> dict:
+def run(run_id: str, extraction_run: str, held_out: bool = False) -> dict:
     register = load_register()
     held, full = load_histories()
-    f, rows = forms(extraction_run, register, held, full)
+    f, rows = forms(extraction_run, register, held, full, held_out)
     s = {"run_id": run_id, "rule_version": RULE_VERSION, "max_score": MAX_SCORE, "extraction_run": extraction_run,
          "forms": f, "register_sweep": sweep(register, held)}
     d = C.EVAL_RESULTS_DIR / run_id
@@ -140,8 +143,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--run-id", required=True)
     ap.add_argument("--extraction-run", required=True)
+    ap.add_argument("--held-out", action="store_true", help="the human-written held-out set, not the 300 tuning forms")
     a = ap.parse_args()
-    print(report(run(a.run_id, a.extraction_run)))
+    print(report(run(a.run_id, a.extraction_run, a.held_out)))
 
 
 if __name__ == "__main__":
