@@ -1,4 +1,4 @@
-# Can Claude prepare Ahpra notifications safely enough to fast-track the low-risk ones?
+# Can Claude review and prepare Ahpra notifications safely enough to fast-track the low-risk ones?
 
 *A proof of concept, 20–26 December 2026. This is an independent learning project, not affiliated with or endorsed by Ahpra, and it uses only synthetic data. The risk score reimplements PRONE-HP as published by Spittal, Bismark and Studdert (2019); the authors were not consulted and have not reviewed this work.*
 
@@ -15,7 +15,7 @@
 
 Ahpra received 12,698 notifications (complaints) about health practitioners in 2025/26, and 64% were closed within six months. In 2019/20, about 70% closed after assessment with no investigation, yet they draw on the same staff as serious matters. Sources are in the [design doc](design.md).
 
-The idea is to have Claude prepare each notification on day one, so that clearly low-risk matters can move quickly and staff time goes to serious ones. The two possible mistakes are not equal. Sending a low-risk matter to a person costs time. Fast-tracking a serious one could cause harm, so whenever there is real doubt the system sends the form to a person.
+The idea is to have Claude review and prepare each notification on day one, so that clearly low-risk matters can move quickly and staff time goes to serious ones. The two possible mistakes are not equal. Sending a low-risk matter to a person costs time. Fast-tracking a serious one could cause harm, so whenever there is real doubt the system sends the form to a person.
 
 ## How it works
 
