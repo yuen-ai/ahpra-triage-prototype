@@ -29,7 +29,7 @@ Notifications take months to resolve, and the delay is driven by triage and asse
 | Notifications completed | 13,171, the most since 2010 |
 | Closed within six months | 64% |
 | Practitioners referred to tribunal | 295, up 53.6% on the previous year |
-| Mandatory notifications | 1,118, 8.8% of received (unverified) |
+| Mandatory notifications | 1,118, 8.8% of received (Table 15) |
 
 Source: [Ahpra 2025/26 annual report release](https://www.ahpra.gov.au/News/2026-10-29-Ahpra-annual-report).
 
